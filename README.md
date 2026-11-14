@@ -250,6 +250,12 @@ The repository code is distributed under the [MIT License](LICENSE). That licens
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
 
 
+### Launch sequence
+
+Start the API in one terminal and the Vite development server in another. The frontend health card should show API process status separately from database, authentication, and model readiness. This is a local foundation check, not a production deployment.
+
+
+
 ### Suggested reading order
 
 1. [Master plan](PROJECT_MASTER_PLAN.md) for phase status and dependencies.
