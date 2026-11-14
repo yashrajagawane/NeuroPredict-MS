@@ -250,6 +250,12 @@ The repository code is distributed under the [MIT License](LICENSE). That licens
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
 
 
+### Intended use
+
+This repository supports an academic research prototype and software engineering work. It is not intended for clinical diagnosis, triage, treatment selection, or individual patient care. Do not interpret application status or future research outputs as medical advice.
+
+
+
 ## Project at a glance
 
 - **Research task:** future conversion from confirmed CIS to MS.
