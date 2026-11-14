@@ -76,3 +76,16 @@ This is the approved target architecture, not a description of a fully connected
                    → versioned artifact → authorized inference through FastAPI
 
 Offline training remains separate from application inference. The current dataset does not pass the training gates.
+
+
+## Approved technology stack
+
+| Area | Approved choices |
+|---|---|
+| Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router, TanStack Query, React Hook Form, Zod, Recharts, Lucide React |
+| Backend | Python 3.12, FastAPI, SQLAlchemy ORM, Alembic, Pydantic |
+| Database and identity | Supabase PostgreSQL, Supabase Auth, PostgreSQL Row Level Security (RLS) |
+| Data and machine learning | Pandas, NumPy, scikit-learn, TensorFlow/Keras, Matplotlib, Seaborn |
+| Development and tests | pytest, Git/GitHub, VS Code, Jupyter Notebook |
+
+Only a subset is currently implemented. Do not introduce a different primary database, backend framework, or frontend framework without discussing the change first.
