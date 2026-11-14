@@ -32,3 +32,12 @@ The proposed neural architecture is **SimpleRNN → LSTM → Dense output layer*
 Across the available downloads there are **zero approved model input features, zero valid fixed-horizon future-conversion labels, and zero genuine repeated visit records** for the intended task. The cohorts are not merged. The aspirational 2,000-patient target does not justify duplication or fabrication.
 
 See the [dataset readiness review](data/reports/final_dataset_readiness_review.md) and [master plan](PROJECT_MASTER_PLAN.md) for evidence and current blockers.
+
+
+## Research and medical safety
+
+- The application and analyses are for research and education only; they must not be used to diagnose MS, recommend treatment, or make clinical decisions.
+- No training, performance claim, or patient-specific prediction is supported by the current interim data.
+- Uncertain or insufficiently followed outcomes must remain unknown; they are not automatically non-conversions.
+- Patient records, clinical values, visit histories, conversion dates, labels, and prediction results must never be invented or duplicated.
+- Clinical and model-dependent actions remain unavailable until their data, validation, authorization, and governance requirements are met.
