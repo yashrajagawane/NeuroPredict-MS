@@ -98,3 +98,19 @@ The intended future cohort must contain genuine patient-linked repeated observat
 The data pipeline is designed around separate patient, visit, and outcome tables. Visits must retain their real timing and chronology. Patient-level splits must keep every record from a patient within a single partition, and learned preprocessing must be fitted on training patients only.
 
 Never use patient identifiers as model features, or leak conversion dates, final diagnosis, future follow-up, post-index measurements, or other outcome-revealing information into predictors. Raw and processed patient-level data are excluded from Git; keep them in approved local storage and preserve provenance.
+
+
+## Repository guide
+
+| Path | Purpose |
+|---|---|
+| **PROJECT_MASTER_PLAN.md** | Authoritative phase tracker, dependencies, evidence, and project status. |
+| **MS_Prediction_Project_Handoff/** | Product, data, model, architecture, safety, and acceptance specifications. |
+| **data/raw/** | Local-only original cohort source files; ignored by Git. |
+| **data/processed/** | Local-only interim or future approved processed data; ignored by Git. |
+| **data/scripts/** and **data/tests/** | Reusable audit, preparation, validation, and guarded modeling utilities with tests. |
+| **data/reports/** | Provenance, cohort suitability, feature, quality, label, and readiness reports. |
+| **backend/** | FastAPI health-only service scaffold and tests. |
+| **frontend/** | React/TypeScript/Vite application shell, static screens, and frontend tests. |
+| **DEVELOPMENT.md** | Runtime setup, package installation, secrets, and developer checks. |
+| **PROJECT_DEPENDENCY_REASSESSMENT.md** | Independent work that can proceed while clinical-data dependencies are pending. |
