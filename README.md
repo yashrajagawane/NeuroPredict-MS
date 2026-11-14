@@ -230,3 +230,7 @@ Repository code is distributed under the [MIT License](LICENSE). That license do
 ## Reproducibility principles
 
 Data validation should report missingness, duplicates, identifier integrity, chronology, value ranges, label certainty, follow-up, and leakage risks. Do not silently discard records or outliers. Any imputation, scaling, encoding, or feature selection learned from data must be fitted on training patients only.
+
+## Application security boundary
+
+The browser must not connect directly to confidential clinical storage. Future patient access must be mediated through authorized backend routes and approved database policies. Readiness indicators describe service configuration; they do not grant access or imply clinical readiness.
