@@ -110,6 +110,16 @@ Only a subset is currently implemented. Do not introduce a different primary dat
 
 A future eligible cohort must provide genuine patient-linked repeated observations, reliable timestamps, confirmed baseline CIS, verified future outcomes, adequate follow-up, and permitted research use. The index date and horizon must be justified from the actual cohort and reviewed appropriately.
 
+### Intended longitudinal structure
+
+| Table | Grain | Purpose |
+|---|---|---|
+| Patients | One row per patient | Verified static characteristics, when supported by the approved source |
+| Visits | One row per genuine visit | Dated observations linked to the patient and kept in chronological order |
+| Outcomes | One row per patient/index/horizon | Adjudicated future outcome, follow-up, criteria, and certainty |
+
+The exact columns depend on the approved data dictionary. Templates do not represent patient records and must never be populated with fictional values.
+
 - Keep patients, visits, and outcomes linked in normalized tables; preserve true dates and observation order.
 - Keep all records from a patient within one evaluation partition.
 - Fit learned preprocessing on training patients only.
