@@ -138,3 +138,14 @@ On macOS or Linux, use the Python 3.12 executable and activate the environment a
     python -m uvicorn backend.app.main:app --reload
 
 The current routes are /api/v1/health/live and /api/v1/health/ready. The readiness response explicitly reports database, authentication, and model integrations as unavailable. No patient or prediction routes exist.
+
+
+## Run the frontend locally
+
+In a separate terminal, use the pinned Node.js version, then run:
+
+    cd frontend
+    npm ci
+    npm run dev
+
+Vite serves the static application and proxies /api/v1 to the local FastAPI server at http://127.0.0.1:8000. The overview displays liveness/readiness only. No patient records or prediction outputs are loaded. See [frontend/README.md](frontend/README.md) for frontend-specific notes.
