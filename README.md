@@ -250,6 +250,12 @@ The repository code is distributed under the [MIT License](LICENSE). That licens
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
 
 
+### Implementation boundary
+
+The approved architecture is a future design. Current FastAPI routes are limited to process liveness and readiness. The frontend proxy supports those health routes only. Supabase credentials, tables, Row Level Security policies, patient endpoints, and inference are not active.
+
+
+
 ### Current screen behavior
 
 The dashboard reports service health only. Registration and clinical entry controls are disabled; visit and prediction histories are empty; the prediction screen returns no class or probability. Authentication and persistence are not configured.
