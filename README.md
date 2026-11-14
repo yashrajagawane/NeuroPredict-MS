@@ -123,3 +123,18 @@ Never use patient identifiers as model features, or leak conversion dates, final
 - Git for version control.
 
 Use isolated Python environments. The frontend lockfile should be installed with **npm ci**. Follow [DEVELOPMENT.md](DEVELOPMENT.md) for the complete setup and secret-handling guidance. Installing these tools does not make the clinical data eligible for model training.
+
+
+## Run the API locally
+
+From the repository root, create and activate a Python 3.12 virtual environment, then install the locked API and developer dependencies:
+
+    py -3.12 -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    python -m pip install -r requirements-api.lock -r requirements-dev.lock
+
+On macOS or Linux, use the Python 3.12 executable and activate the environment at .venv/bin/activate instead. Start the health-only API from the repository root:
+
+    python -m uvicorn backend.app.main:app --reload
+
+The current routes are /api/v1/health/live and /api/v1/health/ready. The readiness response explicitly reports database, authentication, and model integrations as unavailable. No patient or prediction routes exist.
