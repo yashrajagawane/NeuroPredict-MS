@@ -149,3 +149,23 @@ In a separate terminal, use the pinned Node.js version, then run:
     npm run dev
 
 Vite serves the static application and proxies /api/v1 to the local FastAPI server at http://127.0.0.1:8000. The overview displays liveness/readiness only. No patient records or prediction outputs are loaded. See [frontend/README.md](frontend/README.md) for frontend-specific notes.
+
+
+## Quality checks
+
+Run the Python checks from the repository root:
+
+    python -m unittest discover -s data/tests -v
+    python -m pytest
+    python -m ruff check backend data/scripts data/tests
+    python -m ruff format --check backend data/scripts data/tests
+
+Run the frontend checks from the frontend directory:
+
+    npm run typecheck
+    npm run lint
+    npm test
+    npm run build
+    npm audit
+
+GitHub Actions runs the locked Python and frontend checks on pushes and pull requests to main. Passing software checks does not establish clinical validity, dataset suitability, or production readiness.
