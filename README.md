@@ -169,3 +169,12 @@ Run the frontend checks from the frontend directory:
     npm audit
 
 GitHub Actions runs the locked Python and frontend checks on pushes and pull requests to main. Passing software checks does not establish clinical validity, dataset suitability, or production readiness.
+
+
+## Roadmap and open reviews
+
+Development follows the [64-phase master plan](PROJECT_MASTER_PLAN.md). The current work advances static application screens, frontend accessibility, and non-sensitive API health integration while the longitudinal cohort remains pending.
+
+Accessibility work includes responsive layouts, contrast checks, keyboard navigation, focus handling, and reduced-motion behavior. Native browser zoom testing, real screen-reader review, and representative clinical-user feedback remain outstanding. No accessibility certification is claimed.
+
+The main research blocker is access to an approved longitudinal cohort with genuine dated visits and verified future outcomes. Index date, prediction horizon, endpoint adjudication, data governance, authentication policy, and live clinical persistence also require their documented reviews. Do not bypass these dependencies by simulating data or enabling unsupported workflows.
