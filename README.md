@@ -250,6 +250,15 @@ The repository code is distributed under the [MIT License](LICENSE). That licens
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
 
 
+### Suggested reading order
+
+1. [Master plan](PROJECT_MASTER_PLAN.md) for phase status and dependencies.
+2. [Handoff pack](MS_Prediction_Project_Handoff/README.md) for product and technical requirements.
+3. [Dataset readiness review](data/reports/final_dataset_readiness_review.md) for the current training decision.
+4. [Development guide](DEVELOPMENT.md) for environment setup and local checks.
+
+
+
 ### Evaluation integrity
 
 When an approved cohort exists, split by patient so all observations for one person remain in one partition. Preserve visit order, restrict inputs to information available by the prediction index, and fit any learned preprocessing using training patients only. Keep the final test data untouched during model selection.
