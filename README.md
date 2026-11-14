@@ -250,6 +250,12 @@ The repository code is distributed under the [MIT License](LICENSE). That licens
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
 
 
+### Current screen behavior
+
+The dashboard reports service health only. Registration and clinical entry controls are disabled; visit and prediction histories are empty; the prediction screen returns no class or probability. Authentication and persistence are not configured.
+
+
+
 ### Why training is gated
 
 The available extracts do not contain linked dated visit sequences, conversion dates, or adequate follow-up needed to define a defensible fixed-horizon target. No patient-level record is created from a template, and no uncertain outcome is recoded as a non-conversion.
