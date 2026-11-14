@@ -250,6 +250,15 @@ The repository code is distributed under the [MIT License](LICENSE). That licens
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
 
 
+### Health endpoints
+
+- `/api/v1/health/live` reports that the API process can respond.
+- `/api/v1/health/ready` reports readiness and explicitly unavailable integrations.
+
+A live process does not mean the application is ready for patient use.
+
+
+
 ### Launch sequence
 
 Start the API in one terminal and the Vite development server in another. The frontend health card should show API process status separately from database, authentication, and model readiness. This is a local foundation check, not a production deployment.
