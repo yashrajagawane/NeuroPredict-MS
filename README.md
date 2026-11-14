@@ -114,3 +114,12 @@ Never use patient identifiers as model features, or leak conversion dates, final
 | **frontend/** | React/TypeScript/Vite application shell, static screens, and frontend tests. |
 | **DEVELOPMENT.md** | Runtime setup, package installation, secrets, and developer checks. |
 | **PROJECT_DEPENDENCY_REASSESSMENT.md** | Independent work that can proceed while clinical-data dependencies are pending. |
+
+
+## Prerequisites
+
+- Python **3.12** for backend and data tooling, as pinned by the repository.
+- Node.js **24.22.2** and its bundled npm for the frontend, as recorded in the root version files.
+- Git for version control.
+
+Use isolated Python environments. The frontend lockfile should be installed with **npm ci**. Follow [DEVELOPMENT.md](DEVELOPMENT.md) for the complete setup and secret-handling guidance. Installing these tools does not make the clinical data eligible for model training.
