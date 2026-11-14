@@ -89,3 +89,12 @@ Offline training remains separate from application inference. The current datase
 | Development and tests | pytest, Git/GitHub, VS Code, Jupyter Notebook |
 
 Only a subset is currently implemented. Do not introduce a different primary database, backend framework, or frontend framework without discussing the change first.
+
+
+## Dataset integrity and modeling gates
+
+The intended future cohort must contain genuine patient-linked repeated observations, reliable measurement dates, confirmed baseline CIS, verified future conversion outcomes, adequate follow-up, and permitted research use. The prediction index and horizon must be set from cohort evidence and clinical/statistical review.
+
+The data pipeline is designed around separate patient, visit, and outcome tables. Visits must retain their real timing and chronology. Patient-level splits must keep every record from a patient within a single partition, and learned preprocessing must be fitted on training patients only.
+
+Never use patient identifiers as model features, or leak conversion dates, final diagnosis, future follow-up, post-index measurements, or other outcome-revealing information into predictors. Raw and processed patient-level data are excluded from Git; keep them in approved local storage and preserve provenance.
