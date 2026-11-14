@@ -226,3 +226,7 @@ Repository code is distributed under the [MIT License](LICENSE). That license do
 ---
 
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
+
+## Reproducibility principles
+
+Data validation should report missingness, duplicates, identifier integrity, chronology, value ranges, label certainty, follow-up, and leakage risks. Do not silently discard records or outliers. Any imputation, scaling, encoding, or feature selection learned from data must be fitted on training patients only.
