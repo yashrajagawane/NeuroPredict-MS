@@ -250,6 +250,12 @@ The repository code is distributed under the [MIT License](LICENSE). That licens
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
 
 
+### Data and licensing
+
+Raw source files and patient-linked processed exports are excluded from Git. Keep them in approved local storage. The repository MIT license applies to repository code; dataset access, publication reuse, and clinical-record permissions are governed separately by their respective providers and institutions.
+
+
+
 ### Health endpoints
 
 - `/api/v1/health/live` reports that the API process can respond.
