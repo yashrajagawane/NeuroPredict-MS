@@ -250,6 +250,12 @@ The repository code is distributed under the [MIT License](LICENSE). That licens
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
 
 
+### Why training is gated
+
+The available extracts do not contain linked dated visit sequences, conversion dates, or adequate follow-up needed to define a defensible fixed-horizon target. No patient-level record is created from a template, and no uncertain outcome is recoded as a non-conversion.
+
+
+
 ### Intended use
 
 This repository supports an academic research prototype and software engineering work. It is not intended for clinical diagnosis, triage, treatment selection, or individual patient care. Do not interpret application status or future research outputs as medical advice.
