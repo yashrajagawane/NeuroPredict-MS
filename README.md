@@ -178,3 +178,16 @@ Development follows the [64-phase master plan](PROJECT_MASTER_PLAN.md). The curr
 Accessibility work includes responsive layouts, contrast checks, keyboard navigation, focus handling, and reduced-motion behavior. Native browser zoom testing, real screen-reader review, and representative clinical-user feedback remain outstanding. No accessibility certification is claimed.
 
 The main research blocker is access to an approved longitudinal cohort with genuine dated visits and verified future outcomes. Index date, prediction horizon, endpoint adjudication, data governance, authentication policy, and live clinical persistence also require their documented reviews. Do not bypass these dependencies by simulating data or enabling unsupported workflows.
+
+
+## Privacy, contribution, and license
+
+Before changing the project, read [PROJECT_MASTER_PLAN.md](PROJECT_MASTER_PLAN.md) and the relevant handoff specifications. Preserve source provenance, separate incompatible cohorts, add focused tests for code changes, and update project documentation when implementation evidence changes.
+
+Never commit patient-level data, credentials, API keys, database URLs, or access tokens. Keep Supabase service-role credentials on the backend only; never put secrets in frontend VITE_ variables or browser code. Do not upload confidential records to unapproved services.
+
+The repository code is distributed under the [MIT License](LICENSE). That license does **not** grant rights to third-party datasets, publications, or clinical records; each source's own access and use terms apply.
+
+---
+
+**Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
