@@ -55,6 +55,10 @@ The Mexican cohort has 273 source rows and 272 unique source identifiers; one du
 
 The aspirational target of 2,000 patients does not authorize duplication, fabrication, or artificial class balancing. See the [dataset readiness review](data/reports/final_dataset_readiness_review.md) and [phase tracker](PROJECT_MASTER_PLAN.md) for the evidence and current blockers.
 
+### Source handling
+
+The Mexican and Lithuanian extracts retain different target meanings and are not harmonized into a combined training set. Preserve original files unchanged, retain source-to-processed mappings, document exclusions and transformations, and verify usage terms before any academic reuse.
+
 ## Application modules
 
 The doctor-facing application is a mandatory project deliverable. The current React application provides static layouts and explicit unavailable states; it is not connected to clinical records.
