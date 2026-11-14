@@ -250,6 +250,12 @@ The repository code is distributed under the [MIT License](LICENSE). That licens
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
 
 
+## Build responsibly
+
+Contribute evidence-backed improvements, preserve the research question, and keep unsupported clinical behavior unavailable. Read the master plan before starting a project phase, and update status only when its acceptance evidence has actually been verified.
+
+
+
 ### Accessibility review
 
 The project includes responsive layouts, keyboard navigation, visible focus, contrast checks, and reduced-motion handling. Native browser zoom testing, real screen-reader review, and representative clinical-user feedback are still pending. No conformance certification is claimed.
