@@ -250,6 +250,12 @@ The repository code is distributed under the [MIT License](LICENSE). That licens
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
 
 
+### Evaluation integrity
+
+When an approved cohort exists, split by patient so all observations for one person remain in one partition. Preserve visit order, restrict inputs to information available by the prediction index, and fit any learned preprocessing using training patients only. Keep the final test data untouched during model selection.
+
+
+
 ### Implementation boundary
 
 The approved architecture is a future design. Current FastAPI routes are limited to process liveness and readiness. The frontend proxy supports those health routes only. Supabase credentials, tables, Row Level Security policies, patient endpoints, and inference are not active.
