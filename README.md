@@ -250,6 +250,12 @@ The repository code is distributed under the [MIT License](LICENSE). That licens
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
 
 
+### Accessibility review
+
+The project includes responsive layouts, keyboard navigation, visible focus, contrast checks, and reduced-motion handling. Native browser zoom testing, real screen-reader review, and representative clinical-user feedback are still pending. No conformance certification is claimed.
+
+
+
 ### Data and licensing
 
 Raw source files and patient-linked processed exports are excluded from Git. Keep them in approved local storage. The repository MIT license applies to repository code; dataset access, publication reuse, and clinical-record permissions are governed separately by their respective providers and institutions.
