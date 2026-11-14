@@ -6,9 +6,17 @@
 
 [![Project checks](https://github.com/yashrajagawane/NeuroPredict-MS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yashrajagawane/NeuroPredict-MS/actions/workflows/ci.yml)
 
+<p align="center">
+  <strong>Longitudinal research · Patient-first data stewardship · Transparent readiness gates</strong>
+</p>
+
 NeuroPredict-MS is a final-year research and education project exploring whether genuine, patient-linked clinical histories can support future conversion prediction from Clinically Isolated Syndrome (CIS) to Multiple Sclerosis (MS).
 
 > **Research prototype only.** This project is not a medical diagnostic or treatment system. No validated prediction model or patient-data workflow is currently available.
+
+## Navigate this guide
+
+[Research objective](#research-objective) · [Readiness](#current-research-status) · [Application](#doctor-facing-application-modules) · [Architecture](#system-architecture) · [Data safeguards](#dataset-integrity-and-modeling-gates) · [Repository](#repository-guide) · [Quick start](#prerequisites) · [Checks](#quality-checks) · [Roadmap](#roadmap-and-open-reviews)
 
 
 ## Research objective
@@ -21,6 +29,12 @@ The proposed neural architecture is **SimpleRNN → LSTM → Dense output layer*
 
 
 ## Current research status
+
+| **Research status** | **Data status** | **Application status** |
+|:---:|:---:|:---:|
+| NO-GO for model training | No eligible longitudinal cohort | Static research prototype |
+
+This status reflects the evidence recorded in the project reports. It is a deliberate scientific gate, not a model result.
 
 **Training decision: NO-GO.** The acquired public cohorts are preserved as separate interim research datasets; they do not support the approved future-conversion prediction task.
 
@@ -57,6 +71,27 @@ The final application is expected to include six connected modules. The current 
 
 ## System architecture
 
+```mermaid
+flowchart TD
+    subgraph App[Doctor-facing research application]
+        UI[React + TypeScript]
+        API[FastAPI]
+        ORM[SQLAlchemy]
+        DB[(Supabase PostgreSQL + RLS)]
+        UI --> API --> ORM --> DB
+    end
+    subgraph ML[Separate offline research pipeline]
+        DATA[Approved longitudinal cohort] --> VALIDATE[Validation and leakage review]
+        VALIDATE --> SPLIT[Patient-level split]
+        SPLIT --> BASELINE[Baseline models]
+        BASELINE --> HYBRID[Hybrid SimpleRNN–LSTM, if justified]
+        HYBRID --> EVAL[Evaluation and versioned artifact]
+        EVAL --> API
+    end
+```
+
+The diagram shows the **approved target design**. The database, authentication, patient APIs, model training, and inference are not currently connected or enabled.
+
 ### Application path
 
     React + TypeScript browser app
@@ -80,6 +115,8 @@ Offline training remains separate from application inference. The current datase
 
 ## Approved technology stack
 
+The application, data engineering, and research-model layers have separate responsibilities. Technologies below are approved choices; a listed technology is not necessarily installed or active yet.
+
 | Area | Approved choices |
 |---|---|
 | Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router, TanStack Query, React Hook Form, Zod, Recharts, Lucide React |
@@ -102,6 +139,8 @@ Never use patient identifiers as model features, or leak conversion dates, final
 
 ## Repository guide
 
+Start with the master plan for current phase status. Use the handoff pack for product and clinical requirements, and the data reports for source-specific evidence.
+
 | Path | Purpose |
 |---|---|
 | **PROJECT_MASTER_PLAN.md** | Authoritative phase tracker, dependencies, evidence, and project status. |
@@ -118,6 +157,8 @@ Never use patient identifiers as model features, or leak conversion dates, final
 
 ## Prerequisites
 
+### Supported runtimes
+
 - Python **3.12** for backend and data tooling, as pinned by the repository.
 - Node.js **24.22.2** and its bundled npm for the frontend, as recorded in the root version files.
 - Git for version control.
@@ -126,6 +167,8 @@ Use isolated Python environments. The frontend lockfile should be installed with
 
 
 ## Run the API locally
+
+### Terminal 1 — API health scaffold
 
 From the repository root, create and activate a Python 3.12 virtual environment, then install the locked API and developer dependencies:
 
@@ -142,6 +185,8 @@ The current routes are /api/v1/health/live and /api/v1/health/ready. The readine
 
 ## Run the frontend locally
 
+### Terminal 2 — Static web application
+
 In a separate terminal, use the pinned Node.js version, then run:
 
     cd frontend
@@ -153,12 +198,16 @@ Vite serves the static application and proxies /api/v1 to the local FastAPI serv
 
 ## Quality checks
 
+### Python
+
 Run the Python checks from the repository root:
 
     python -m unittest discover -s data/tests -v
     python -m pytest
     python -m ruff check backend data/scripts data/tests
     python -m ruff format --check backend data/scripts data/tests
+
+### Frontend
 
 Run the frontend checks from the frontend directory:
 
@@ -172,6 +221,14 @@ GitHub Actions runs the locked Python and frontend checks on pushes and pull req
 
 
 ## Roadmap and open reviews
+
+### Ready for independent development
+
+Static application work, accessible navigation, health-only API contracts, and test infrastructure can progress without clinical records. Each remains subject to its phase acceptance criteria.
+
+### Waiting on external evidence and governance
+
+Training, clinical feature approval, outcome definitions, patient workflows, database activation, authentication, and clinical usability acceptance require the specific source, institutional, and reviewer decisions documented in the master plan.
 
 Development follows the [64-phase master plan](PROJECT_MASTER_PLAN.md). The current work advances static application screens, frontend accessibility, and non-sensitive API health integration while the longitudinal cohort remains pending.
 
@@ -191,3 +248,12 @@ The repository code is distributed under the [MIT License](LICENSE). That licens
 ---
 
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
+
+
+## Project at a glance
+
+- **Research task:** future conversion from confirmed CIS to MS.
+- **Data:** two separate public interim cohorts; neither is valid for the intended longitudinal target.
+- **Model:** SimpleRNN → LSTM → Dense is proposed, not trained.
+- **Application:** six static modules; patient workflows and prediction remain unavailable.
+
