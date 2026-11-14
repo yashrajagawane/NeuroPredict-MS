@@ -27,6 +27,18 @@ This is a future-outcome prediction problem. It is **not** cross-sectional class
 
 The proposed model is **SimpleRNN → LSTM → Dense output**. It is a research hypothesis, not an implemented or validated model. Model training is gated until the data and target are established.
 
+### Prediction design gates
+
+| Decision | Current state |
+|---|---|
+| Index date | Not selected |
+| Prediction horizon | Not selected |
+| Baseline CIS confirmation and criteria | Requires approved source evidence and review |
+| Conversion event and date | Not verified in the interim extracts |
+| Adequate non-conversion follow-up | Not available per patient |
+
+Any future prediction example must use only information available at its index date and must predict a defined future interval. A final diagnosis or post-index observation cannot be used to construct the input.
+
 ## Research readiness
 
 | Workstream | Verified status |
