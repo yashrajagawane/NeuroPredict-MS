@@ -18,3 +18,17 @@ The intended research question is whether information available at a defined ind
 This is a future-outcome task. It is not cross-sectional classification of people who already have MS versus healthy controls. The index date, prediction horizon, eligibility rules, diagnostic criteria, and outcome adjudication require suitable longitudinal evidence and clinical review before model development.
 
 The proposed neural architecture is **SimpleRNN → LSTM → Dense output layer**. Its suitability will be evaluated only after a valid cohort, labels, and temporal input structure are established.
+
+
+## Current research status
+
+**Training decision: NO-GO.** The acquired public cohorts are preserved as separate interim research datasets; they do not support the approved future-conversion prediction task.
+
+| Cohort | Verified interim profile | Key limitation |
+|---|---|---|
+| Mexican CIS cohort | 273 source rows; 272 unique source identifiers, with one duplicate identifier retained | Group codes are not mapped to approved future-conversion labels; no genuine dated visit history is available in the acquired table. |
+| Lithuanian CIS cohort | 138 unique patient records | The final MS grouping has no patient-level conversion dates or adequate-follow-up information to define a fixed-horizon outcome. |
+
+Across the available downloads there are **zero approved model input features, zero valid fixed-horizon future-conversion labels, and zero genuine repeated visit records** for the intended task. The cohorts are not merged. The aspirational 2,000-patient target does not justify duplication or fabrication.
+
+See the [dataset readiness review](data/reports/final_dataset_readiness_review.md) and [master plan](PROJECT_MASTER_PLAN.md) for evidence and current blockers.
