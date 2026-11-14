@@ -53,3 +53,26 @@ The final application is expected to include six connected modules. The current 
 4. **Clinical data management** — disabled fields pending an approved data dictionary and authorized workflow.
 5. **Research prediction** — unavailable; no model, class, or probability is connected.
 6. **Prediction history and results** — empty state; no results or audit records exist.
+
+
+## System architecture
+
+### Application path
+
+    React + TypeScript browser app
+                ↓
+           FastAPI API
+                ↓
+          SQLAlchemy ORM
+                ↓
+   Supabase PostgreSQL with RLS
+
+This is the approved target architecture, not a description of a fully connected deployment. The present API exposes only non-sensitive liveness and readiness endpoints. Supabase, authentication, patient persistence, and clinical routes are not active.
+
+### Separate research pipeline
+
+    Approved cohort → data validation → preprocessing → patient-level evaluation split
+                   → baseline models → hybrid model when justified → evaluation
+                   → versioned artifact → authorized inference through FastAPI
+
+Offline training remains separate from application inference. The current dataset does not pass the training gates.
