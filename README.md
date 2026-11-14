@@ -41,3 +41,15 @@ See the [dataset readiness review](data/reports/final_dataset_readiness_review.m
 - Uncertain or insufficiently followed outcomes must remain unknown; they are not automatically non-conversions.
 - Patient records, clinical values, visit histories, conversion dates, labels, and prediction results must never be invented or duplicated.
 - Clinical and model-dependent actions remain unavailable until their data, validation, authorization, and governance requirements are met.
+
+
+## Doctor-facing application modules
+
+The final application is expected to include six connected modules. The current React frontend provides static layouts and explicit unavailable states only.
+
+1. **Doctor access** — authentication and authorization are not configured.
+2. **Patient registration and management** — layout preview only; controls do not persist records.
+3. **Patient visit history** — empty state; no patient timeline is loaded.
+4. **Clinical data management** — disabled fields pending an approved data dictionary and authorized workflow.
+5. **Research prediction** — unavailable; no model, class, or probability is connected.
+6. **Prediction history and results** — empty state; no results or audit records exist.
