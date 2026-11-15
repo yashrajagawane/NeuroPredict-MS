@@ -229,6 +229,8 @@ Clinical cohort access, ethics and governance, endpoint adjudication, index/hori
 | [Backend guide](backend/README.md) | Health API and backend setup |
 | [Dependency reassessment](PROJECT_DEPENDENCY_REASSESSMENT.md) | Work that can proceed independently of clinical data |
 
+For the current source inventory and safe interim-extract commands, use the [data guide](data/README.md). Do not run source preparation against records unless the files are approved for the intended local processing.
+
 <details>
 <summary><strong>Repository structure</strong></summary>
 
