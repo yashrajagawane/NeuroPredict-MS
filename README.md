@@ -177,6 +177,16 @@ Vite proxies `/api/v1` to `http://127.0.0.1:8000`. The health card reports proce
 
 There are no patient, visit, clinical-data, authentication, or prediction endpoints.
 
+### What can be exercised today
+
+| Capability | Available behavior |
+|---|---|
+| Frontend | Browse six static modules and their empty or unavailable states |
+| API | Check process liveness and service readiness |
+| Automated checks | Run the local Python and frontend suites |
+| Data utilities | Audit or validate only when required permitted source files are available locally |
+| Model training | Not enabled; blocked by cohort and target readiness |
+
 ## Quality checks
 
 Run from the repository root:
