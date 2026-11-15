@@ -130,6 +130,8 @@ The exact columns depend on the approved data dictionary. Templates do not repre
 - Exclude identifiers, conversion dates, final diagnosis, post-index measurements, and future follow-up from predictors.
 - Keep unknown or insufficiently followed outcomes separate; never infer non-conversion.
 - Preserve provenance and raw sources; never invent or duplicate patients, visits, labels, or measurements.
+- Report missingness, duplicates, identifier integrity, chronology, ranges, label certainty, follow-up, and leakage risks; do not silently discard records or outliers.
+- Fit any learned imputation, scaling, encoding, or feature selection using training patients only.
 
 Raw and patient-level processed files are excluded from Git. Use approved local storage and never upload restricted records to unapproved services.
 
@@ -219,18 +221,10 @@ Clinical cohort access, ethics and governance, endpoint adjudication, index/hori
 
 ## Privacy and license
 
-Never commit patient-level data, credentials, database URLs, API keys, or access tokens. Supabase service-role credentials must remain backend-only and must never appear in frontend variables or browser code.
+Never commit patient-level data, credentials, database URLs, API keys, or access tokens. Supabase service-role credentials must remain backend-only and must never appear in frontend variables or browser code. The browser must not connect directly to confidential clinical storage; future patient access must be mediated by authorized backend routes and approved database policies. Readiness indicators describe service configuration, not clinical readiness.
 
 Repository code is distributed under the [MIT License](LICENSE). That license does not grant rights to third-party datasets, publications, or clinical records; source-specific and institutional terms apply.
 
 ---
 
 **Research prediction only — not a medical diagnosis. Do not use this project to make treatment decisions.**
-
-## Reproducibility principles
-
-Data validation should report missingness, duplicates, identifier integrity, chronology, value ranges, label certainty, follow-up, and leakage risks. Do not silently discard records or outliers. Any imputation, scaling, encoding, or feature selection learned from data must be fitted on training patients only.
-
-## Application security boundary
-
-The browser must not connect directly to confidential clinical storage. Future patient access must be mediated through authorized backend routes and approved database policies. Readiness indicators describe service configuration; they do not grant access or imply clinical readiness.
