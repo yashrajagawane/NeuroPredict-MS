@@ -219,6 +219,26 @@ Clinical cohort access, ethics and governance, endpoint adjudication, index/hori
 | [Backend guide](backend/README.md) | Health API and backend setup |
 | [Dependency reassessment](PROJECT_DEPENDENCY_REASSESSMENT.md) | Work that can proceed independently of clinical data |
 
+<details>
+<summary><strong>Repository structure</strong></summary>
+
+```text
+.
+├── backend/                   FastAPI health-only scaffold
+├── data/
+│   ├── raw/                   Local source files; Git-ignored
+│   ├── processed/             Local patient-level exports; Git-ignored
+│   ├── reports/               Provenance and readiness evidence
+│   ├── scripts/               Auditing and guarded data utilities
+│   └── tests/                 Data-contract and audit tests
+├── frontend/                  React + TypeScript application
+├── MS_Prediction_Project_Handoff/
+├── PROJECT_MASTER_PLAN.md
+└── DEVELOPMENT.md
+```
+
+</details>
+
 ## Privacy and license
 
 Never commit patient-level data, credentials, database URLs, API keys, or access tokens. Supabase service-role credentials must remain backend-only and must never appear in frontend variables or browser code. The browser must not connect directly to confidential clinical storage; future patient access must be mediated by authorized backend routes and approved database policies. Readiness indicators describe service configuration, not clinical readiness.
