@@ -79,6 +79,7 @@ The doctor-facing application is a mandatory project deliverable. The current Re
 | Clinical data management | Disabled pending approved fields and workflow |
 | Research prediction | Unavailable; no class or probability |
 | Prediction history and results | Empty state; no records or results |
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Target architecture
 
