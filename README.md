@@ -65,6 +65,7 @@ Training can be reconsidered only after an approved cohort has passed patient-li
 ### Source handling
 
 The Mexican and Lithuanian extracts retain different target meanings and are not harmonized into a combined training set. Preserve original files unchanged, retain source-to-processed mappings, document exclusions and transformations, and verify usage terms before any academic reuse.
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Application modules
 
