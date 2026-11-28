@@ -223,6 +223,7 @@ npm audit
 ```
 
 GitHub Actions runs the locked Python and frontend checks on pushes and pull requests to `main`. Passing software checks does not demonstrate clinical validity, model performance, dataset suitability, or production readiness.
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Accessibility and open reviews
 
