@@ -230,6 +230,7 @@ GitHub Actions runs the locked Python and frontend checks on pushes and pull req
 The static application includes responsive layouts, keyboard-operable navigation, visible focus, contrast checks, and reduced-motion behavior. Native browser zoom, real screen-reader review, and representative clinical-user feedback remain pending. No accessibility certification is claimed.
 
 Clinical cohort access, ethics and governance, endpoint adjudication, index/horizon selection, authentication policy, and live patient workflows remain gated by the decisions in the master plan. Do not bypass these gates with synthetic clinical data or misleading success states.
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Project guide
 
