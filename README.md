@@ -91,6 +91,7 @@ flowchart LR
     API --> ORM[SQLAlchemy ORM]
     ORM --> DB[(Supabase PostgreSQL + RLS)]
 ```
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 The separate offline research pipeline is:
 
