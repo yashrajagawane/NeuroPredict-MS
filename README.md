@@ -143,6 +143,8 @@ The exact columns depend on the approved data dictionary. Templates do not repre
 - Preserve provenance and raw sources; never invent or duplicate patients, visits, labels, or measurements.
 - Report missingness, duplicates, identifier integrity, chronology, ranges, label certainty, follow-up, and leakage risks; do not silently discard records or outliers.
 - Fit any learned imputation, scaling, encoding, or feature selection using training patients only.
+- Fit learned imputation, scaling, encoding, and feature selection using training patients only.
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 Raw and patient-level processed files are excluded from Git. Use approved local storage and never upload restricted records to unapproved services.
 
