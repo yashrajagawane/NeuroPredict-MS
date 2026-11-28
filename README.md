@@ -106,6 +106,7 @@ flowchart LR
 ```
 
 These diagrams describe the **target design**, not deployed services. The current API exposes only non-sensitive liveness and readiness endpoints. Supabase, authentication, patient persistence, clinical APIs, model training, and inference are not active.
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Approved technology stack
 
