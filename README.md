@@ -119,6 +119,7 @@ These diagrams describe the **target design**, not deployed services. The curren
 | Engineering | pytest, Git/GitHub, VS Code, Jupyter Notebook |
 
 Only a subset is currently implemented. Do not introduce a different primary database or application framework without discussing it first.
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Data and model safeguards
 
