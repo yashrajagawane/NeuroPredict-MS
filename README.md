@@ -199,6 +199,7 @@ There are no patient, visit, clinical-data, authentication, or prediction endpoi
 | Automated checks | Run the local Python and frontend suites |
 | Data utilities | Audit or validate only when required permitted source files are available locally |
 | Model training | Not enabled; blocked by cohort and target readiness |
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Quality checks
 
