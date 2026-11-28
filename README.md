@@ -273,6 +273,7 @@ For the current source inventory and safe interim-extract commands, use the [dat
 Never commit patient-level data, credentials, database URLs, API keys, or access tokens. Supabase service-role credentials must remain backend-only and must never appear in frontend variables or browser code. The browser must not connect directly to confidential clinical storage; future patient access must be mediated by authorized backend routes and approved database policies. Readiness indicators describe service configuration, not clinical readiness.
 
 Repository code is distributed under the [MIT License](LICENSE). That license does not grant rights to third-party datasets, publications, or clinical records; source-specific and institutional terms apply.
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ---
 
