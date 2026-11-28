@@ -42,6 +42,7 @@ The proposed model is **SimpleRNN → LSTM → Dense output**. It is a research 
 | Adequate non-conversion follow-up | Not available per patient |
 
 Any future prediction example must use only information available at its index date and must predict a defined future interval. A final diagnosis or post-index observation cannot be used to construct the input.
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Research readiness
 
