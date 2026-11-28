@@ -21,6 +21,7 @@
 ## Explore
 
 [Objective](#research-objective) · [Readiness](#research-readiness) · [Application](#application-modules) · [Architecture](#target-architecture) · [Approved stack](#approved-technology-stack) · [Data safeguards](#data-and-model-safeguards) · [Quick start](#quick-start) · [Checks](#quality-checks) · [Accessibility](#accessibility-and-open-reviews) · [Project guide](#project-guide) · [Privacy](#privacy-and-license)
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Research objective
 
