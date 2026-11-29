@@ -1,6 +1,5 @@
 <a id="readme-top"></a>
 
-
 <div align="center">
 
 # NeuroPredict-MS
@@ -21,6 +20,7 @@
 ## Explore
 
 [Objective](#research-objective) · [Readiness](#research-readiness) · [Application](#application-modules) · [Architecture](#target-architecture) · [Approved stack](#approved-technology-stack) · [Data safeguards](#data-and-model-safeguards) · [Quick start](#quick-start) · [Checks](#quality-checks) · [Accessibility](#accessibility-and-open-reviews) · [Project guide](#project-guide) · [Privacy](#privacy-and-license)
+
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Research objective
@@ -42,6 +42,7 @@ The proposed model is **SimpleRNN → LSTM → Dense output**. It is a research 
 | Adequate non-conversion follow-up | Not available per patient |
 
 Any future prediction example must use only information available at its index date and must predict a defined future interval. A final diagnosis or post-index observation cannot be used to construct the input.
+
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Research readiness
@@ -65,6 +66,7 @@ Training can be reconsidered only after an approved cohort has passed patient-li
 ### Source handling
 
 The Mexican and Lithuanian extracts retain different target meanings and are not harmonized into a combined training set. Preserve original files unchanged, retain source-to-processed mappings, document exclusions and transformations, and verify usage terms before any academic reuse.
+
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Application modules
@@ -79,6 +81,7 @@ The doctor-facing application is a mandatory project deliverable. The current Re
 | Clinical data management | Disabled pending approved fields and workflow |
 | Research prediction | Unavailable; no class or probability |
 | Prediction history and results | Empty state; no records or results |
+
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Target architecture
@@ -91,6 +94,7 @@ flowchart LR
     API --> ORM[SQLAlchemy ORM]
     ORM --> DB[(Supabase PostgreSQL + RLS)]
 ```
+
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 The separate offline research pipeline is:
@@ -107,6 +111,7 @@ flowchart LR
 ```
 
 These diagrams describe the **target design**, not deployed services. The current API exposes only non-sensitive liveness and readiness endpoints. Supabase, authentication, patient persistence, clinical APIs, model training, and inference are not active.
+
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Approved technology stack
@@ -120,6 +125,7 @@ These diagrams describe the **target design**, not deployed services. The curren
 | Engineering | pytest, Git/GitHub, VS Code, Jupyter Notebook |
 
 Only a subset is currently implemented. Do not introduce a different primary database or application framework without discussing it first.
+
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Data and model safeguards
@@ -145,6 +151,7 @@ The exact columns depend on the approved data dictionary. Templates do not repre
 - Report missingness, duplicates, identifier integrity, chronology, ranges, label certainty, follow-up, and leakage risks; do not silently discard records or outliers.
 - Fit any learned imputation, scaling, encoding, or feature selection using training patients only.
 - Fit learned imputation, scaling, encoding, and feature selection using training patients only.
+
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 Raw and patient-level processed files are excluded from Git. Use approved local storage and never upload restricted records to unapproved services.
@@ -200,6 +207,7 @@ There are no patient, visit, clinical-data, authentication, or prediction endpoi
 | Automated checks | Run the local Python and frontend suites |
 | Data utilities | Audit or validate only when required permitted source files are available locally |
 | Model training | Not enabled; blocked by cohort and target readiness |
+
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Quality checks
@@ -224,6 +232,7 @@ npm audit
 ```
 
 GitHub Actions runs the locked Python and frontend checks on pushes and pull requests to `main`. Passing software checks does not demonstrate clinical validity, model performance, dataset suitability, or production readiness.
+
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Accessibility and open reviews
@@ -231,6 +240,7 @@ GitHub Actions runs the locked Python and frontend checks on pushes and pull req
 The static application includes responsive layouts, keyboard-operable navigation, visible focus, contrast checks, and reduced-motion behavior. Native browser zoom, real screen-reader review, and representative clinical-user feedback remain pending. No accessibility certification is claimed.
 
 Clinical cohort access, ethics and governance, endpoint adjudication, index/horizon selection, authentication policy, and live patient workflows remain gated by the decisions in the master plan. Do not bypass these gates with synthetic clinical data or misleading success states.
+
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Project guide
@@ -275,6 +285,7 @@ For the current source inventory and safe interim-extract commands, use the [dat
 Never commit patient-level data, credentials, database URLs, API keys, or access tokens. Supabase service-role credentials must remain backend-only and must never appear in frontend variables or browser code. The browser must not connect directly to confidential clinical storage; future patient access must be mediated by authorized backend routes and approved database policies. Readiness indicators describe service configuration, not clinical readiness.
 
 Repository code is distributed under the [MIT License](LICENSE). That license does not grant rights to third-party datasets, publications, or clinical records; source-specific and institutional terms apply.
+
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ---
