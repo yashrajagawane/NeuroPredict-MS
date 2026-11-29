@@ -147,6 +147,7 @@ The exact columns depend on the approved data dictionary. Templates do not repre
 Every gate below is a requirement for a future approved research cohort, not a claim that the current data have passed it.
 
 1. Confirm documented source provenance, permission scope, and secure storage before processing a cohort.
+2. Verify one-to-one patient identifiers and genuine dated repeated visits; resolve duplicate and chronology issues explicitly.
 
 - Keep patients, visits, and outcomes linked in normalized tables; preserve true dates and observation order.
 - Keep all records from a patient within one evaluation partition.
