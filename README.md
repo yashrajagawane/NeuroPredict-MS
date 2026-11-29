@@ -142,6 +142,12 @@ A future eligible cohort must provide genuine patient-linked repeated observatio
 
 The exact columns depend on the approved data dictionary. Templates do not represent patient records and must never be populated with fictional values.
 
+### Future training readiness checklist
+
+Every gate below is a requirement for a future approved research cohort, not a claim that the current data have passed it.
+
+1. Confirm documented source provenance, permission scope, and secure storage before processing a cohort.
+
 - Keep patients, visits, and outcomes linked in normalized tables; preserve true dates and observation order.
 - Keep all records from a patient within one evaluation partition.
 - Fit learned preprocessing on training patients only.
