@@ -150,6 +150,7 @@ Every gate below is a requirement for a future approved research cohort, not a c
 2. Verify one-to-one patient identifiers and genuine dated repeated visits; resolve duplicate and chronology issues explicitly.
 3. Confirm baseline CIS status, diagnostic criteria, and the agreed prediction index date using source evidence.
 4. Define the prediction horizon and adjudicate conversion and adequate follow-up; retain censored or uncertain outcomes separately.
+5. Include only measurements available at or before the prediction index; exclude direct outcome and post-index information.
 
 - Keep patients, visits, and outcomes linked in normalized tables; preserve true dates and observation order.
 - Keep all records from a patient within one evaluation partition.
