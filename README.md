@@ -210,8 +210,6 @@ There are no patient, visit, clinical-data, authentication, or prediction endpoi
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
-## Quality checks
-
 ## Troubleshooting
 
 | Symptom | Check |
@@ -222,6 +220,8 @@ There are no patient, visit, clinical-data, authentication, or prediction endpoi
 | Local source audit cannot find a workbook | Confirm the permitted original source file is present in the expected Git-ignored local data path. Do not download restricted files automatically. |
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
+
+## Quality checks
 
 Run from the repository root:
 
