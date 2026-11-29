@@ -19,7 +19,7 @@
 
 ## Explore
 
-[Objective](#research-objective) · [Readiness](#research-readiness) · [Application](#application-modules) · [Architecture](#target-architecture) · [Approved stack](#approved-technology-stack) · [Data safeguards](#data-and-model-safeguards) · [Quick start](#quick-start) · [Checks](#quality-checks) · [Accessibility](#accessibility-and-open-reviews) · [FAQ](#frequently-asked-questions) · [Project guide](#project-guide) · [Privacy](#privacy-and-license)
+[Objective](#research-objective) · [Readiness](#research-readiness) · [Application](#application-modules) · [Architecture](#target-architecture) · [Approved stack](#approved-technology-stack) · [Data safeguards](#data-and-model-safeguards) · [Quick start](#quick-start) · [Troubleshooting](#troubleshooting) · [Checks](#quality-checks) · [Accessibility](#accessibility-and-open-reviews) · [FAQ](#frequently-asked-questions) · [Project guide](#project-guide) · [Privacy](#privacy-and-license)
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
@@ -211,6 +211,17 @@ There are no patient, visit, clinical-data, authentication, or prediction endpoi
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Quality checks
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Frontend reports API unavailable | Start the FastAPI process on port 8000; Vite proxies `/api/v1` there. |
+| Readiness shows database, authentication, or model unavailable | Expected in this scaffold; these integrations are not configured. |
+| Frontend dependency command fails | Confirm Node.js 24.22.2 is active, then run `npm ci` from the frontend directory. |
+| Local source audit cannot find a workbook | Confirm the permitted original source file is present in the expected Git-ignored local data path. Do not download restricted files automatically. |
+
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 Run from the repository root:
 
