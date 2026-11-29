@@ -152,6 +152,7 @@ Every gate below is a requirement for a future approved research cohort, not a c
 4. Define the prediction horizon and adjudicate conversion and adequate follow-up; retain censored or uncertain outcomes separately.
 5. Include only measurements available at or before the prediction index; exclude direct outcome and post-index information.
 6. Split by patient so every record from a patient remains in one partition; preserve a final test partition for evaluation.
+7. Fit imputation, scaling, encoding, and feature selection on training patients only, then apply the fitted transformations elsewhere.
 
 - Keep patients, visits, and outcomes linked in normalized tables; preserve true dates and observation order.
 - Keep all records from a patient within one evaluation partition.
