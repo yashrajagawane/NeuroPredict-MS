@@ -19,7 +19,7 @@
 
 ## Explore
 
-[Objective](#research-objective) · [Readiness](#research-readiness) · [Application](#application-modules) · [Architecture](#target-architecture) · [Approved stack](#approved-technology-stack) · [Data safeguards](#data-and-model-safeguards) · [Quick start](#quick-start) · [Checks](#quality-checks) · [Accessibility](#accessibility-and-open-reviews) · [Project guide](#project-guide) · [Privacy](#privacy-and-license)
+[Objective](#research-objective) · [Readiness](#research-readiness) · [Application](#application-modules) · [Architecture](#target-architecture) · [Approved stack](#approved-technology-stack) · [Data safeguards](#data-and-model-safeguards) · [Quick start](#quick-start) · [Checks](#quality-checks) · [Accessibility](#accessibility-and-open-reviews) · [FAQ](#frequently-asked-questions) · [Project guide](#project-guide) · [Privacy](#privacy-and-license)
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
@@ -240,6 +240,18 @@ GitHub Actions runs the locked Python and frontend checks on pushes and pull req
 The static application includes responsive layouts, keyboard-operable navigation, visible focus, contrast checks, and reduced-motion behavior. Native browser zoom, real screen-reader review, and representative clinical-user feedback remain pending. No accessibility certification is claimed.
 
 Clinical cohort access, ethics and governance, endpoint adjudication, index/horizon selection, authentication policy, and live patient workflows remain gated by the decisions in the master plan. Do not bypass these gates with synthetic clinical data or misleading success states.
+
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
+
+## Frequently asked questions
+
+**Can I run a prediction now?** No. There is no trained or validated model, and the current interface displays an unavailable state.
+
+**Can I use the interim cohorts for longitudinal training?** No. Their available files do not contain the required dated patient-linked visits and verified fixed-horizon outcomes.
+
+**Does a healthy API status mean the system is ready for clinical use?** No. The current health routes report only process and integration status; they do not expose patient workflows or establish clinical readiness.
+
+**Where is the authoritative project status?** In [PROJECT_MASTER_PLAN.md](PROJECT_MASTER_PLAN.md).
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
