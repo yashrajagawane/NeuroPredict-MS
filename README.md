@@ -154,6 +154,7 @@ Every gate below is a requirement for a future approved research cohort, not a c
 6. Split by patient so every record from a patient remains in one partition; preserve a final test partition for evaluation.
 7. Fit imputation, scaling, encoding, and feature selection on training patients only, then apply the fitted transformations elsewhere.
 8. Compare the proposed hybrid network with appropriate simpler baselines and report class prevalence and cohort limitations.
+9. Report clinically relevant metrics, uncertainty, calibration where appropriate, and limitations; do not rely on accuracy alone.
 
 - Keep patients, visits, and outcomes linked in normalized tables; preserve true dates and observation order.
 - Keep all records from a patient within one evaluation partition.
