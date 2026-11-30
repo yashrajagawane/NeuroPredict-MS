@@ -160,6 +160,32 @@ class PatientSplitUtilityTests(unittest.TestCase):
         self.assertEqual(assigned_ids, eligible_ids)
         self.assertEqual(len(train_ids) + len(validation_ids) + len(test_ids), 20)
         self.assertNotIn("TEST-SYNTHETIC-P-020", assigned_ids)
+        for partition in first.values():
+            partition_labels = {
+                outcome["conversion_status"]
+                for outcome in outcomes
+                if outcome["patient_id"] in partition
+            }
+            self.assertEqual(partition_labels, {"0", "1"})
+
+    def test_stratified_split_refuses_class_too_small_for_three_partitions(self) -> None:
+        patients, visits, outcomes = synthetic_ready_fixture()
+        for index, outcome in enumerate(outcomes):
+            outcome["conversion_status"] = "unknown" if index == 20 else ("1" if index < 2 else "0")
+            outcome["conversion_date"] = "2021-01-01" if index < 2 else ""
+        approvals = {
+            name: True
+            for name in (
+                "source_access_approved",
+                "baseline_cis_confirmed",
+                "label_adjudication_approved",
+                "feature_timing_reviewed",
+            )
+        }
+        assessment = assess_model_readiness(patients, visits, outcomes, approvals=approvals)
+        self.assertTrue(assessment["ready_for_modeling"])
+        with self.assertRaisesRegex(ModelDataReadinessError, "each require at least one patient"):
+            split_patient_ids(assessment, patients, visits, outcomes, seed=5)
 
 
 class InterimDatasetPreparationTests(unittest.TestCase):

@@ -143,22 +143,55 @@ def split_patient_ids(
     if abs(train_fraction + validation_fraction + test_fraction - 1.0) > 1e-9:
         raise ValueError("Split fractions must sum to 1.")
 
-    eligible = sorted(
-        {
-            row["patient_id"].strip()
-            for row in outcomes
-            if row["conversion_status"].strip() in {"0", "1"}
-        }
-    )
-    shuffled = eligible[:]
-    random.Random(seed).shuffle(shuffled)
-    train_end = int(len(shuffled) * train_fraction)
-    validation_end = train_end + int(len(shuffled) * validation_fraction)
-    return {
-        "train": shuffled[:train_end],
-        "validation": shuffled[train_end:validation_end],
-        "test": shuffled[validation_end:],
+    fractions = (train_fraction, validation_fraction, test_fraction)
+    labels = {
+        row["patient_id"].strip(): row["conversion_status"].strip()
+        for row in outcomes
+        if row["conversion_status"].strip() in {"0", "1"}
     }
+    by_class = {
+        label: sorted(patient_id for patient_id, value in labels.items() if value == label)
+        for label in ("0", "1")
+    }
+    too_small = {label: len(ids) for label, ids in by_class.items() if len(ids) < 3}
+    if too_small:
+        details = ", ".join(f"Class {label}: {count}" for label, count in too_small.items())
+        raise ModelDataReadinessError(
+            "Patient split refused; stratified train, validation, and test partitions "
+            f"each require at least one patient per class ({details})."
+        )
+
+    splits = {name: [] for name in ("train", "validation", "test")}
+    rng = random.Random(seed)
+    for label_ids in by_class.values():
+        rng.shuffle(label_ids)
+        raw_counts = [len(label_ids) * fraction for fraction in fractions]
+        counts = [int(value) for value in raw_counts]
+        for index in range(len(counts)):
+            if counts[index] == 0:
+                donor = max(
+                    (candidate for candidate, count in enumerate(counts) if count > 1),
+                    key=lambda candidate: counts[candidate] - raw_counts[candidate],
+                    default=None,
+                )
+                if donor is None:
+                    raise ModelDataReadinessError("Could not allocate every class to all partitions.")
+                counts[donor] -= 1
+                counts[index] = 1
+        remainder = len(label_ids) - sum(counts)
+        remainder_order = sorted(
+            range(len(counts)), key=lambda index: raw_counts[index] - int(raw_counts[index]), reverse=True
+        )
+        for index in remainder_order[:remainder]:
+            counts[index] += 1
+
+        start = 0
+        for name, count in zip(splits, counts, strict=True):
+            splits[name].extend(label_ids[start : start + count])
+            start += count
+    for patient_ids in splits.values():
+        rng.shuffle(patient_ids)
+    return splits
 
 
 def build_patient_sequences(
