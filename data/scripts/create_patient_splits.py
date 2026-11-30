@@ -31,12 +31,16 @@ def validate_output_path(
     except ValueError:
         repository_relative = None
     if repository_relative is not None and repository_relative.parts[:2] != ("data", "secure"):
-        raise ValueError("Patient-level split manifests inside the repository must be saved under data/secure/.")
+        raise ValueError(
+            "Patient-level split manifests inside the repository must be saved under data/secure/."
+        )
     if resolved_output.exists():
         if not resolved_output.is_file():
             raise ValueError("Split manifest output path exists and is not a file.")
         if not overwrite:
-            raise ValueError("Split manifest already exists; pass --overwrite to replace it deliberately.")
+            raise ValueError(
+                "Split manifest already exists; pass --overwrite to replace it deliberately."
+            )
     return resolved_output
 
 
@@ -47,7 +51,12 @@ def write_manifest(path: Path, rows: list[dict[str, str]], *, overwrite: bool) -
     temporary_path: Path | None = None
     try:
         with NamedTemporaryFile(
-            "w", newline="", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", delete=False
+            "w",
+            newline="",
+            encoding="utf-8",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            delete=False,
         ) as handle:
             temporary_path = Path(handle.name)
             writer = csv.DictWriter(
@@ -76,7 +85,9 @@ def main() -> int:
     parser.add_argument("--seed", required=True, type=int)
     parser.add_argument("--train-fraction", type=float, default=0.70)
     parser.add_argument("--validation-fraction", type=float, default=0.15)
-    parser.add_argument("--overwrite", action="store_true", help="Replace an existing manifest deliberately.")
+    parser.add_argument(
+        "--overwrite", action="store_true", help="Replace an existing manifest deliberately."
+    )
     for approval in (
         "source-access-approved",
         "baseline-cis-confirmed",

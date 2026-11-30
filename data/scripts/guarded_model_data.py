@@ -175,12 +175,16 @@ def split_patient_ids(
                     default=None,
                 )
                 if donor is None:
-                    raise ModelDataReadinessError("Could not allocate every class to all partitions.")
+                    raise ModelDataReadinessError(
+                        "Could not allocate every class to all partitions."
+                    )
                 counts[donor] -= 1
                 counts[index] = 1
         remainder = len(label_ids) - sum(counts)
         remainder_order = sorted(
-            range(len(counts)), key=lambda index: raw_counts[index] - int(raw_counts[index]), reverse=True
+            range(len(counts)),
+            key=lambda index: raw_counts[index] - int(raw_counts[index]),
+            reverse=True,
         )
         for index in remainder_order[:remainder]:
             counts[index] += 1
@@ -208,14 +212,14 @@ def build_patient_sequences(
     if not feature_columns:
         raise ValueError("At least one reviewed feature column is required.")
     normalized_features = [column.strip() for column in feature_columns if isinstance(column, str)]
-    if len(normalized_features) != len(feature_columns) or any(not column for column in normalized_features):
+    if len(normalized_features) != len(feature_columns) or any(
+        not column for column in normalized_features
+    ):
         raise ValueError("Feature column names must be nonblank strings.")
     if len(set(normalized_features)) != len(normalized_features):
         raise ValueError("Feature column names must be unique.")
     missing = sorted(
-        column
-        for column in normalized_features
-        if any(column not in row for row in visits)
+        column for column in normalized_features if any(column not in row for row in visits)
     )
     if missing:
         raise ValueError(f"Visit feature columns are absent: {', '.join(missing)}")

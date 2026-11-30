@@ -49,6 +49,19 @@ class PublicSourceAuditTests(unittest.TestCase):
 
 
 class LongitudinalContractTests(unittest.TestCase):
+    def test_missing_required_field_in_later_row_returns_validation_issue(self) -> None:
+        report = validate(
+            [{"patient_id": "P-001"}],
+            [
+                {"patient_id": "P-001", "visit_id": "V-001", "visit_date": "2020-01-01"},
+                {"patient_id": "P-001", "visit_id": "V-002"},
+            ],
+            [],
+        )
+        required_column_issues = {(issue["table"], issue["check"]) for issue in report["issues"]}
+        self.assertIn(("visits", "required_columns"), required_column_issues)
+        self.assertFalse(report["ready_for_modeling"])
+
     def test_calendar_horizon_clamps_leap_day_to_month_end(self) -> None:
         self.assertEqual(add_months(parse_date("2020-02-29"), 12).date().isoformat(), "2021-02-28")
 
@@ -184,10 +197,14 @@ class LongitudinalContractTests(unittest.TestCase):
                 "outcome_certainty": "TEST-ONLY",
             },
             {
-                "patient_id": "P-002", "index_date": "2020-06-01",
-                "prediction_horizon_months": "24", "conversion_status": "0",
-                "conversion_date": "", "last_follow_up_date": "2022-06-01",
-                "diagnostic_criteria_version": "TEST-ONLY", "outcome_certainty": "TEST-ONLY",
+                "patient_id": "P-002",
+                "index_date": "2020-06-01",
+                "prediction_horizon_months": "24",
+                "conversion_status": "0",
+                "conversion_date": "",
+                "last_follow_up_date": "2022-06-01",
+                "diagnostic_criteria_version": "TEST-ONLY",
+                "outcome_certainty": "TEST-ONLY",
             },
         ]
         self.assertTrue(validate(patients, visits, outcomes)["ready_for_modeling"])
@@ -198,12 +215,18 @@ class LongitudinalContractTests(unittest.TestCase):
             {"patient_id": "P-001", "visit_id": "V-001", "visit_date": "2020-01-01"},
             {"patient_id": "P-001", "visit_id": "V-002", "visit_date": "2020-06-01"},
         ]
-        outcomes = [{
-            "patient_id": "P-001", "index_date": "2020-06-01",
-            "prediction_horizon_months": "24", "conversion_status": "0",
-            "last_follow_up_date": "2022-06-01", "diagnostic_criteria_version": "TEST-ONLY",
-            "outcome_certainty": "TEST-ONLY", "conversion_date": "",
-        }]
+        outcomes = [
+            {
+                "patient_id": "P-001",
+                "index_date": "2020-06-01",
+                "prediction_horizon_months": "24",
+                "conversion_status": "0",
+                "last_follow_up_date": "2022-06-01",
+                "diagnostic_criteria_version": "TEST-ONLY",
+                "outcome_certainty": "TEST-ONLY",
+                "conversion_date": "",
+            }
+        ]
         report = validate(patients, visits, outcomes)
         self.assertFalse(report["ready_for_modeling"])
         self.assertIn("binary_class_coverage", {issue["check"] for issue in report["issues"]})

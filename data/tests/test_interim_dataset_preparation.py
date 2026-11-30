@@ -113,10 +113,15 @@ class PatientSplitUtilityTests(unittest.TestCase):
     def test_manifest_writer_publishes_complete_file_and_preserves_existing_file(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             destination = Path(temp_dir) / "manifest.csv"
-            rows = [{
-                "patient_id": "TEST-ONLY-P-001", "cohort_id": "TEST-ONLY",
-                "split": "train", "seed": "4", "conversion_status": "0",
-            }]
+            rows = [
+                {
+                    "patient_id": "TEST-ONLY-P-001",
+                    "cohort_id": "TEST-ONLY",
+                    "split": "train",
+                    "seed": "4",
+                    "conversion_status": "0",
+                }
+            ]
             write_manifest(destination, rows, overwrite=False)
             self.assertEqual(
                 destination.read_text(encoding="utf-8"),
@@ -144,7 +149,11 @@ class PatientSplitUtilityTests(unittest.TestCase):
             )
         }
         assessment = assess_model_readiness(patients, visits, outcomes, approvals=approvals)
-        for train_fraction, validation_fraction in ((float("nan"), 0.15), (0.7, float("inf")), (0.8, 0.2)):
+        for train_fraction, validation_fraction in (
+            (float("nan"), 0.15),
+            (0.7, float("inf")),
+            (0.8, 0.2),
+        ):
             with self.subTest(train=train_fraction, validation=validation_fraction):
                 with self.assertRaises(ValueError):
                     split_patient_ids(
@@ -439,10 +448,14 @@ class InterimDatasetPreparationTests(unittest.TestCase):
                 "outcome_certainty": "confirmed",
             },
             {
-                "patient_id": "P-002", "index_date": "2020-06-01",
-                "prediction_horizon_months": "24", "conversion_status": "1",
-                "conversion_date": "2021-01-01", "last_follow_up_date": "2022-07-01",
-                "diagnostic_criteria_version": "McDonald 2017", "outcome_certainty": "confirmed",
+                "patient_id": "P-002",
+                "index_date": "2020-06-01",
+                "prediction_horizon_months": "24",
+                "conversion_status": "1",
+                "conversion_date": "2021-01-01",
+                "last_follow_up_date": "2022-07-01",
+                "diagnostic_criteria_version": "McDonald 2017",
+                "outcome_certainty": "confirmed",
             },
         ]
         approvals = {
@@ -474,9 +487,13 @@ class InterimDatasetPreparationTests(unittest.TestCase):
 
         partial_visits = [dict(row) for row in visits]
         del partial_visits[-1]["edss"]
-        partial_assessment = assess_model_readiness(patients, partial_visits, outcomes, approvals=approvals)
+        partial_assessment = assess_model_readiness(
+            patients, partial_visits, outcomes, approvals=approvals
+        )
         with self.assertRaisesRegex(ValueError, "feature columns are absent"):
-            build_patient_sequences(partial_assessment, patients, partial_visits, outcomes, ["edss"])
+            build_patient_sequences(
+                partial_assessment, patients, partial_visits, outcomes, ["edss"]
+            )
 
 
 if __name__ == "__main__":

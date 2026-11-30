@@ -74,7 +74,7 @@ def add_missing_columns(
     required: set[str],
     records: list[dict[str, str]],
 ) -> None:
-    actual = set(records[0]) if records else set()
+    actual = set.intersection(*(set(record) for record in records)) if records else set()
     missing = sorted(required - actual)
     if missing:
         issues.append(
@@ -164,7 +164,9 @@ def validate(
                 "message": "visit_id values must be unique.",
             }
         )
-    orphan_visits = [row for row in visits if text_value(row.get("patient_id")) not in patient_id_set]
+    orphan_visits = [
+        row for row in visits if text_value(row.get("patient_id")) not in patient_id_set
+    ]
     if orphan_visits:
         issues.append(
             {
@@ -229,7 +231,9 @@ def validate(
                 ),
             }
         )
-    orphan_outcomes = [row for row in outcomes if text_value(row.get("patient_id")) not in patient_id_set]
+    orphan_outcomes = [
+        row for row in outcomes if text_value(row.get("patient_id")) not in patient_id_set
+    ]
     if orphan_outcomes:
         issues.append(
             {
