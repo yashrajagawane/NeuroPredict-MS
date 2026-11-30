@@ -207,18 +207,51 @@ def build_patient_sequences(
     _require_same_assessed_data(assessment, patients, visits, outcomes)
     if not feature_columns:
         raise ValueError("At least one reviewed feature column is required.")
-    missing = sorted(set(feature_columns) - (set(visits[0]) if visits else set()))
+    normalized_features = [column.strip() for column in feature_columns if isinstance(column, str)]
+    if len(normalized_features) != len(feature_columns) or any(not column for column in normalized_features):
+        raise ValueError("Feature column names must be nonblank strings.")
+    if len(set(normalized_features)) != len(normalized_features):
+        raise ValueError("Feature column names must be unique.")
+    missing = sorted(
+        column
+        for column in normalized_features
+        if any(column not in row for row in visits)
+    )
     if missing:
         raise ValueError(f"Visit feature columns are absent: {', '.join(missing)}")
     forbidden = {
         "patient_id",
         "visit_id",
+        "visit_date",
+        "index_date",
         "conversion_date",
         "conversion_status",
         "final_diagnosis",
+        "final_ms_diagnosis_flag",
+        "last_follow_up_date",
+        "prediction_horizon_months",
+        "diagnostic_criteria_version",
+        "outcome_certainty",
     }
-    if forbidden.intersection(feature_columns):
-        raise ValueError("Identifiers and outcome fields cannot be sequence features.")
+    forbidden_selected = sorted({column.lower() for column in normalized_features} & forbidden)
+    if forbidden_selected:
+        raise ValueError(
+            "Identifier, timestamp, and outcome fields cannot be sequence features: "
+            + ", ".join(forbidden_selected)
+        )
+    missing_values = sorted(
+        {
+            column
+            for row in visits
+            for column in normalized_features
+            if not isinstance(row.get(column), str) or not row[column].strip()
+        }
+    )
+    if missing_values:
+        raise ValueError(
+            "Missing feature values require a separately reviewed training-only preprocessing policy: "
+            + ", ".join(missing_values)
+        )
 
     indexes = {row["patient_id"].strip(): parse_date(row["index_date"]) for row in outcomes}
     labels = {row["patient_id"].strip(): row["conversion_status"].strip() for row in outcomes}
@@ -230,7 +263,7 @@ def build_patient_sequences(
             by_patient[patient_id].append(
                 {
                     "visit_date": date,
-                    "features": {column: row[column] for column in feature_columns},
+                    "features": {column: row[column] for column in normalized_features},
                 }
             )
 

@@ -411,6 +411,22 @@ class InterimDatasetPreparationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_patient_sequences(assessment, patients, visits, outcomes, ["patient_id"])
 
+        incomplete_visits = [dict(row) for row in visits]
+        incomplete_visits[-1]["edss"] = ""
+        incomplete_assessment = assess_model_readiness(
+            patients, incomplete_visits, outcomes, approvals=approvals
+        )
+        with self.assertRaisesRegex(ValueError, "Missing feature values"):
+            build_patient_sequences(
+                incomplete_assessment, patients, incomplete_visits, outcomes, ["edss"]
+            )
+
+        partial_visits = [dict(row) for row in visits]
+        del partial_visits[-1]["edss"]
+        partial_assessment = assess_model_readiness(patients, partial_visits, outcomes, approvals=approvals)
+        with self.assertRaisesRegex(ValueError, "feature columns are absent"):
+            build_patient_sequences(partial_assessment, patients, partial_visits, outcomes, ["edss"])
+
 
 if __name__ == "__main__":
     unittest.main()
