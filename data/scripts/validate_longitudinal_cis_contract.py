@@ -9,6 +9,7 @@ cannot be demonstrated.
 from __future__ import annotations
 
 import argparse
+import calendar
 import csv
 import json
 import sys
@@ -37,7 +38,17 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def parse_date(value: str) -> datetime:
+def text_value(value: Any) -> str:
+    """Normalize nullable CSV cells without treating null as the string "None"."""
+
+    return value.strip() if isinstance(value, str) else ""
+
+
+def parse_date(value: Any) -> datetime:
+    """Parse a nonblank ISO-8601 value and fail consistently for malformed cells."""
+
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Date value must be a nonblank string")
     value = value.strip()
     if value.endswith("Z"):
         value = value[:-1] + "+00:00"
@@ -45,6 +56,16 @@ def parse_date(value: str) -> datetime:
     if parsed.tzinfo is None:
         return parsed.replace(tzinfo=UTC)
     return parsed.astimezone(UTC)
+
+
+def add_months(value: datetime, months: int) -> datetime:
+    """Advance by calendar months, clamping to the destination month's last day."""
+
+    month_index = value.year * 12 + value.month - 1 + months
+    year, month_zero_based = divmod(month_index, 12)
+    month = month_zero_based + 1
+    day = min(value.day, calendar.monthrange(year, month)[1])
+    return value.replace(year=year, month=month, day=day)
 
 
 def add_missing_columns(
@@ -88,7 +109,7 @@ def validate(
             },
         }
 
-    patient_ids = [row["patient_id"].strip() for row in patients]
+    patient_ids = [text_value(row.get("patient_id")) for row in patients]
     blank_patient_ids = sum(not patient_id for patient_id in patient_ids)
     duplicate_patient_ids = len(patient_ids) - len(set(patient_ids))
     if blank_patient_ids:
@@ -113,7 +134,7 @@ def validate(
         )
     patient_id_set = set(patient_ids)
 
-    visit_ids = [row["visit_id"].strip() for row in visits]
+    visit_ids = [text_value(row.get("visit_id")) for row in visits]
     duplicate_visits = len(visit_ids) - len(set(visit_ids))
     if not visits:
         issues.append(
@@ -143,7 +164,7 @@ def validate(
                 "message": "visit_id values must be unique.",
             }
         )
-    orphan_visits = [row for row in visits if row["patient_id"].strip() not in patient_id_set]
+    orphan_visits = [row for row in visits if text_value(row.get("patient_id")) not in patient_id_set]
     if orphan_visits:
         issues.append(
             {
@@ -163,7 +184,7 @@ def validate(
         except (TypeError, ValueError):
             invalid_visit_dates += 1
             continue
-        visit_dates.setdefault(row["patient_id"].strip(), []).append(visit_date)
+        visit_dates.setdefault(text_value(row.get("patient_id")), []).append(visit_date)
     if invalid_visit_dates:
         issues.append(
             {
@@ -192,7 +213,7 @@ def validate(
         )
 
     duplicate_outcome_patients = len(outcomes) - len(
-        set(row["patient_id"].strip() for row in outcomes)
+        set(text_value(row.get("patient_id")) for row in outcomes)
     )
     if duplicate_outcome_patients:
         issues.append(
@@ -208,7 +229,7 @@ def validate(
                 ),
             }
         )
-    orphan_outcomes = [row for row in outcomes if row["patient_id"].strip() not in patient_id_set]
+    orphan_outcomes = [row for row in outcomes if text_value(row.get("patient_id")) not in patient_id_set]
     if orphan_outcomes:
         issues.append(
             {
@@ -219,7 +240,7 @@ def validate(
                 "message": "Outcomes reference patient IDs absent from patients.csv.",
             }
         )
-    outcome_patient_ids = {row["patient_id"].strip() for row in outcomes}
+    outcome_patient_ids = {text_value(row.get("patient_id")) for row in outcomes}
     patients_without_outcomes = patient_id_set - outcome_patient_ids
     if patients_without_outcomes:
         issues.append(
@@ -241,7 +262,7 @@ def validate(
     missing_diagnostic_criteria = 0
     missing_outcome_certainty = 0
     for row in outcomes:
-        status = row["conversion_status"].strip().lower()
+        status = text_value(row.get("conversion_status")).lower()
         status_counts[status] += 1
         if status not in ALLOWED_STATUSES:
             issues.append(
@@ -262,15 +283,18 @@ def validate(
         except (TypeError, ValueError):
             invalid_outcome_dates += 1
             continue
-        if status in {"0", "1"} and not row["diagnostic_criteria_version"].strip():
+        if status in {"0", "1"} and not text_value(row.get("diagnostic_criteria_version")):
             missing_diagnostic_criteria += 1
-        if status in {"0", "1"} and not row["outcome_certainty"].strip():
+        if status in {"0", "1"} and not text_value(row.get("outcome_certainty")):
             missing_outcome_certainty += 1
-        required_follow_up_days = horizon * 30.4375
-        if status == "0" and (last_follow_up - index_date).days < required_follow_up_days:
+        horizon_end = add_months(index_date, horizon)
+        if last_follow_up < index_date:
+            invalid_outcome_dates += 1
+            continue
+        if status == "0" and last_follow_up < horizon_end:
             insufficient_nonconversion_follow_up += 1
         if status == "1":
-            conversion_value = row["conversion_date"].strip()
+            conversion_value = text_value(row.get("conversion_date"))
             if not conversion_value:
                 invalid_conversion_windows += 1
                 continue
@@ -278,7 +302,7 @@ def validate(
                 conversion_date = parse_date(conversion_value)
                 if (
                     conversion_date <= index_date
-                    or (conversion_date - index_date).days > required_follow_up_days
+                    or conversion_date > horizon_end
                     or conversion_date > last_follow_up
                 ):
                     invalid_conversion_windows += 1

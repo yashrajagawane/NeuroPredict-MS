@@ -11,7 +11,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "data" / "scripts"))
 
 from audit_public_cis_sources import SOURCES, audit_source, run  # noqa: E402
-from validate_longitudinal_cis_contract import validate  # noqa: E402
+from validate_longitudinal_cis_contract import add_months, parse_date, validate  # noqa: E402
 
 
 class PublicSourceAuditTests(unittest.TestCase):
@@ -49,6 +49,14 @@ class PublicSourceAuditTests(unittest.TestCase):
 
 
 class LongitudinalContractTests(unittest.TestCase):
+    def test_calendar_horizon_clamps_leap_day_to_month_end(self) -> None:
+        self.assertEqual(add_months(parse_date("2020-02-29"), 12).date().isoformat(), "2021-02-28")
+
+    def test_missing_date_cells_raise_value_error_instead_of_attribute_error(self) -> None:
+        for value in (None, "", "   "):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                parse_date(value)
+
     def test_valid_minimal_contract_passes(self) -> None:
         patients = [{"patient_id": "P-001"}]
         visits = [
