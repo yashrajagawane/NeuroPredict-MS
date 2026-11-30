@@ -172,6 +172,28 @@ class LongitudinalContractTests(unittest.TestCase):
         ]
         self.assertTrue(validate(patients, visits, outcomes)["ready_for_modeling"])
 
+    def test_nonconversion_label_rejects_a_recorded_conversion_date(self) -> None:
+        patients = [{"patient_id": "P-001"}]
+        visits = [
+            {"patient_id": "P-001", "visit_id": "V-001", "visit_date": "2020-01-01"},
+            {"patient_id": "P-001", "visit_id": "V-002", "visit_date": "2020-06-01"},
+        ]
+        outcomes = [
+            {
+                "patient_id": "P-001",
+                "index_date": "2020-06-01",
+                "prediction_horizon_months": "24",
+                "conversion_status": "0",
+                "conversion_date": "2021-01-01",
+                "last_follow_up_date": "2022-06-01",
+                "diagnostic_criteria_version": "TEST-ONLY",
+                "outcome_certainty": "TEST-ONLY",
+            }
+        ]
+        report = validate(patients, visits, outcomes)
+        self.assertFalse(report["ready_for_modeling"])
+        self.assertIn("conversion_date_window", {issue["check"] for issue in report["issues"]})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -293,8 +293,10 @@ def validate(
             continue
         if status == "0" and last_follow_up < horizon_end:
             insufficient_nonconversion_follow_up += 1
+        conversion_value = text_value(row.get("conversion_date"))
+        if status != "1" and conversion_value:
+            invalid_conversion_windows += 1
         if status == "1":
-            conversion_value = text_value(row.get("conversion_date"))
             if not conversion_value:
                 invalid_conversion_windows += 1
                 continue
