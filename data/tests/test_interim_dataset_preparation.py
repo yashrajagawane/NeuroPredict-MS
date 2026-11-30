@@ -13,6 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "data" / "scripts"))
 
 from audit_public_cis_sources import SOURCES  # noqa: E402
+from create_patient_splits import validate_output_path  # noqa: E402
 from guarded_model_data import (  # noqa: E402
     ModelDataReadinessError,
     assess_model_readiness,
@@ -81,6 +82,34 @@ def synthetic_ready_fixture() -> tuple[
 
 
 class PatientSplitUtilityTests(unittest.TestCase):
+    def test_manifest_path_cannot_overwrite_inputs_or_enter_tracked_repo(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir) / "repo"
+            root.mkdir()
+            source = root / "patients.csv"
+            source.write_text("patient_id\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "must not overwrite"):
+                validate_output_path(source, (source,), root)
+            with self.assertRaisesRegex(ValueError, "data/secure"):
+                validate_output_path(root / "data" / "modeling" / "manifest.csv", (source,), root)
+            self.assertEqual(
+                validate_output_path(root / "data" / "secure" / "manifest.csv", (source,), root),
+                root / "data" / "secure" / "manifest.csv",
+            )
+
+    def test_existing_manifest_requires_explicit_overwrite(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir) / "repo"
+            destination = root / "data" / "secure" / "manifest.csv"
+            destination.parent.mkdir(parents=True)
+            destination.write_text("preserve this\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "already exists"):
+                validate_output_path(destination, (), root)
+            self.assertEqual(
+                validate_output_path(destination, (), root, overwrite=True), destination
+            )
+            self.assertEqual(destination.read_text(encoding="utf-8"), "preserve this\n")
+
     def test_split_rejects_nonfinite_or_empty_partition_fractions(self) -> None:
         patients, visits, outcomes = synthetic_ready_fixture()
         approvals = {
