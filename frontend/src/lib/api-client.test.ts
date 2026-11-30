@@ -33,6 +33,9 @@ describe("API URL configuration", () => {
     expect(() => apiUrl("health", { baseUrl: "https://api.example.test/v1?token=x" })).toThrow(
       "must not contain a query string or fragment",
     );
+    expect(() => apiUrl("health", { baseUrl: "https://user:secret@api.example.test/v1" })).toThrow(
+      "must not embed credentials",
+    );
     expect(() => apiUrl("health", { baseUrl: "//api.example.test/v1" })).toThrow(
       "must be absolute or root-relative",
     );

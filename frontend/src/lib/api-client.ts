@@ -46,6 +46,9 @@ export function apiUrl(path: string, configuration = apiConfiguration): string {
   if (isAbsoluteBase && base.protocol !== "http:" && base.protocol !== "https:") {
     throw new Error("API base URL must use HTTP or HTTPS.");
   }
+  if (base.username || base.password) {
+    throw new Error("API base URL must not embed credentials.");
+  }
   if (base.search || base.hash) {
     throw new Error("API base URL must not contain a query string or fragment.");
   }
