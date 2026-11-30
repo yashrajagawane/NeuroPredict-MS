@@ -291,7 +291,11 @@ def validate(
             missing_diagnostic_criteria += 1
         if status in {"0", "1"} and not text_value(row.get("outcome_certainty")):
             missing_outcome_certainty += 1
-        horizon_end = add_months(index_date, horizon)
+        try:
+            horizon_end = add_months(index_date, horizon)
+        except (OverflowError, ValueError):
+            invalid_outcome_dates += 1
+            continue
         if last_follow_up < index_date:
             invalid_outcome_dates += 1
             continue

@@ -62,6 +62,38 @@ class LongitudinalContractTests(unittest.TestCase):
         self.assertIn(("visits", "required_columns"), required_column_issues)
         self.assertFalse(report["ready_for_modeling"])
 
+    def test_unrepresentable_prediction_horizon_is_reported(self) -> None:
+        patients = [{"patient_id": "P-001"}, {"patient_id": "P-002"}]
+        visits = [
+            {"patient_id": patient_id, "visit_id": f"{patient_id}-1", "visit_date": "2020-01-01"}
+            for patient_id in ("P-001", "P-002")
+        ]
+        outcomes = [
+            {
+                "patient_id": "P-001",
+                "index_date": "2020-06-01",
+                "prediction_horizon_months": "999999999999",
+                "conversion_status": "0",
+                "conversion_date": "",
+                "last_follow_up_date": "2022-06-01",
+                "diagnostic_criteria_version": "TEST-ONLY",
+                "outcome_certainty": "TEST-ONLY",
+            },
+            {
+                "patient_id": "P-002",
+                "index_date": "2020-06-01",
+                "prediction_horizon_months": "24",
+                "conversion_status": "1",
+                "conversion_date": "2021-01-01",
+                "last_follow_up_date": "2022-06-01",
+                "diagnostic_criteria_version": "TEST-ONLY",
+                "outcome_certainty": "TEST-ONLY",
+            },
+        ]
+        report = validate(patients, visits, outcomes)
+        self.assertFalse(report["ready_for_modeling"])
+        self.assertIn("outcome_dates_and_horizon", {issue["check"] for issue in report["issues"]})
+
     def test_calendar_horizon_clamps_leap_day_to_month_end(self) -> None:
         self.assertEqual(add_months(parse_date("2020-02-29"), 12).date().isoformat(), "2021-02-28")
 
