@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import random
 from collections import defaultdict
 from datetime import datetime
@@ -134,6 +135,8 @@ def split_patient_ids(
 
     require_model_ready(assessment)
     _require_same_assessed_data(assessment, patients, visits, outcomes)
+    if not math.isfinite(train_fraction) or not math.isfinite(validation_fraction):
+        raise ValueError("Train and validation fractions must be finite numbers.")
     test_fraction = 1.0 - train_fraction - validation_fraction
     if min(train_fraction, validation_fraction, test_fraction) <= 0:
         raise ValueError("Train, validation, and test fractions must all be positive.")

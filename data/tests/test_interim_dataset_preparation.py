@@ -81,6 +81,31 @@ def synthetic_ready_fixture() -> tuple[
 
 
 class PatientSplitUtilityTests(unittest.TestCase):
+    def test_split_rejects_nonfinite_or_empty_partition_fractions(self) -> None:
+        patients, visits, outcomes = synthetic_ready_fixture()
+        approvals = {
+            name: True
+            for name in (
+                "source_access_approved",
+                "baseline_cis_confirmed",
+                "label_adjudication_approved",
+                "feature_timing_reviewed",
+            )
+        }
+        assessment = assess_model_readiness(patients, visits, outcomes, approvals=approvals)
+        for train_fraction, validation_fraction in ((float("nan"), 0.15), (0.7, float("inf")), (0.8, 0.2)):
+            with self.subTest(train=train_fraction, validation=validation_fraction):
+                with self.assertRaises(ValueError):
+                    split_patient_ids(
+                        assessment,
+                        patients,
+                        visits,
+                        outcomes,
+                        seed=9,
+                        train_fraction=train_fraction,
+                        validation_fraction=validation_fraction,
+                    )
+
     def test_model_operations_refuse_data_changed_after_assessment(self) -> None:
         patients, visits, outcomes = synthetic_ready_fixture()
         approvals = {
