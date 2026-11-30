@@ -65,13 +65,22 @@ function isApiLivenessResponse(value: unknown): value is ApiLivenessResponse {
 }
 
 function isApiReadinessResponse(value: unknown): value is ApiReadinessResponse {
-  return (
+  if (!(
     isRecord(value) &&
     (value.status === "ready" || value.status === "not_ready") &&
     isRecord(value.checks) &&
     typeof value.checks.database === "string" &&
     typeof value.checks.authentication === "string" &&
     typeof value.checks.model === "string"
+  )) {
+    return false;
+  }
+
+  return (
+    value.status !== "ready" ||
+    [value.checks.database, value.checks.authentication, value.checks.model].every(
+      (status) => status === "connected",
+    )
   );
 }
 

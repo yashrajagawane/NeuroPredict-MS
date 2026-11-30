@@ -108,4 +108,32 @@ describe("read-only API health contract", () => {
       "API health check returned an invalid response.",
     );
   });
+
+  it("rejects ready status when a required integration is unavailable", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((input: RequestInfo | URL) =>
+        Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve(
+              String(input).endsWith("health/live")
+                ? liveResponse
+                : {
+                    status: "ready",
+                    checks: {
+                      database: "connected",
+                      authentication: "not_configured",
+                      model: "connected",
+                    },
+                  },
+            ),
+        } as Response),
+      ),
+    );
+
+    await expect(getServiceHealth(new AbortController().signal)).rejects.toThrow(
+      "API health check returned an invalid response.",
+    );
+  });
 });
