@@ -152,6 +152,26 @@ class LongitudinalContractTests(unittest.TestCase):
             {issue["check"] for issue in report["issues"]},
         )
 
+    def test_class_one_on_calendar_horizon_boundary_is_valid(self) -> None:
+        patients = [{"patient_id": "P-001"}]
+        visits = [
+            {"patient_id": "P-001", "visit_id": "V-001", "visit_date": "2020-01-01"},
+            {"patient_id": "P-001", "visit_id": "V-002", "visit_date": "2020-06-01"},
+        ]
+        outcomes = [
+            {
+                "patient_id": "P-001",
+                "index_date": "2020-06-01",
+                "prediction_horizon_months": "24",
+                "conversion_status": "1",
+                "conversion_date": "2022-06-01",
+                "last_follow_up_date": "2022-06-01",
+                "diagnostic_criteria_version": "TEST-ONLY",
+                "outcome_certainty": "TEST-ONLY",
+            }
+        ]
+        self.assertTrue(validate(patients, visits, outcomes)["ready_for_modeling"])
+
 
 if __name__ == "__main__":
     unittest.main()
