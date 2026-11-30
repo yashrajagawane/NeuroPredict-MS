@@ -13,7 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "data" / "scripts"))
 
 from audit_public_cis_sources import SOURCES  # noqa: E402
-from create_patient_splits import validate_output_path  # noqa: E402
+from create_patient_splits import validate_output_path, write_manifest  # noqa: E402
 from guarded_model_data import (  # noqa: E402
     ModelDataReadinessError,
     assess_model_readiness,
@@ -109,6 +109,28 @@ class PatientSplitUtilityTests(unittest.TestCase):
                 validate_output_path(destination, (), root, overwrite=True), destination
             )
             self.assertEqual(destination.read_text(encoding="utf-8"), "preserve this\n")
+
+    def test_manifest_writer_publishes_complete_file_and_preserves_existing_file(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            destination = Path(temp_dir) / "manifest.csv"
+            rows = [{
+                "patient_id": "TEST-ONLY-P-001", "cohort_id": "TEST-ONLY",
+                "split": "train", "seed": "4", "conversion_status": "0",
+            }]
+            write_manifest(destination, rows, overwrite=False)
+            self.assertEqual(
+                destination.read_text(encoding="utf-8"),
+                "patient_id,cohort_id,split,seed,conversion_status\n"
+                "TEST-ONLY-P-001,TEST-ONLY,train,4,0\n",
+            )
+            with self.assertRaises(FileExistsError):
+                write_manifest(destination, [], overwrite=False)
+            self.assertIn("TEST-ONLY-P-001", destination.read_text(encoding="utf-8"))
+            write_manifest(destination, [], overwrite=True)
+            self.assertEqual(
+                destination.read_text(encoding="utf-8"),
+                "patient_id,cohort_id,split,seed,conversion_status\n",
+            )
 
     def test_split_rejects_nonfinite_or_empty_partition_fractions(self) -> None:
         patients, visits, outcomes = synthetic_ready_fixture()
