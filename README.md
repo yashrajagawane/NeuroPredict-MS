@@ -267,7 +267,7 @@ The data and application code has been reviewed for edge cases without changing 
 - Model-data operations bind to the exact patient, visit, and outcome records that passed assessment. Patient splits are deterministic and class-stratified when each outcome class has at least three eligible patients; too-small classes are refused instead of silently producing empty partitions.
 - Sequence generation includes only validated binary outcomes, orders observations by date, excludes post-index visits and refuses identifier, outcome, timestamp, absent, or blank feature columns. Missing-value imputation and scaling are not performed by this utility.
 - Split manifests cannot overwrite input tables, are restricted to `data/secure/` when written inside the repository, require explicit overwrite intent, and are published atomically.
-- The frontend rejects inconsistent API readiness responses and API URLs that are empty, external, malformed, or traverse outside the configured API prefix.
+- The frontend rejects inconsistent API readiness responses and API URLs that are empty, external, malformed, credential-bearing, or traverse outside the configured API prefix.
 
 These are software safeguards, not proof that any clinical cohort is suitable. The acquired public cohorts still do not qualify for the intended future CIS-to-MS task; no clinical split manifest or model sequence has been created, and training remains **NO-GO**.
 
