@@ -8,6 +8,8 @@ data.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import random
 from collections import defaultdict
 from datetime import datetime
@@ -18,6 +20,29 @@ from validate_longitudinal_cis_contract import parse_date, validate
 
 class ModelDataReadinessError(ValueError):
     """Raised when data do not meet the approved longitudinal model contract."""
+
+
+def _fingerprint(rows: list[dict[str, str]]) -> str:
+    serialized = json.dumps(rows, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
+
+
+def _require_same_assessed_data(
+    assessment: dict[str, Any],
+    patients: list[dict[str, str]],
+    visits: list[dict[str, str]],
+    outcomes: list[dict[str, str]],
+) -> None:
+    expected = assessment.get("data_fingerprints", {})
+    actual = {
+        "patients": _fingerprint(patients),
+        "visits": _fingerprint(visits),
+        "outcomes": _fingerprint(outcomes),
+    }
+    if actual != expected:
+        raise ModelDataReadinessError(
+            "Model-data operation refused; inputs differ from the assessed patient, visit, or outcome records."
+        )
 
 
 REQUIRED_APPROVALS = (
@@ -70,6 +95,11 @@ def assess_model_readiness(
         "contract_validation": contract,
         "missing_approvals": missing_approvals,
         "temporal_issues": temporal_issues,
+        "data_fingerprints": {
+            "patients": _fingerprint(patients),
+            "visits": _fingerprint(visits),
+            "outcomes": _fingerprint(outcomes),
+        },
     }
 
 
@@ -92,6 +122,8 @@ def require_model_ready(assessment: dict[str, Any]) -> None:
 
 def split_patient_ids(
     assessment: dict[str, Any],
+    patients: list[dict[str, str]],
+    visits: list[dict[str, str]],
     outcomes: list[dict[str, str]],
     *,
     seed: int,
@@ -101,6 +133,7 @@ def split_patient_ids(
     """Create an in-memory patient-level split after the approval gate passes."""
 
     require_model_ready(assessment)
+    _require_same_assessed_data(assessment, patients, visits, outcomes)
     test_fraction = 1.0 - train_fraction - validation_fraction
     if min(train_fraction, validation_fraction, test_fraction) <= 0:
         raise ValueError("Train, validation, and test fractions must all be positive.")
@@ -127,6 +160,7 @@ def split_patient_ids(
 
 def build_patient_sequences(
     assessment: dict[str, Any],
+    patients: list[dict[str, str]],
     visits: list[dict[str, str]],
     outcomes: list[dict[str, str]],
     feature_columns: Sequence[str],
@@ -134,6 +168,7 @@ def build_patient_sequences(
     """Build genuine pre-index visit sequences in memory after approval."""
 
     require_model_ready(assessment)
+    _require_same_assessed_data(assessment, patients, visits, outcomes)
     if not feature_columns:
         raise ValueError("At least one reviewed feature column is required.")
     missing = sorted(set(feature_columns) - (set(visits[0]) if visits else set()))

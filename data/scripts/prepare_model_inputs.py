@@ -41,7 +41,7 @@ def main() -> int:
     }
     assessment = assess_model_readiness(patients, visits, outcomes, approvals=approvals)
     require_model_ready(assessment)
-    sequences = build_patient_sequences(assessment, visits, outcomes, args.features)
+    sequences = build_patient_sequences(assessment, patients, visits, outcomes, args.features)
     print(
         json.dumps(
             {

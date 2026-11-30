@@ -43,6 +43,8 @@ def main() -> int:
     require_model_ready(assessment)
     splits = split_patient_ids(
         assessment,
+        patients,
+        visits,
         outcomes,
         seed=args.seed,
         train_fraction=args.train_fraction,

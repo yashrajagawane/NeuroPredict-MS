@@ -81,6 +81,23 @@ def synthetic_ready_fixture() -> tuple[
 
 
 class PatientSplitUtilityTests(unittest.TestCase):
+    def test_model_operations_refuse_data_changed_after_assessment(self) -> None:
+        patients, visits, outcomes = synthetic_ready_fixture()
+        approvals = {
+            name: True
+            for name in (
+                "source_access_approved",
+                "baseline_cis_confirmed",
+                "label_adjudication_approved",
+                "feature_timing_reviewed",
+            )
+        }
+        assessment = assess_model_readiness(patients, visits, outcomes, approvals=approvals)
+        changed_visits = [dict(row) for row in visits]
+        changed_visits[0]["edss"] = "changed-after-review"
+        with self.assertRaisesRegex(ModelDataReadinessError, "differ from the assessed"):
+            split_patient_ids(assessment, patients, changed_visits, outcomes, seed=8)
+
     def test_split_is_reproducible_disjoint_and_excludes_uncertain_labels(self) -> None:
         # These explicitly synthetic records exercise code behavior only; they
         # are not a cohort, a split manifest, or model-ready research data.
@@ -98,8 +115,8 @@ class PatientSplitUtilityTests(unittest.TestCase):
         )
         self.assertTrue(assessment["ready_for_modeling"])
 
-        first = split_patient_ids(assessment, outcomes, seed=34)
-        repeated = split_patient_ids(assessment, outcomes, seed=34)
+        first = split_patient_ids(assessment, patients, visits, outcomes, seed=34)
+        repeated = split_patient_ids(assessment, patients, visits, outcomes, seed=34)
 
         self.assertEqual(first, repeated)
         train_ids = set(first["train"])
@@ -268,9 +285,9 @@ class InterimDatasetPreparationTests(unittest.TestCase):
             )
             self.assertFalse(assessment["ready_for_modeling"])
             with self.assertRaises(ModelDataReadinessError):
-                split_patient_ids(assessment, outcomes, seed=7)
+                split_patient_ids(assessment, patients, visits, outcomes, seed=7)
             with self.assertRaises(ModelDataReadinessError):
-                build_patient_sequences(assessment, visits, outcomes, ["age_years"])
+                build_patient_sequences(assessment, patients, visits, outcomes, ["age_years"])
 
     def test_model_utilities_require_source_approvals(self) -> None:
         patients = [{"patient_id": "P-001"}]
@@ -298,7 +315,7 @@ class InterimDatasetPreparationTests(unittest.TestCase):
         )
         self.assertFalse(assessment["ready_for_modeling"])
         with self.assertRaises(ModelDataReadinessError):
-            split_patient_ids(assessment, outcomes, seed=7)
+            split_patient_ids(assessment, patients, visits, outcomes, seed=7)
 
     def test_approved_sequence_excludes_post_index_visits_and_patient_ids(self) -> None:
         patients = [{"patient_id": "P-001"}, {"patient_id": "P-002"}]
@@ -337,11 +354,11 @@ class InterimDatasetPreparationTests(unittest.TestCase):
         }
         assessment = assess_model_readiness(patients, visits, outcomes, approvals=approvals)
         self.assertTrue(assessment["ready_for_modeling"])
-        sequences = build_patient_sequences(assessment, visits, outcomes, ["edss"])
+        sequences = build_patient_sequences(assessment, patients, visits, outcomes, ["edss"])
         self.assertEqual(len(sequences), 2)
         self.assertEqual(len(sequences[0]["visits"]), 2)
         with self.assertRaises(ValueError):
-            build_patient_sequences(assessment, visits, outcomes, ["patient_id"])
+            build_patient_sequences(assessment, patients, visits, outcomes, ["patient_id"])
 
 
 if __name__ == "__main__":
