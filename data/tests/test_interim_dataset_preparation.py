@@ -301,10 +301,12 @@ class InterimDatasetPreparationTests(unittest.TestCase):
             split_patient_ids(assessment, outcomes, seed=7)
 
     def test_approved_sequence_excludes_post_index_visits_and_patient_ids(self) -> None:
-        patients = [{"patient_id": "P-001"}]
+        patients = [{"patient_id": "P-001"}, {"patient_id": "P-002"}]
         visits = [
             {"patient_id": "P-001", "visit_id": "V-001", "visit_date": "2020-01-01", "edss": "1"},
             {"patient_id": "P-001", "visit_id": "V-002", "visit_date": "2020-06-01", "edss": "2"},
+            {"patient_id": "P-002", "visit_id": "V-003", "visit_date": "2020-01-01", "edss": "1"},
+            {"patient_id": "P-002", "visit_id": "V-004", "visit_date": "2020-06-01", "edss": "2"},
         ]
         outcomes = [
             {
@@ -316,7 +318,13 @@ class InterimDatasetPreparationTests(unittest.TestCase):
                 "last_follow_up_date": "2022-07-01",
                 "diagnostic_criteria_version": "McDonald 2017",
                 "outcome_certainty": "confirmed",
-            }
+            },
+            {
+                "patient_id": "P-002", "index_date": "2020-06-01",
+                "prediction_horizon_months": "24", "conversion_status": "1",
+                "conversion_date": "2021-01-01", "last_follow_up_date": "2022-07-01",
+                "diagnostic_criteria_version": "McDonald 2017", "outcome_certainty": "confirmed",
+            },
         ]
         approvals = {
             name: True
@@ -330,7 +338,7 @@ class InterimDatasetPreparationTests(unittest.TestCase):
         assessment = assess_model_readiness(patients, visits, outcomes, approvals=approvals)
         self.assertTrue(assessment["ready_for_modeling"])
         sequences = build_patient_sequences(assessment, visits, outcomes, ["edss"])
-        self.assertEqual(len(sequences), 1)
+        self.assertEqual(len(sequences), 2)
         self.assertEqual(len(sequences[0]["visits"]), 2)
         with self.assertRaises(ValueError):
             build_patient_sequences(assessment, visits, outcomes, ["patient_id"])

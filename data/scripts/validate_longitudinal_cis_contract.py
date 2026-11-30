@@ -310,6 +310,20 @@ def validate(
                     invalid_conversion_windows += 1
             except (TypeError, ValueError):
                 invalid_conversion_windows += 1
+    missing_binary_classes = sorted({"0", "1"} - set(status_counts))
+    if missing_binary_classes:
+        issues.append(
+            {
+                "severity": "critical",
+                "table": "outcomes",
+                "check": "binary_class_coverage",
+                "missing_classes": missing_binary_classes,
+                "message": (
+                    "A supervised binary cohort must contain at least one validated "
+                    "Class 0 and one validated Class 1 outcome."
+                ),
+            }
+        )
     if invalid_outcome_dates:
         issues.append(
             {

@@ -58,10 +58,12 @@ class LongitudinalContractTests(unittest.TestCase):
                 parse_date(value)
 
     def test_valid_minimal_contract_passes(self) -> None:
-        patients = [{"patient_id": "P-001"}]
+        patients = [{"patient_id": "P-001"}, {"patient_id": "P-002"}]
         visits = [
             {"patient_id": "P-001", "visit_id": "V-001", "visit_date": "2020-01-01"},
             {"patient_id": "P-001", "visit_id": "V-002", "visit_date": "2020-06-01"},
+            {"patient_id": "P-002", "visit_id": "V-003", "visit_date": "2020-01-01"},
+            {"patient_id": "P-002", "visit_id": "V-004", "visit_date": "2020-06-01"},
         ]
         outcomes = [
             {
@@ -73,7 +75,17 @@ class LongitudinalContractTests(unittest.TestCase):
                 "diagnostic_criteria_version": "McDonald 2017",
                 "outcome_certainty": "confirmed",
                 "conversion_date": "",
-            }
+            },
+            {
+                "patient_id": "P-002",
+                "index_date": "2020-06-01",
+                "prediction_horizon_months": "24",
+                "conversion_status": "1",
+                "conversion_date": "2022-06-01",
+                "last_follow_up_date": "2022-06-01",
+                "diagnostic_criteria_version": "McDonald 2017",
+                "outcome_certainty": "confirmed",
+            },
         ]
         report = validate(patients, visits, outcomes)
         self.assertTrue(report["ready_for_modeling"])
@@ -153,10 +165,12 @@ class LongitudinalContractTests(unittest.TestCase):
         )
 
     def test_class_one_on_calendar_horizon_boundary_is_valid(self) -> None:
-        patients = [{"patient_id": "P-001"}]
+        patients = [{"patient_id": "P-001"}, {"patient_id": "P-002"}]
         visits = [
             {"patient_id": "P-001", "visit_id": "V-001", "visit_date": "2020-01-01"},
             {"patient_id": "P-001", "visit_id": "V-002", "visit_date": "2020-06-01"},
+            {"patient_id": "P-002", "visit_id": "V-003", "visit_date": "2020-01-01"},
+            {"patient_id": "P-002", "visit_id": "V-004", "visit_date": "2020-06-01"},
         ]
         outcomes = [
             {
@@ -168,9 +182,31 @@ class LongitudinalContractTests(unittest.TestCase):
                 "last_follow_up_date": "2022-06-01",
                 "diagnostic_criteria_version": "TEST-ONLY",
                 "outcome_certainty": "TEST-ONLY",
-            }
+            },
+            {
+                "patient_id": "P-002", "index_date": "2020-06-01",
+                "prediction_horizon_months": "24", "conversion_status": "0",
+                "conversion_date": "", "last_follow_up_date": "2022-06-01",
+                "diagnostic_criteria_version": "TEST-ONLY", "outcome_certainty": "TEST-ONLY",
+            },
         ]
         self.assertTrue(validate(patients, visits, outcomes)["ready_for_modeling"])
+
+    def test_single_class_cohort_is_not_model_ready(self) -> None:
+        patients = [{"patient_id": "P-001"}]
+        visits = [
+            {"patient_id": "P-001", "visit_id": "V-001", "visit_date": "2020-01-01"},
+            {"patient_id": "P-001", "visit_id": "V-002", "visit_date": "2020-06-01"},
+        ]
+        outcomes = [{
+            "patient_id": "P-001", "index_date": "2020-06-01",
+            "prediction_horizon_months": "24", "conversion_status": "0",
+            "last_follow_up_date": "2022-06-01", "diagnostic_criteria_version": "TEST-ONLY",
+            "outcome_certainty": "TEST-ONLY", "conversion_date": "",
+        }]
+        report = validate(patients, visits, outcomes)
+        self.assertFalse(report["ready_for_modeling"])
+        self.assertIn("binary_class_coverage", {issue["check"] for issue in report["issues"]})
 
     def test_nonconversion_label_rejects_a_recorded_conversion_date(self) -> None:
         patients = [{"patient_id": "P-001"}]
