@@ -82,6 +82,23 @@ def synthetic_ready_fixture() -> tuple[
 
 
 class PatientSplitUtilityTests(unittest.TestCase):
+    def test_sequence_builder_excludes_unknown_and_censored_outcomes(self) -> None:
+        patients, visits, outcomes = synthetic_ready_fixture()
+        approvals = {
+            name: True
+            for name in (
+                "source_access_approved",
+                "baseline_cis_confirmed",
+                "label_adjudication_approved",
+                "feature_timing_reviewed",
+            )
+        }
+        assessment = assess_model_readiness(patients, visits, outcomes, approvals=approvals)
+        sequences = build_patient_sequences(assessment, patients, visits, outcomes, ["edss"])
+        self.assertEqual(len(sequences), 20)
+        self.assertEqual({sequence["label"] for sequence in sequences}, {"0", "1"})
+        self.assertNotIn("TEST-SYNTHETIC-P-020", {sequence["patient_id"] for sequence in sequences})
+
     def test_manifest_path_cannot_overwrite_inputs_or_enter_tracked_repo(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir) / "repo"

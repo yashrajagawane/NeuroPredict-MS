@@ -257,13 +257,18 @@ def build_patient_sequences(
             + ", ".join(missing_values)
         )
 
-    indexes = {row["patient_id"].strip(): parse_date(row["index_date"]) for row in outcomes}
-    labels = {row["patient_id"].strip(): row["conversion_status"].strip() for row in outcomes}
+    eligible_outcomes = [row for row in outcomes if row["conversion_status"].strip() in {"0", "1"}]
+    indexes = {
+        row["patient_id"].strip(): parse_date(row["index_date"]) for row in eligible_outcomes
+    }
+    labels = {
+        row["patient_id"].strip(): row["conversion_status"].strip() for row in eligible_outcomes
+    }
     by_patient: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in visits:
         patient_id = row["patient_id"].strip()
         date = parse_date(row["visit_date"])
-        if date <= indexes[patient_id]:
+        if patient_id in indexes and date <= indexes[patient_id]:
             by_patient[patient_id].append(
                 {
                     "visit_date": date,
