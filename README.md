@@ -19,7 +19,7 @@
 
 ## Explore
 
-[Objective](#research-objective) · [Readiness](#research-readiness) · [Application](#application-modules) · [Architecture](#target-architecture) · [Approved stack](#approved-technology-stack) · [Data safeguards](#data-and-model-safeguards) · [Quick start](#quick-start) · [Troubleshooting](#troubleshooting) · [Checks](#quality-checks) · [Accessibility](#accessibility-and-open-reviews) · [FAQ](#frequently-asked-questions) · [Project guide](#project-guide) · [Privacy](#privacy-and-license)
+[Objective](#research-objective) · [Readiness](#research-readiness) · [Application](#application-modules) · [Architecture](#target-architecture) · [Approved stack](#approved-technology-stack) · [Data safeguards](#data-and-model-safeguards) · [Quick start](#quick-start) · [Troubleshooting](#troubleshooting) · [Checks](#quality-checks) · [Engineering review](#code-review-and-guarded-data-utilities) · [Accessibility](#accessibility-and-open-reviews) · [FAQ](#frequently-asked-questions) · [Project guide](#project-guide) · [Privacy](#privacy-and-license)
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
@@ -255,6 +255,23 @@ npm audit
 ```
 
 GitHub Actions runs the locked Python and frontend checks on pushes and pull requests to `main`. Passing software checks does not demonstrate clinical validity, model performance, dataset suitability, or production readiness.
+
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
+
+## Code review and guarded data utilities
+
+The data and application code has been reviewed for edge cases without changing or adding any source patient records. The current safeguards include:
+
+- Longitudinal contract checks reject missing required fields in any row, blank or invalid dates, unrepresentable horizons, contradictory conversion dates, inadequate Class 0 follow-up, and cohorts without both validated outcome classes.
+- Prediction horizons are evaluated as calendar months. Class 0 and Class 1 require follow-up and conversion evidence to agree with the declared index and horizon; unknown or censored outcomes remain distinct.
+- Model-data operations bind to the exact patient, visit, and outcome records that passed assessment. Patient splits are deterministic and class-stratified when each outcome class has at least three eligible patients; too-small classes are refused instead of silently producing empty partitions.
+- Sequence generation includes only validated binary outcomes, orders observations by date, excludes post-index visits and refuses identifier, outcome, timestamp, absent, or blank feature columns. Missing-value imputation and scaling are not performed by this utility.
+- Split manifests cannot overwrite input tables, are restricted to `data/secure/` when written inside the repository, require explicit overwrite intent, and are published atomically.
+- The frontend rejects inconsistent API readiness responses and API URLs that are empty, external, malformed, or traverse outside the configured API prefix.
+
+These are software safeguards, not proof that any clinical cohort is suitable. The acquired public cohorts still do not qualify for the intended future CIS-to-MS task; no clinical split manifest or model sequence has been created, and training remains **NO-GO**.
+
+Unit tests use explicitly synthetic in-memory fixtures; they do not represent patient data or research results. In the latest local verification, Python 3.12.10 passed 32/32 pytest tests, 28/28 data `unittest` tests, Ruff lint, and Ruff formatting. Frontend typecheck, ESLint, contrast checks, 29/29 Vitest tests, production build, and npm audit (0 reported vulnerabilities) also passed. The frontend checks ran under Node.js 22.22.3, while `frontend/package.json` declares Node.js `>=24.22.2 <25`; repeat them under the declared runtime before treating that environment as supported. These are local results; they do not claim a new hosted CI run.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
