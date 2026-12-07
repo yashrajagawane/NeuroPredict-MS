@@ -185,6 +185,17 @@ describe("research application shell", () => {
     }
   });
 
+  it("marks the current destination in the primary navigation", () => {
+    renderAt();
+    const navigation = screen.getByRole("navigation", { name: "Main navigation" });
+    const patientsLink = navigation.querySelector('a[href="/patients"]')!;
+
+    fireEvent.click(patientsLink);
+
+    expect(patientsLink).toHaveAttribute("aria-current", "page");
+    expect(navigation.querySelector('a[href="/visits"]')).not.toHaveAttribute("aria-current");
+  });
+
   it("provides a focusable skip-link destination for the main content", () => {
     renderAt();
 
