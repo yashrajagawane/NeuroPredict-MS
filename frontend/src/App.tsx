@@ -10,6 +10,7 @@ import {
   Menu,
   Stethoscope,
   UsersRound,
+  X,
 } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Link, NavLink, Outlet, Route, Routes, useLocation } from "react-router-dom";
@@ -112,19 +113,25 @@ function AppShell() {
         onKeyDown={handleDrawerKeyDown}
         className={`fixed inset-y-0 left-0 z-20 w-72 flex-col border-r border-border bg-white px-5 py-6 lg:flex ${menuOpen ? "flex" : "hidden"}`}
       >
-        <Link
-          className="flex items-center gap-3 rounded-lg"
-          to="/"
-          onClick={closeNavigation}
-        >
-          <span className="flex size-11 items-center justify-center rounded-xl bg-primary-quiet text-primary">
-            <HeartPulse aria-hidden="true" size={23} />
-          </span>
-          <span>
-            <span className="block text-sm font-bold tracking-tight">NeuroPredict MS</span>
-            <span className="block text-xs text-muted-foreground">Research workspace</span>
-          </span>
-        </Link>
+        <div className="flex items-start justify-between gap-2">
+          <Link className="flex items-center gap-3 rounded-lg" to="/" onClick={closeNavigation}>
+            <span className="flex size-11 items-center justify-center rounded-xl bg-primary-quiet text-primary">
+              <HeartPulse aria-hidden="true" size={23} />
+            </span>
+            <span>
+              <span className="block text-sm font-bold tracking-tight">NeuroPredict MS</span>
+              <span className="block text-xs text-muted-foreground">Research workspace</span>
+            </span>
+          </Link>
+          <button
+            aria-label="Close navigation drawer"
+            className="flex size-10 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 lg:hidden"
+            onClick={closeNavigation}
+            type="button"
+          >
+            <X aria-hidden="true" size={18} />
+          </button>
+        </div>
 
         <p className="mb-2 mt-9 px-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
           Workspace
@@ -165,9 +172,11 @@ function AppShell() {
 
       {menuOpen && (
         <button
-          aria-label="Close navigation drawer"
+          aria-hidden="true"
           className="fixed inset-0 z-10 bg-slate-950/30 lg:hidden"
           onClick={closeNavigation}
+          tabIndex={-1}
+          type="button"
         />
       )}
 

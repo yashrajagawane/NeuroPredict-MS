@@ -255,6 +255,18 @@ describe("research application shell", () => {
     expect(trigger).toHaveFocus();
   });
 
+  it("offers an in-drawer close control and restores focus to its trigger", () => {
+    renderAt();
+    const trigger = screen.getByRole("button", { name: "Open navigation menu" });
+    fireEvent.click(trigger);
+
+    const closeButton = screen.getByRole("button", { name: "Close navigation drawer" });
+    fireEvent.click(closeButton);
+
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(trigger).toHaveFocus();
+  });
+
   it("closes the mobile drawer when the viewport enters the desktop layout", () => {
     let onBreakpointChange: ((event: MediaQueryListEvent) => void) | undefined;
     vi.stubGlobal(
