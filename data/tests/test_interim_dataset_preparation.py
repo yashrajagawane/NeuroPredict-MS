@@ -489,6 +489,24 @@ class InterimDatasetPreparationTests(unittest.TestCase):
         sequences = build_patient_sequences(assessment, patients, visits, outcomes, ["edss"])
         self.assertEqual(len(sequences), 2)
         self.assertEqual(len(sequences[0]["visits"]), 2)
+
+        visits_with_post_index_gap = [dict(row) for row in visits]
+        visits_with_post_index_gap.append(
+            {
+                "patient_id": "P-001",
+                "visit_id": "V-005",
+                "visit_date": "2021-01-01",
+                "edss": "",
+            }
+        )
+        post_index_assessment = assess_model_readiness(
+            patients, visits_with_post_index_gap, outcomes, approvals=approvals
+        )
+        post_index_sequences = build_patient_sequences(
+            post_index_assessment, patients, visits_with_post_index_gap, outcomes, ["edss"]
+        )
+        self.assertEqual(len(post_index_sequences[0]["visits"]), 2)
+
         with self.assertRaises(ValueError):
             build_patient_sequences(assessment, patients, visits, outcomes, ["patient_id"])
 

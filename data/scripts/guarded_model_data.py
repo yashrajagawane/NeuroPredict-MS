@@ -218,11 +218,6 @@ def build_patient_sequences(
         raise ValueError("Feature column names must be nonblank strings.")
     if len(set(normalized_features)) != len(normalized_features):
         raise ValueError("Feature column names must be unique.")
-    missing = sorted(
-        column for column in normalized_features if any(column not in row for row in visits)
-    )
-    if missing:
-        raise ValueError(f"Visit feature columns are absent: {', '.join(missing)}")
     forbidden = {
         "patient_id",
         "visit_id",
@@ -243,10 +238,33 @@ def build_patient_sequences(
             "Identifier, timestamp, and outcome fields cannot be sequence features: "
             + ", ".join(forbidden_selected)
         )
+
+    eligible_outcomes = [row for row in outcomes if row["conversion_status"].strip() in {"0", "1"}]
+    indexes = {
+        row["patient_id"].strip(): parse_date(row["index_date"]) for row in eligible_outcomes
+    }
+    labels = {
+        row["patient_id"].strip(): row["conversion_status"].strip() for row in eligible_outcomes
+    }
+    eligible_visits: list[tuple[dict[str, str], datetime]] = []
+    for row in visits:
+        patient_id = row["patient_id"].strip()
+        if patient_id not in indexes:
+            continue
+        visit_date = parse_date(row["visit_date"])
+        if visit_date <= indexes[patient_id]:
+            eligible_visits.append((row, visit_date))
+    missing = sorted(
+        column
+        for column in normalized_features
+        if any(column not in row for row, _ in eligible_visits)
+    )
+    if missing:
+        raise ValueError(f"Visit feature columns are absent: {', '.join(missing)}")
     missing_values = sorted(
         {
             column
-            for row in visits
+            for row, _ in eligible_visits
             for column in normalized_features
             if not isinstance(row.get(column), str) or not row[column].strip()
         }
@@ -257,24 +275,15 @@ def build_patient_sequences(
             + ", ".join(missing_values)
         )
 
-    eligible_outcomes = [row for row in outcomes if row["conversion_status"].strip() in {"0", "1"}]
-    indexes = {
-        row["patient_id"].strip(): parse_date(row["index_date"]) for row in eligible_outcomes
-    }
-    labels = {
-        row["patient_id"].strip(): row["conversion_status"].strip() for row in eligible_outcomes
-    }
     by_patient: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for row in visits:
+    for row, date in eligible_visits:
         patient_id = row["patient_id"].strip()
-        date = parse_date(row["visit_date"])
-        if patient_id in indexes and date <= indexes[patient_id]:
-            by_patient[patient_id].append(
-                {
-                    "visit_date": date,
-                    "features": {column: row[column] for column in normalized_features},
-                }
-            )
+        by_patient[patient_id].append(
+            {
+                "visit_date": date,
+                "features": {column: row[column] for column in normalized_features},
+            }
+        )
 
     sequences = []
     for patient_id in sorted(indexes):
