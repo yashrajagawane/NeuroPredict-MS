@@ -168,6 +168,23 @@ describe("research application shell", () => {
     );
   });
 
+  it("reaches each static workspace module from the primary navigation", async () => {
+    renderAt();
+    const navigation = screen.getByRole("navigation", { name: "Main navigation" });
+    const destinations = [
+      ["/patients", "Patient management"],
+      ["/visits", "Patient visit history"],
+      ["/clinical-data", "Clinical data entry"],
+      ["/research-prediction", "Research prediction is unavailable"],
+      ["/prediction-history", "Prediction history"],
+    ] as const;
+
+    for (const [path, heading] of destinations) {
+      fireEvent.click(navigation.querySelector(`a[href="${path}"]`)!);
+      await waitFor(() => expect(screen.getByRole("heading", { name: heading })).toHaveFocus());
+    }
+  });
+
   it("provides a focusable skip-link destination for the main content", () => {
     renderAt();
 
