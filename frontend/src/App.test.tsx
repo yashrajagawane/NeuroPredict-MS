@@ -303,6 +303,19 @@ describe("research application shell", () => {
     expect(trigger).toHaveFocus();
   });
 
+  it("dismisses the mobile drawer when the backdrop is clicked", () => {
+    renderAt();
+    const trigger = screen.getByRole("button", { name: "Open navigation menu" });
+    fireEvent.click(trigger);
+    const backdrop = document.querySelector('button[aria-hidden="true"]');
+
+    expect(backdrop).not.toBeNull();
+    fireEvent.click(backdrop!);
+
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(trigger).toHaveFocus();
+  });
+
   it("closes the mobile drawer when the viewport enters the desktop layout", () => {
     let onBreakpointChange: ((event: MediaQueryListEvent) => void) | undefined;
     vi.stubGlobal(
