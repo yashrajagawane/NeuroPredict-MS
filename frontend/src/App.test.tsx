@@ -239,6 +239,14 @@ describe("research application shell", () => {
     expect(screen.getByText(/No login form or session is active/)).toBeVisible();
   });
 
+  it("renders an unavailable state for unrecognized routes", () => {
+    renderAt("/unrecognized-route");
+
+    expect(screen.getByRole("heading", { name: "Page not found" })).toBeVisible();
+    expect(screen.getByText(/No patient records or prediction results are loaded/)).toBeVisible();
+    expect(screen.getByRole("link", { name: "Back to overview" })).toHaveAttribute("href", "/");
+  });
+
   it("exposes the mobile navigation state to assistive technology", () => {
     renderAt();
     const openButton = screen.getByRole("button", { name: "Open navigation menu" });
