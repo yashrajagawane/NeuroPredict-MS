@@ -202,7 +202,11 @@ function AppShell() {
           treatment decisions.
         </div>
 
-        <main id="main-content" className="mx-auto max-w-7xl px-5 py-8 md:px-9 md:py-10">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="mx-auto max-w-7xl px-5 py-8 md:px-9 md:py-10"
+        >
           <Outlet />
         </main>
 

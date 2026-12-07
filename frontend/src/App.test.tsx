@@ -168,6 +168,15 @@ describe("research application shell", () => {
     );
   });
 
+  it("provides a focusable skip-link destination for the main content", () => {
+    renderAt();
+
+    const skipLink = screen.getByRole("link", { name: "Skip to main content" });
+
+    expect(skipLink).toHaveAttribute("href", "#main-content");
+    expect(screen.getByRole("main")).toHaveAttribute("tabindex", "-1");
+  });
+
   it("keeps registration controls disabled and does not save a patient", () => {
     renderAt("/patients/register");
 
