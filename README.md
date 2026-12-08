@@ -376,18 +376,30 @@ For the current source inventory and safe interim-extract commands, use the [dat
 
 ```text
 .
+├── .github/workflows/ci.yml   Locked Python and frontend checks
 ├── backend/                   FastAPI health-only scaffold
+│   ├── app/main.py            Liveness and readiness routes
+│   └── tests/                  Health and readiness contract tests
 ├── data/
-│   ├── raw/                   Local source files; Git-ignored
-│   ├── processed/             Local patient-level exports; Git-ignored
-│   ├── reports/               Provenance and readiness evidence
-│   ├── scripts/               Auditing and guarded data utilities
-│   └── tests/                 Data-contract and audit tests
-├── frontend/                  React + TypeScript application
-├── MS_Prediction_Project_Handoff/
-├── PROJECT_MASTER_PLAN.md
-└── DEVELOPMENT.md
+│   ├── audit/                 Public-source audit artifacts
+│   ├── contract/              Proposed longitudinal schemas and access specifications
+│   ├── reports/               Provenance, quality, readiness, and modeling reports
+│   ├── scripts/               Source audit, validation, split, and guarded input utilities
+│   ├── templates/             Empty patients, visits, and outcomes CSV templates
+│   └── tests/                 Source audit and interim preparation tests
+├── frontend/                  React + TypeScript + Vite application
+│   ├── scripts/                Contrast validation
+│   └── src/                    Routes, static modules, UI, and frontend tests
+├── MS_Prediction_Project_Handoff/  Product, data, safety, architecture, and roadmap specs
+├── output/                    Approved technology-stack assessment
+├── PROJECT_DEPENDENCY_REASSESSMENT.md
+├── PROJECT_MASTER_PLAN.md     Authoritative phase tracker
+├── DEVELOPMENT.md             Environment and development guidance
+├── pyproject.toml              Python tooling configuration
+└── requirements-*.lock        Locked Python dependencies
 ```
+
+Raw and patient-level processed data paths are Git-ignored and are not part of the tracked repository tree. See `.gitignore` and the [data guide](data/README.md) before working with any locally approved source files.
 
 </details>
 
