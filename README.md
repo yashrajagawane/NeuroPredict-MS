@@ -315,7 +315,17 @@ Unit tests use explicitly synthetic in-memory fixtures; they do not represent pa
 
 ## Accessibility and open reviews
 
-The static application includes responsive layouts, keyboard-operable navigation with an in-drawer close action, a focusable skip-link destination, visible focus, contrast checks, and reduced-motion behavior. Tests cover all workspace module routes, active navigation semantics, unknown-route fallback, and drawer dismissal. Native browser zoom, real screen-reader review, and representative clinical-user feedback remain pending. No accessibility certification is claimed.
+The static application has keyboard-operable navigation, a visible in-drawer close action, a focusable skip-link destination, route-change heading focus, visible focus styling, contrast checks, and reduced-motion behavior.
+
+| Review area | Evidence or status |
+|---|---|
+| Keyboard navigation | Automated tests cover drawer close and dismissal behavior, focus restoration, and route navigation. |
+| Routes and navigation | Tests cover all six application modules, active-page semantics, and the unknown-route fallback. |
+| Contrast and motion | The project contrast checker and reduced-motion styling are implemented and locally checked. |
+| Browser zoom | Native browser zoom testing remains pending; viewport-width checks are not a substitute. |
+| Screen reader | Review with an actual screen reader remains pending. |
+| Clinical-user review | Representative clinician feedback remains pending until reviewers participate. |
+| Certification | No accessibility certification or complete conformance claim is made. |
 
 Clinical cohort access, ethics and governance, endpoint adjudication, index/horizon selection, authentication policy, and live patient workflows remain gated by the decisions in the master plan. Do not bypass these gates with synthetic clinical data or misleading success states.
 
