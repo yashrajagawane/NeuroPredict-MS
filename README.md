@@ -174,6 +174,12 @@ A future eligible cohort must provide genuine patient-linked repeated observatio
 
 The exact columns depend on the approved data dictionary. Templates do not represent patient records and must never be populated with fictional values.
 
+### Reusable utilities versus current data readiness
+
+The repository contains reusable validation, patient-level splitting, and sequence-preparation utilities for a future cohort that meets the documented contracts. They are guarded: valid linked patient, visit, and outcome tables, a verified binary target, a defined index/horizon, and usable pre-index observations are required. The current Mexican and Lithuanian interim extracts do not meet those conditions, so the utilities have not produced clinical splits or model inputs.
+
+The utilities do not perform learned imputation, scaling, feature selection, or outcome guessing. Any such transformations must be designed for the approved cohort and fitted only on training patients after the cohort and evaluation protocol have passed review.
+
 ### Future training readiness checklist
 
 Every gate below is a requirement for a future approved research cohort, not a claim that the current data have passed it.
