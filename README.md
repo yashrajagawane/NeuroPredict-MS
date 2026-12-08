@@ -19,7 +19,23 @@
 
 ## Explore
 
-[Objective](#research-objective) · [Readiness](#research-readiness) · [Application](#application-modules) · [Architecture](#target-architecture) · [Approved stack](#approved-technology-stack) · [Data safeguards](#data-and-model-safeguards) · [Quick start](#quick-start) · [Troubleshooting](#troubleshooting) · [Checks](#quality-checks) · [Engineering review](#code-review-and-guarded-data-utilities) · [Accessibility](#accessibility-and-open-reviews) · [FAQ](#frequently-asked-questions) · [Project guide](#project-guide) · [Privacy](#privacy-and-license)
+[At a glance](#implementation-at-a-glance) · [Objective](#research-objective) · [Readiness](#research-readiness) · [Latest changes](#latest-implementation-updates) · [Application](#application-modules) · [Architecture](#target-architecture) · [Approved stack](#approved-technology-stack) · [Data safeguards](#data-and-model-safeguards) · [Quick start](#quick-start) · [Troubleshooting](#troubleshooting) · [Checks](#quality-checks) · [Engineering review](#code-review-and-guarded-data-utilities) · [Accessibility](#accessibility-and-open-reviews) · [FAQ](#frequently-asked-questions) · [Project guide](#project-guide) · [Privacy](#privacy-and-license)
+
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
+
+## Implementation at a glance
+
+| Area | Current state |
+|---|---|
+| Research goal | Future CIS-to-MS conversion prediction from genuine longitudinal records |
+| Eligible training cohort | None approved; longitudinal training remains **NO-GO** |
+| Acquired interim cohorts | Mexican: 273 source rows / 272 unique source IDs; Lithuanian: 138 unique patients; kept separate |
+| Model | SimpleRNN → LSTM → Dense is proposed; no model has been trained |
+| Application | Six static research modules; only non-sensitive health/readiness API routes are active |
+| Clinical workflows | Authentication, patient persistence, clinical submission, and prediction are unavailable |
+| Project progress | See the [master phase tracker](PROJECT_MASTER_PLAN.md); phases remain in progress where acceptance criteria are unmet |
+
+The cohort counts describe the audited public extracts, not eligible future-conversion patients. See [research readiness](#research-readiness) and the linked evidence reports for details.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
