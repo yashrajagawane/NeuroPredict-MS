@@ -292,6 +292,19 @@ npm run build
 npm audit
 ```
 
+### Latest recorded local verification
+
+| Check | Result | Environment note |
+|---|---|---|
+| Python pytest | 32/32 passed | Most recent repository rerun: CPython 3.13.5; project target is Python 3.12. |
+| Data `unittest` | 28/28 passed | Most recent repository rerun: CPython 3.13.5. |
+| Ruff lint and format | Commands are documented above; not rerun in the most recent shell | Ruff was unavailable there. Earlier verification was recorded in the master plan. |
+| Frontend typecheck, ESLint, contrast, Vitest | Passed; Vitest 35/35 | Node 22.22.3 was used; package requires `>=24.22.2 <25`. |
+| Frontend production build | Passed | Same Node runtime limitation applies. |
+| npm audit | Passed; 0 vulnerabilities | Clean install resolved patched `cross-spawn` 7.1.2 and `minimatch` 11.0.10. |
+
+These are local checks, not a new hosted CI result. Passing software tests does not establish clinical validity, dataset suitability, model performance, or production readiness.
+
 GitHub Actions runs the locked Python and frontend checks on pushes and pull requests to `main`. Passing software checks does not demonstrate clinical validity, model performance, dataset suitability, or production readiness.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
@@ -309,7 +322,7 @@ The data and application code has been reviewed for edge cases without changing 
 
 These are software safeguards, not proof that any clinical cohort is suitable. The acquired public cohorts still do not qualify for the intended future CIS-to-MS task; no clinical split manifest or model sequence has been created, and training remains **NO-GO**.
 
-Unit tests use explicitly synthetic in-memory fixtures; they do not represent patient data or research results. The latest repository test rerun used CPython 3.13.5 and passed 32/32 pytest tests and 28/28 data `unittest` tests. Ruff was unavailable in that shell and was not rerun; the previous recorded Python 3.12.10 verification passed Ruff lint and formatting. Frontend typecheck, ESLint, contrast checks, 35/35 Vitest tests, production build, and npm audit passed; audit reported 0 vulnerabilities after a clean install with patched compatible transitive dependencies (`cross-spawn` 7.1.2 and `minimatch` 11.0.10). The frontend checks ran under Node.js 22.22.3, while `frontend/package.json` declares Node.js `>=24.22.2 <25`; repeat them under the declared runtime before treating that environment as supported. These are local results; they do not claim a new hosted CI run.
+Unit tests use explicitly synthetic in-memory fixtures; they do not represent patient data or research results.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
