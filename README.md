@@ -85,6 +85,22 @@ The Mexican and Lithuanian extracts retain different target meanings and are not
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
+## Latest implementation updates
+
+The latest verified work advances reusable software foundations without treating the interim cohorts as training data:
+
+| Area | Update |
+|---|---|
+| Longitudinal utilities | Sequence checks ignore post-index visits before checking required pre-index feature completeness. No clinical sequences were generated. |
+| Navigation accessibility | Added a focusable skip-link destination, a visible mobile drawer close control, and focus restoration after drawer dismissal. |
+| Route coverage | Tests exercise the six static application modules, active navigation, and safe handling of unknown routes. |
+| Dependency maintenance | Patched transitive frontend dependencies to `cross-spawn` 7.1.2 and `minimatch` 11.0.10; the clean-install audit reported zero vulnerabilities. |
+| Project tracking | Updated the README and phase tracker with evidence and unresolved limitations; no phase was marked complete solely for these changes. |
+
+These updates do not enable patient persistence, clinical data entry, authenticated workflows, model inference, or training. See [quality checks](#quality-checks) for the verification environment and its limitations.
+
+<p align="right"><a href="#readme-top">Back to top ↑</a></p>
+
 ## Application modules
 
 The doctor-facing application is a mandatory project deliverable. The current React application provides static layouts and explicit unavailable states; it is not connected to clinical records.
