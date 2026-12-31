@@ -1,0 +1,344 @@
+{
+  "seed": 42,
+  "split_unit": "Patient_ID",
+  "development_patients": 1600,
+  "excluded_previously_evaluated_patients": 400,
+  "development_patient_sha256": "5d4de950b7442abc4aac6bf4f202453a87902da66a0d4ac0d9632525a866a332",
+  "outer_folds": [
+    {
+      "fold": 1,
+      "train_patients": 1280,
+      "validation_patients": 320,
+      "train_class_counts": {
+        "MS": 640,
+        "Non_MS": 640
+      },
+      "validation_class_counts": {
+        "MS": 160,
+        "Non_MS": 160
+      },
+      "inner_folds": [
+        {
+          "fold": 1,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 2,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 3,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 4,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "train_patients": 1280,
+      "validation_patients": 320,
+      "train_class_counts": {
+        "MS": 640,
+        "Non_MS": 640
+      },
+      "validation_class_counts": {
+        "MS": 160,
+        "Non_MS": 160
+      },
+      "inner_folds": [
+        {
+          "fold": 1,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 2,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 3,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 4,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "train_patients": 1280,
+      "validation_patients": 320,
+      "train_class_counts": {
+        "MS": 640,
+        "Non_MS": 640
+      },
+      "validation_class_counts": {
+        "MS": 160,
+        "Non_MS": 160
+      },
+      "inner_folds": [
+        {
+          "fold": 1,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 2,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 3,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 4,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "train_patients": 1280,
+      "validation_patients": 320,
+      "train_class_counts": {
+        "MS": 640,
+        "Non_MS": 640
+      },
+      "validation_class_counts": {
+        "MS": 160,
+        "Non_MS": 160
+      },
+      "inner_folds": [
+        {
+          "fold": 1,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 2,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 3,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 4,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        }
+      ]
+    },
+    {
+      "fold": 5,
+      "train_patients": 1280,
+      "validation_patients": 320,
+      "train_class_counts": {
+        "MS": 640,
+        "Non_MS": 640
+      },
+      "validation_class_counts": {
+        "MS": 160,
+        "Non_MS": 160
+      },
+      "inner_folds": [
+        {
+          "fold": 1,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 2,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 3,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        },
+        {
+          "fold": 4,
+          "train_patients": 960,
+          "validation_patients": 320,
+          "train_class_counts": {
+            "MS": 480,
+            "Non_MS": 480
+          },
+          "validation_class_counts": {
+            "MS": 160,
+            "Non_MS": 160
+          }
+        }
+      ]
+    }
+  ]
+}

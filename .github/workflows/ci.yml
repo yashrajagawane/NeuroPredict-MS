@@ -24,22 +24,32 @@ jobs:
           cache: pip
           cache-dependency-path: |
             requirements-api.lock
+            requirements-ml.lock
             requirements-dev.lock
 
-      - name: Install locked API and developer dependencies
-        run: python -m pip install -r requirements-api.lock -r requirements-dev.lock
+      - name: Install locked API runtime dependencies
+        run: python -m pip install -r requirements-api.lock
+
+      - name: Install locked ML and dataset-test dependencies
+        run: python -m pip install -r requirements-ml.lock
+
+      - name: Install locked developer tooling
+        run: python -m pip install -r requirements-dev.lock
+
+      - name: Check installed dependency compatibility
+        run: python -m pip check
 
       - name: Run existing unittest suite
         run: python -m unittest discover -s data/tests -v
 
       - name: Run pytest suite
-        run: python -m pytest
+        run: python -m pytest data/tests backend/tests ml/tests
 
       - name: Check Python lint
-        run: python -m ruff check backend data/scripts data/tests
+        run: python -m ruff check backend data/scripts data/tests ml
 
       - name: Check Python formatting
-        run: python -m ruff format --check backend data/scripts data/tests
+        run: python -m ruff format --check backend data/scripts data/tests ml
 
   frontend-checks:
     runs-on: ubuntu-latest

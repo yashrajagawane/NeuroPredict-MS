@@ -1,6 +1,6 @@
 # NeuroPredict MS frontend
 
-This is the initial React/TypeScript/Vite shell for the research application. It includes the responsive navigation, approved six-module entry points, a typed API-base configuration, reusable Tailwind/shadcn-style primitives, and explicit unavailable states.
+This React/TypeScript/Vite application includes the responsive research workspace and an in-memory MS vs Non-MS demonstration form connected to the FastAPI model route.
 
 ## Local development
 
@@ -11,14 +11,25 @@ npm ci
 npm run dev
 ```
 
+Start the FastAPI API in a second terminal from the repository root. The default
+Vite proxy expects it on `http://127.0.0.1:8000`; the complete setup commands
+and pinned Python lock order are in the root [README](../README.md).
+
 Available checks are `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`.
 
-`VITE_API_BASE_URL` is a public API base URL; the example uses `/api/v1` and the Vite development server proxies that path to `http://127.0.0.1:8000`. The overview makes read-only liveness/readiness requests and reports the API process separately from unavailable database, authentication, and model integrations. This health check does not expose patient endpoints or credentials. Never place Supabase secret/service-role keys, database credentials, access tokens, or patient information in a `VITE_` variable. Authentication is deliberately marked unconfigured; patient and prediction endpoints remain disconnected.
+`VITE_API_BASE_URL` is a public API base URL; the default is `/api/v1`, and Vite proxies it to `http://127.0.0.1:8000`. In production, either proxy `/api/v1` on the same origin or set this variable to the full API base URL at build time and configure the backend `NEUROPREDICT_MS_CORS_ORIGINS` allowlist. The prediction-demo status depends on API and model availability; overall application status also reports the intentionally absent database and authentication services. Never put secrets, tokens, credentials, or patient information in a `VITE_` variable.
 
 ## Current scope
 
 - No Supabase Auth client or login form is active.
-- No patient, visit, clinical-data, prediction, or prediction-history data is loaded or fabricated.
-- Prediction routes show an unavailable state and no class or probability.
-- React Hook Form, Zod, and Recharts are deferred until approved forms and real supported evaluation data exist; they are not installed without a use case.
-- This prototype is research/education only and is not a medical diagnostic or treatment tool.
+- The prediction form sends baseline age/sex and two to five dated visit records to `POST /api/v1/predictions/ms-classification`.
+- Inputs remain in page memory only; the frontend does not write them to local storage or a database.
+- The results display model output probabilities and version. They are not verified clinical risk estimates.
+- This application uses a synthetic dataset and is developed for academic demonstration and research purposes only. Its predictions are not clinically validated and must not be used for medical diagnosis or treatment decisions.
+
+The `/patients`, `/visits`, `/clinical-data`, `/login`, and
+`/prediction-history` routes remain explicitly unavailable/empty previews. They
+do not collect, authenticate, or persist patient information. Automated
+component tests mock the API; use the backend test suite and a browser review
+for full-system checks. The browser suite does not currently include Playwright
+or Cypress.

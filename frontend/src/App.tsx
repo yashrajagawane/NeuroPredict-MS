@@ -25,8 +25,8 @@ import {
   PatientRegistrationPage,
   PatientVisitHistoryPage,
   PredictionHistoryPage,
-  ResearchPredictionPage,
 } from "@/features/workspace/StaticWorkflowPages";
+import { PredictionDashboard } from "@/features/prediction/PredictionDashboard";
 
 const navigation = [
   { label: "Overview", to: "/", icon: LayoutDashboard, end: true },
@@ -195,7 +195,7 @@ function AppShell() {
             </button>
             <div className="hidden items-center gap-2 text-xs text-muted-foreground sm:flex">
               <Stethoscope aria-hidden="true" size={15} />
-              Educational research prototype
+              Synthetic MS classification demonstration
             </div>
             <Link
               className="ml-auto rounded-md text-sm font-semibold text-primary hover:underline"
@@ -207,8 +207,8 @@ function AppShell() {
         </header>
 
         <div className="border-b border-teal-100 bg-primary-quiet px-5 py-2.5 text-center text-xs leading-5 text-teal-950 md:px-9">
-          Research and education only — not a medical diagnosis. Do not use this prototype to make
-          treatment decisions.
+          Synthetic dataset; academic demonstration only. Not clinically validated. Never use for
+          diagnosis or treatment decisions.
         </div>
 
         <main
@@ -220,8 +220,8 @@ function AppShell() {
         </main>
 
         <footer className="border-t border-border px-5 py-5 text-center text-xs text-muted-foreground md:px-9">
-          For research and education only. No clinical records or validated prediction model are
-          connected.
+          NeuroPredict-MS is a synthetic research demonstration. Predictions are not clinically
+          validated and must not guide diagnosis or treatment.
         </footer>
       </div>
     </div>
@@ -236,12 +236,11 @@ function OverviewPage() {
           <span className="size-2 rounded-full bg-amber-500" /> Project setup in progress
         </p>
         <h1 id="page-title" tabIndex={-1} className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Longitudinal CIS-to-MS research workspace
+          NeuroPredict-MS research workspace
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
-          A research prototype for studying future conversion from Clinically Isolated Syndrome to
-          Multiple Sclerosis using genuine longitudinal observations when an approved cohort is
-          available.
+          A synthetic-data demonstration that classifies MS vs Non-MS from longitudinal patient
+          records. Predictions are for academic demonstration only.
         </p>
       </section>
 
@@ -252,10 +251,10 @@ function OverviewPage() {
           <LockKeyhole aria-hidden="true" size={19} />
         </span>
         <div>
-          <h2 className="font-semibold text-amber-950">Clinical workflows are not connected</h2>
+          <h2 className="font-semibold text-amber-950">Research demonstration only</h2>
           <p className="mt-1 text-sm leading-6 text-amber-950/80">
-            No patient records, authentication provider, clinical database, or validated model is
-            connected to this frontend. Patient management and prediction are unavailable.
+            The MS classification demonstration uses a synthetic-data model. Patient management,
+            authentication, and clinical data storage are not available.
           </p>
         </div>
       </Card>
@@ -354,7 +353,7 @@ export function AppRoutes() {
         />
         <Route
           path="research-prediction/*"
-          element={<RouteErrorBoundary><ResearchPredictionPage /></RouteErrorBoundary>}
+          element={<RouteErrorBoundary><PredictionDashboard /></RouteErrorBoundary>}
         />
         <Route
           path="prediction-history/*"

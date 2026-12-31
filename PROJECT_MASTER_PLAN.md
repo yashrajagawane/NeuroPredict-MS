@@ -1,17 +1,17 @@
-# NeuroPredict-MS Project Master Plan
+# NeuroPredict-MS Historical Master Plan
 
-**Single source of truth for roadmap and progress**
+**Status:** Archived roadmap for the superseded clinical CIS-to-MS and enterprise-application scope. It is retained as planning history, not as the current implementation-status source.
 
-**Project:** Deep Learning Approach for Prediction of Multiple Sclerosis Using Hybrid RNN & LSTM
+**Current project:** Synthetic longitudinal MS vs Non-MS academic demonstration with a saved LSTM and FastAPI/React application. See [ML_IMPLEMENTATION_STATUS.md](ML_IMPLEMENTATION_STATUS.md), the [application architecture](docs/application_architecture.md), and the [Phase 6 report](data/reports/phase6_frontend_integration.md).
 
-**Last updated:** 2026-11-06
+**Last status reconciliation:** 2026-12-31
 
 **Plan version:** 1.0
 **Approved stack:** React + TypeScript + Vite + Tailwind CSS + shadcn/ui + React Router + TanStack Query + React Hook Form + Zod + Recharts + Lucide React; Python 3.12 + FastAPI + SQLAlchemy + Alembic + Pydantic; Supabase PostgreSQL + Supabase Auth + PostgreSQL RLS; Pandas + NumPy + scikit-learn + TensorFlow/Keras + Matplotlib + Seaborn; pytest, Git/GitHub, VS Code, Jupyter Notebook.
 
-> This is a research and educational prototype, not a clinically validated diagnostic product. The current NO-GO for supervised training remains active. No phase status below implies clinical approval, model validity, or deployment readiness beyond the cited repository evidence.
+> **Current scope:** active ML work is MS vs Non-MS classification with `MS_Class` on the existing synthetic longitudinal dataset, using all recorded patient visits. Phases 1–6 of the model and demonstration app are implemented. The 64-phase table and dated entries below are preserved historical planning records for the earlier clinical-data roadmap; their percentages, blockers, and “no model/inference” statements do not describe the current demo. Database, authentication, real clinical cohorts, deployment, and clinical validation remain outside the approved demo scope.
 
-## A. Executive dashboard
+## A. Historical executive dashboard (superseded)
 
 | Measure | Current value | Basis |
 |---|---:|---|
@@ -21,27 +21,31 @@
 | BLOCKED | 33 | Work depends on approved longitudinal clinical data, endpoint decisions, or clinical/governance input. |
 | NOT STARTED | 7 | No execution evidence exists; mainly validation, operations, and handover phases. |
 | NOT APPLICABLE | 0 | Nothing is formally excluded at this time. |
-| Overall progress | **26.0% phase-weighted evidence score** | Sum of documented phase completion percentages / 64. Not labor-hours or a prediction of calendar completion. |
-| Current active phase | Phase 51 - Static Application Screens (IN PROGRESS, 45%; non-clinical layouts only). | Clinical data entry, patient persistence, and prediction actions remain disabled pending approved services and governance. |
-| Current critical blocker | Approved longitudinal cohort with genuine dated visits, confirmed CIS status, event and follow-up dates, criteria, and permitted research use. | Public interim cohorts do not meet the target definition. |
-| Next recommended action | Continue responsive and keyboard/accessibility review of the six static screens; arrange native zoom, real screen-reader, and representative-user review when available. Keep patient persistence, clinical submission, and prediction success states gated. | Do not connect clinical records or activate auth/database services while governance is pending. |
+| Historical roadmap score | **26.0% phase-weighted evidence score** | Recorded for the superseded 64-phase clinical/enterprise roadmap; it is not the current demo completion percentage. |
+| Current demo status | Phases 1–6 implemented; local tests and packaging checks pass. | See `ML_IMPLEMENTATION_STATUS.md` and the Phase 6 report. |
+| Current demo follow-up | Browser automation/screenshots and remote GitHub Actions run remain unavailable; current changes are uncommitted and must not be pushed without owner approval. | Local inference works. |
+| Clinical research blocker | No approved real-world cohort or clinical validation. | Not required for the current academic demonstration. |
 
 ### Progress calculation
 
-Progress is **phase-weighted**, using integer completion estimates anchored to verified checklist evidence. COMPLETE phases count 100%; NOT STARTED phases count 0%; IN PROGRESS and BLOCKED phases retain only evidence-backed partial values. Current partial values are Phase 02 50%, Phase 03 25%, Phase 27 60%, Phase 44 50%, Phase 45 30%, Phase 46 30%, Phase 49 87%, Phase 50 82%, Phase 51 45%, Phase 52 30%, Phase 53 30%, Phase 54 30%, Phase 55 20%, Phase 56 50%, Phase 58 25%, and Phase 60 20%. Thus `(10 x 100 + 50 + 25 + 60 + 50 + 30 + 30 + 87 + 82 + 45 + 30 + 30 + 30 + 20 + 50 + 25 + 20) / 64 = 26.0%`. Phase 02's 50% records the confirmed research objective and label handling principles, not an approved operational target. Phase 01 is complete based on project-owner scope approval and reconciled acceptance documentation. Any institutionally required supervisor review is tracked separately; no supervisor approval is claimed. This is not an effort-weighted estimate.
+The **26.0%** score below is retained only as the calculation for the archived 64-phase clinical/enterprise plan. It is not the completion percentage for the active synthetic demo. Historical phase calculations and dated records are preserved without rewriting their original context.
 
 ### Current verified project state
 
 - Public Mexican source: 273 rows, 272 unique source IDs, one duplicate source identifier retained; group codes 1/2 remain unmapped.
 - Public Lithuanian source: 138 records and unique source IDs; final MS grouping is 0/1 but has no individual conversion or follow-up dates.
 - Cohorts remain separate. The current interim extracts contain source fields, not approved model features. Approved future-conversion model inputs: 0. Valid fixed-horizon labels: 0. Genuine dated repeated visit records available from these downloads: 0.
-- The doctor-facing application with six modules is a mandatory user-confirmed final deliverable. A static React shell and health-only FastAPI scaffold exist; no patient-data application workflow, database instance, or inference integration exists. Real-data access and prediction remain gated.
-- No selected prediction horizon, final index-date rule, eligible model cohort, patient split manifest, trained model, model metrics, live patient API, authenticated frontend workflow, or deployment exists.
-- The latest local verification ran Python 3.12.10 pytest 32/32, data `unittest` 28/28, Ruff lint/format, frontend typecheck, ESLint, contrast checks, Vitest 35/35, and production build. npm audit last reported 0 vulnerabilities. Frontend checks ran on Node 22.22.3 although `frontend/package.json` declares `>=24.22.2 <25`; repeat frontend verification under the declared runtime. These are local results and do not claim a new hosted CI run. Longitudinal contract and split safeguards cover calendar-month horizons, binary-class coverage, exact assessed-input fingerprints, stratified patient partitions, uncertain-outcome exclusion, protected manifests, and API route/readiness consistency. No clinical split or sequence was created. Phase 49 native browser zoom and actual screen-reader review remain outstanding.
+- The saved LSTM and fitted preprocessing are available under `artifacts/lstm_demo/`; FastAPI serves `POST /api/v1/predictions/ms-classification`; the React prediction page calls that route. Inputs and results are not persisted.
+- The model was trained on 1,600 synthetic development patients; the previously evaluated 400-patient partition was excluded. Seven model comparisons and patient-level nested-CV reports are retained. No independent final test or clinical accuracy is claimed.
+- In a clean Python 3.12 environment, the full data/backend/ML suite passes 59 tests with 6 expected skips; frontend tests pass 44/44, and typecheck, lint, contrast, and production build pass. Current GitHub Actions installs all three lock sets sequentially and includes `ml/` in test/lint/format checks.
+- Database, authentication, patient management, clinical CRUD, prediction history, and production deployment are not implemented and are not required for this academic synthetic demonstration.
+- The working tree contains uncommitted implementation changes. The local 400-patient ID manifest is gitignored. The 214,335-byte model bundle is intended for direct Git packaging. No GitHub push has been authorized.
 - A task-level reassessment of every incomplete phase is recorded in [PROJECT_DEPENDENCY_REASSESSMENT.md](PROJECT_DEPENDENCY_REASSESSMENT.md). It distinguishes approved no-data design/foundation work from live clinical-data and model gates.
 - Raw source workbooks and processed patient-level extracts are Git-ignored. Do not add them to Git or upload them to unapproved services.
 
-## B. Master phase tracker
+## B. Archived phase tracker for the superseded scope
+
+The table and dated records in this section preserve the earlier 64-phase clinical/enterprise roadmap. Historical “no model,” “no inference,” and static-frontend statements refer to the state at those dates and are superseded by the current implementation evidence above. They are not current status claims.
 
 Status definitions: COMPLETE requires verified acceptance; IN PROGRESS means evidenced work has started; BLOCKED means a stated dependency prevents responsible execution; NOT STARTED means no execution evidence exists; NOT APPLICABLE requires an explicit scope decision and reason.
 

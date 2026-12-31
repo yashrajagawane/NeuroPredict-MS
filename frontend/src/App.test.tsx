@@ -48,12 +48,8 @@ describe("research application shell", () => {
   it("shows the research-only disclaimer and accurately reports unavailable services", () => {
     renderAt();
 
-    expect(
-      screen.getByText(
-        "Research and education only — not a medical diagnosis. Do not use this prototype to make treatment decisions.",
-      ),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/No patient records, authentication provider/)).toBeInTheDocument();
+    expect(screen.getByText(/Synthetic dataset; academic demonstration only/)).toBeInTheDocument();
+    expect(screen.getByText(/MS classification demonstration uses a synthetic-data model/)).toBeInTheDocument();
     expect(screen.getAllByText("Research prediction").length).toBeGreaterThan(0);
   });
 
@@ -61,11 +57,28 @@ describe("research application shell", () => {
     renderAt();
 
     await waitFor(() => {
-      expect(screen.getByText(/API process available; application readiness is not ready/)).toBeVisible();
+      expect(screen.getByText("Prediction demonstration").parentElement!).toHaveTextContent("Not ready");
     });
     expect(screen.getByText("Database").parentElement!).toHaveTextContent("Not configured");
     expect(screen.getByText("Authentication").parentElement!).toHaveTextContent("Not configured");
-    expect(screen.getByText("Model").parentElement!).toHaveTextContent("Not available");
+    expect(screen.getByText("Model bundle").parentElement!).toHaveTextContent("Not available");
+    expect(screen.getByText("Full application").parentElement!).toHaveTextContent("Not ready");
+  });
+
+  it("shows demo readiness when the model is connected while the full app remains not ready", async () => {
+    vi.stubGlobal("fetch", vi.fn((input: RequestInfo | URL) => {
+      const body = String(input).endsWith("health/live")
+        ? { status: "ok" }
+        : { status: "not_ready", checks: { database: "not_configured", authentication: "not_configured", model: "connected" } };
+      return Promise.resolve({ ok: true, json: () => Promise.resolve(body) } as Response);
+    }));
+    renderAt();
+
+    await waitFor(() => {
+      expect(screen.getByText("Prediction demonstration").parentElement!).toHaveTextContent("Ready");
+    });
+    expect(screen.getByText("Full application").parentElement!).toHaveTextContent("Not ready");
+    expect(screen.getByText(/saved LSTM are available for synthetic demonstration predictions/)).toBeVisible();
   });
 
   it("shows a generic API failure state and supports a safe health-check retry", async () => {
@@ -96,7 +109,7 @@ describe("research application shell", () => {
     fireEvent.click(screen.getByRole("button", { name: "Retry API check" }));
 
     await waitFor(() =>
-      expect(screen.getByText(/API process available; application readiness is not ready/)).toBeVisible(),
+      expect(screen.getByText("Prediction demonstration").parentElement!).toHaveTextContent("Not ready"),
     );
   });
 
@@ -134,16 +147,16 @@ describe("research application shell", () => {
       } as Response),
     );
     await waitFor(() =>
-      expect(screen.getByText(/API process available; application readiness is not ready/)).toBeVisible(),
+      expect(screen.getByText("Prediction demonstration").parentElement!).toHaveTextContent("Not ready"),
     );
   });
 
-  it("shows prediction unavailable without a class or probability", () => {
+  it("shows the interactive prediction form without inventing a result", () => {
     renderAt("/research-prediction");
 
-    expect(screen.getByRole("heading", { name: "Research prediction is unavailable" })).toBeVisible();
-    expect(screen.getByText(/No prediction class, probability/)).toBeVisible();
-    expect(screen.queryByText(/Class [01]|\b\d+%\b/)).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "MS classification" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Generate prediction" })).toBeVisible();
+    expect(screen.getByText("No prediction yet")).toBeVisible();
   });
 
   it("does not render patient rows when opening patient management", () => {
@@ -175,7 +188,7 @@ describe("research application shell", () => {
       ["/patients", "Patient management"],
       ["/visits", "Patient visit history"],
       ["/clinical-data", "Clinical data entry"],
-      ["/research-prediction", "Research prediction is unavailable"],
+      ["/research-prediction", "MS classification"],
       ["/prediction-history", "Prediction history"],
     ] as const;
 

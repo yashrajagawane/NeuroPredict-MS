@@ -1,14 +1,16 @@
-# NeuroPredict-MS — Project Handoff Pack
+# NeuroPredict-MS — Historical Project Handoff Pack
+
+> **Archived / superseded scope:** This handoff pack documents the earlier proposed clinical CIS-to-MS and enterprise application. It is retained as project history and is not the current requirements or implementation status. The active demo is synthetic longitudinal MS vs Non-MS classification with `MS_Class`, a saved LSTM, FastAPI inference, and a React prediction page. Use the root [README](../README.md), [ML status](../ML_IMPLEMENTATION_STATUS.md), [application architecture](../docs/application_architecture.md), and [Phase 6 report](../data/reports/phase6_frontend_integration.md) for current behavior. Database, authentication, and real-clinical-data plans remain historical/future scope.
 
 **Project:** Deep Learning Approach for Prediction of Multiple Sclerosis Using Hybrid RNN–LSTM
 
 **Type:** Final-year research and educational prototype
 
-**Current phase:** Phase 01 is complete with project-owner scope approval; Phase 02 remains blocked by cohort and clinical evidence. Continue independently eligible phases under the updated authorization.
+**Original snapshot status (superseded):** Phase 01 was complete and Phase 02 was blocked when this pack was written. It does not describe the current synthetic demo or implementation status.
 
 ## Source of truth and purpose
 
-The root [`PROJECT_MASTER_PLAN.md`](../PROJECT_MASTER_PLAN.md) is the single source of truth for phase order, status, dependencies, and project progress. This handoff pack defines requirements and design constraints. Confirmed user decisions take precedence over older provisional wording in any document; unresolved clinical, data, privacy, and deployment choices must remain open.
+This pack preserves the original future CIS-to-MS and enterprise application requirements. The root [`PROJECT_MASTER_PLAN.md`](../PROJECT_MASTER_PLAN.md) is now an archived roadmap. Current behavior and phase status are documented in the root [`README.md`](../README.md), [`ML_IMPLEMENTATION_STATUS.md`](../ML_IMPLEMENTATION_STATUS.md), and [`docs/application_architecture.md`](../docs/application_architecture.md). Do not treat the historical requirements below as active implementation requirements unless the project owner later changes scope.
 
 The research objective is **future CIS-to-MS conversion prediction from genuine longitudinal patient records**. It is not cross-sectional MS-versus-healthy classification. The intended model experiment is SimpleRNN → LSTM → Dense, compared with appropriate baselines, only if an approved dataset supports it.
 

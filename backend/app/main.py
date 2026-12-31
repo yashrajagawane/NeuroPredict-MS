@@ -1,18 +1,41 @@
-"""Non-sensitive service health endpoints for the research application."""
+"""Health and synthetic-demo model endpoints for the research application."""
 
+import os
 from typing import Literal
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from ml.runtime import LSTMRuntime, ModelArtifactError
 from pydantic import BaseModel
+
+from backend.app.predictions import router as prediction_router
 
 app = FastAPI(
     title="NeuroPredict MS Research API",
-    version="0.1.0",
+    version="0.2.0",
     description=(
-        "Research and educational API foundation. No patient-data, authentication, or model "
-        "endpoints are enabled in this scaffold."
+        "Research and educational API with a synthetic-data MS vs Non-MS demonstration endpoint. "
+        "Predictions are not clinical diagnoses or validation."
     ),
 )
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv("NEUROPREDICT_MS_CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
+if cors_origins:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=cors_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "Accept"],
+    )
+try:
+    app.state.model_runtime = LSTMRuntime.load()
+except ModelArtifactError:
+    app.state.model_runtime = None
+app.include_router(prediction_router)
 
 
 class LivenessResponse(BaseModel):
@@ -44,6 +67,6 @@ def readiness() -> ReadinessResponse:
         checks=ReadinessChecks(
             database="not_configured",
             authentication="not_configured",
-            model="not_available",
+            model="connected" if app.state.model_runtime is not None else "not_available",
         ),
     )

@@ -1,0 +1,63 @@
+{
+  "class_counts_by_patient": {
+    "MS": 1000,
+    "Non_MS": 1000
+  },
+  "dataset_kind": "synthetic_demo",
+  "date_range": {
+    "end": "2024-02-03",
+    "start": "2019-01-01"
+  },
+  "issues": [],
+  "label_generation_mechanism": "unknown; no generator found in repository or Git history",
+  "missing_value_counts": {},
+  "patient_count": 2000,
+  "patient_or_visit_identifier_columns_excluded_from_features": [
+    "MS_Class",
+    "Patient_ID",
+    "Suggested_Split",
+    "Synthetic_Record",
+    "Visit_Date",
+    "Visit_ID"
+  ],
+  "previous_suggested_split_used": false,
+  "row_count": 8365,
+  "sheet_name": "Synthetic Visits",
+  "source_file": "patient_visits.xlsx",
+  "source_sha256": "3ec9e4e4a8f99e783cd1357ede1803f7ee0c1d413ab2104415366730cc518e01",
+  "target": "MS_Class",
+  "unknown_categories_preserved_as_values": [
+    "Unknown",
+    "Not_tested"
+  ],
+  "valid": true,
+  "visit_id_count": 8365,
+  "visits_per_patient": {
+    "class_counts_by_visit_count": {
+      "2": {
+        "MS": 71,
+        "Non_MS": 73
+      },
+      "3": {
+        "MS": 182,
+        "Non_MS": 179
+      },
+      "4": {
+        "MS": 244,
+        "Non_MS": 237
+      },
+      "5": {
+        "MS": 503,
+        "Non_MS": 511
+      }
+    },
+    "distribution": {
+      "2": 144,
+      "3": 361,
+      "4": 481,
+      "5": 1014
+    },
+    "max": 5,
+    "min": 2
+  }
+}

@@ -3,6 +3,9 @@ data/raw/
 data/processed/
 data/secure/
 
+# Patient-level holdout membership is local-only; aggregate counts/fingerprints are safe to publish.
+data/audit/evaluated_400_patient_holdout.json
+
 # Python bytecode and test caches
 __pycache__/
 *.py[cod]

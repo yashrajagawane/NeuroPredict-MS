@@ -28,29 +28,48 @@ export function ServiceStatusCard() {
               Checking API availability…
             </p>
           ) : health.isError ? (
-            <p role="status" className="mt-1 text-sm text-muted-foreground">
-              {health.isFetching
-                ? "Retrying API status check…"
-                : "API status is unavailable. Patient and prediction services remain disconnected."}
-            </p>
-          ) : (
             <>
               <p role="status" className="mt-1 text-sm text-muted-foreground">
-                API process available; application readiness is {health.data.readiness.replace("_", " ")}.
+                {health.isFetching
+                  ? "Retrying API status check…"
+                  : "API status is unavailable. Readiness cannot be confirmed until the API responds."}
               </p>
-              <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-3">
+              {!health.isFetching && (
+                <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div><dt className="text-xs text-muted-foreground">Prediction demonstration</dt><dd className="font-semibold text-slate-700">Status unavailable</dd></div>
+                  <div><dt className="text-xs text-muted-foreground">Full application</dt><dd className="font-semibold text-slate-700">Status unavailable</dd></div>
+                </dl>
+              )}
+            </>
+          ) : (
+            <>
+              <dl className="mt-4 grid gap-3 sm:grid-cols-3">
                 <div>
-                  <dt className="text-xs text-muted-foreground">Database</dt>
-                  <dd className="font-medium">{describeCheck(health.data.checks.database)}</dd>
+                  <dt className="text-xs text-muted-foreground">API process</dt>
+                  <dd className="font-semibold text-emerald-800">Available</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-muted-foreground">Authentication</dt>
-                  <dd className="font-medium">{describeCheck(health.data.checks.authentication)}</dd>
+                  <dt className="text-xs text-muted-foreground">Prediction demonstration</dt>
+                  <dd role="status" className={`font-semibold ${health.data.checks.model === "connected" ? "text-emerald-800" : "text-amber-800"}`}>
+                    {health.data.checks.model === "connected" ? "Ready" : "Not ready"}
+                  </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-muted-foreground">Model</dt>
-                  <dd className="font-medium">{describeCheck(health.data.checks.model)}</dd>
+                  <dt className="text-xs text-muted-foreground">Full application</dt>
+                  <dd className={`font-semibold ${health.data.readiness === "ready" ? "text-emerald-800" : "text-amber-800"}`}>
+                    {health.data.readiness === "ready" ? "Ready" : "Not ready"}
+                  </dd>
                 </div>
+              </dl>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                {health.data.checks.model === "connected"
+                  ? "The API and saved LSTM are available for synthetic demonstration predictions. Database and authentication are not needed for this demo."
+                  : "The API responds, but the saved LSTM is unavailable; prediction requests cannot run."}
+              </p>
+              <dl className="mt-4 grid gap-2 border-t border-border pt-3 text-sm sm:grid-cols-3">
+                <div><dt className="text-xs text-muted-foreground">Database</dt><dd className="font-medium">{describeCheck(health.data.checks.database)}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">Authentication</dt><dd className="font-medium">{describeCheck(health.data.checks.authentication)}</dd></div>
+                <div><dt className="text-xs text-muted-foreground">Model bundle</dt><dd className="font-medium">{describeCheck(health.data.checks.model)}</dd></div>
               </dl>
             </>
           )}

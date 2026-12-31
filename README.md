@@ -4,18 +4,21 @@
 
 # NeuroPredict-MS
 
-### A longitudinal CIS-to-MS research prototype
+### A longitudinal MS vs Non-MS technical demonstration
 
 **Deep Learning Approach for Prediction of Multiple Sclerosis Using Hybrid RNN & LSTM**
 
 [![Project checks](https://github.com/yashrajagawane/NeuroPredict-MS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yashrajagawane/NeuroPredict-MS/actions/workflows/ci.yml)
 
-**Research only · No clinical decisions · No fabricated patient data**
+**Synthetic data demonstration · No clinical decisions · Not clinical validation**
 
 </div>
 
 > [!IMPORTANT]
-> **This project is not a diagnostic or treatment system.** It has no validated model, no approved longitudinal training cohort, and no live patient-data workflow. Do not use it to diagnose, triage, or guide treatment.
+> **This project is not a diagnostic or treatment system.** The currently approved ML demonstration uses an existing synthetic longitudinal dataset and `MS_Class` to classify MS vs Non-MS. Its label-generation mechanism is unknown and its performance cannot establish clinical validity. Do not use it to diagnose, triage, or guide treatment.
+
+> [!NOTE]
+> The project owner has superseded the earlier future CIS-to-MS objective for the active ML demonstration. The existing clinical-cohort documents remain historical context unless explicitly revised. A provisional LSTM was trained on the 1,600 development patients and is available through a research-only API endpoint. The 400-patient prior holdout was excluded. There is no independent final test evaluation; the synthetic experiment is not clinical validation.
 
 ## Explore
 
@@ -27,27 +30,31 @@
 
 | Area | Current state |
 |---|---|
-| Research goal | Future CIS-to-MS conversion prediction from genuine longitudinal records |
-| Eligible training cohort | None approved; longitudinal training remains **NO-GO** |
+| Research goal | MS vs Non-MS classification using all recorded visits per synthetic patient |
+| Dataset | `data/patient_visits.xlsx`; 8,365 visits from 2,000 synthetic patients; validation passed |
 | Acquired interim cohorts | Mexican: 273 source rows / 272 unique source IDs; Lithuanian: 138 unique patients; kept separate |
-| Model | SimpleRNN → LSTM → Dense is proposed; no model has been trained |
-| Application | Six static research modules; only non-sensitive health/readiness API routes are active |
-| Clinical workflows | Authentication, patient persistence, clinical submission, and prediction are unavailable |
-| Project progress | See the [master phase tracker](PROJECT_MASTER_PLAN.md); phases remain in progress where acceptance criteria are unmet |
+| Model | Provisional LSTM; seven-model nested-CV comparison retained; no independent final test |
+| Application | React prediction dashboard connected to the saved LSTM demonstration API |
+| Clinical workflows | Authentication, patient persistence, and clinical submission are unavailable; prediction is synthetic demonstration only |
+| Project progress | Phases 1–6 of the synthetic demonstration are implemented; see [ML implementation status](ML_IMPLEMENTATION_STATUS.md) and [Phase 6 verification](data/reports/phase6_frontend_integration.md) |
 
-The cohort counts describe the audited public extracts, not eligible future-conversion patients. See [research readiness](#research-readiness) and the linked evidence reports for details.
+The synthetic workbook is a technical demonstration dataset. See the [dataset validation report](data/reports/synthetic_dataset_validation.md) for schema, class balance, fingerprint, and limitations.
+See the [Phase 5 model and backend report](data/reports/final_model_and_backend_integration.md) for the provisional LSTM bundle and demonstration API.
+See the [Phase 6 report](data/reports/phase6_frontend_integration.md) for frontend integration, test results, and verification limits.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Research objective
 
-Study whether information available at a defined index time can help predict **future conversion from confirmed Clinically Isolated Syndrome (CIS) to Multiple Sclerosis (MS)** over a clinically justified horizon.
+The active ML objective is classifying **MS vs Non-MS** with `MS_Class`, using all chronologically recorded visits for each patient. This is a synthetic technical demonstration, not future conversion prediction and not clinical validation.
 
-This is a future-outcome prediction problem. It is **not** cross-sectional classification of patients who already have MS versus healthy controls. The index date, horizon, cohort rules, diagnostic criteria, and outcome adjudication remain unresolved pending suitable longitudinal evidence and clinical review.
+The application accepts baseline details and two to five recorded longitudinal visits and classifies the recorded patient status. It is a synthetic-data technical demonstration, not a future conversion estimate, verified clinical risk estimate, diagnosis, or treatment recommendation.
 
-The proposed model is **SimpleRNN → LSTM → Dense output**. It is a research hypothesis, not an implemented or validated model. Model training is gated until the data and target are established.
+The provisional application model is a saved LSTM. The nested-CV comparison of seven model families remains in the Phase 4 report. LSTM is selected for demonstration, without a claim of statistical superiority; selection from outer-fold results carries optimism. The complete synthetic model has no independent test evaluation and is not clinically validated.
 
-### Prediction design gates
+### Superseded clinical conversion design
+
+The following CIS-to-MS horizon and adjudication questions belong to the earlier proposed clinical research task. They do not define the currently implemented synthetic MS vs Non-MS classification demo.
 
 | Decision | Current state |
 |---|---|
@@ -69,15 +76,15 @@ Any future prediction example must use only information available at its index d
 | Fixed-horizon labels | None verified |
 | Approved model inputs | None approved |
 | Repeated dated observations | None available in the acquired downloads |
-| Model | Not trained; no performance results |
-| Application | Static research-only shell; clinical workflows unavailable |
-| Training decision | **NO-GO** |
+| Model | Internal synthetic nested-CV results only; no clinical validation |
+| Application | Research-only shell plus an integrated synthetic-demo prediction route |
+| Training decision | Synthetic demonstration model trained; no clinical model training or validation |
 
 The Mexican cohort has 273 source rows and 272 unique source identifiers; one duplicate source identifier is retained and group codes remain unmapped. The Lithuanian cohort has 138 unique patient records; its final MS grouping has no patient-level conversion dates or adequate-follow-up information. The cohorts remain separate and support descriptive interim work only.
 
-The aspirational target of 2,000 patients does not authorize duplication, fabrication, or artificial class balancing. See the [dataset readiness review](data/reports/final_dataset_readiness_review.md) and [phase tracker](PROJECT_MASTER_PLAN.md) for the evidence and current blockers.
+The aspirational target of 2,000 patients does not authorize duplication, fabrication, or artificial class balancing. See the [dataset readiness review](data/reports/final_dataset_readiness_review.md) for historical clinical-source evidence. Current implementation status is in [ML_IMPLEMENTATION_STATUS.md](ML_IMPLEMENTATION_STATUS.md); [PROJECT_MASTER_PLAN.md](PROJECT_MASTER_PLAN.md) is the archived clinical/enterprise roadmap.
 
-Training can be reconsidered only after an approved cohort has passed patient-linkage, chronology, outcome-adjudication, follow-up, permission, and leakage checks. A patient-count target alone is not evidence of adequate power, representativeness, or generalization.
+Any future supervised research on real clinical data would require approved patient linkage, chronology, outcome adjudication, follow-up, permission, and leakage checks. That future-work gate does not describe or block the current synthetic demonstration. A patient-count target alone is not evidence of adequate power, representativeness, or generalization.
 
 ### Source handling
 
@@ -87,23 +94,23 @@ The Mexican and Lithuanian extracts retain different target meanings and are not
 
 ## Latest implementation updates
 
-The latest verified work advances reusable software foundations without treating the interim cohorts as training data:
+The active application has a frontend prediction form and backend integration. It does not use the acquired interim cohorts as training data:
 
 | Area | Update |
 |---|---|
 | Longitudinal utilities | Sequence checks ignore post-index visits before checking required pre-index feature completeness. No clinical sequences were generated. |
 | Navigation accessibility | Added a focusable skip-link destination, a visible mobile drawer close control, and focus restoration after drawer dismissal. |
-| Route coverage | Tests exercise the six static application modules, active navigation, and safe handling of unknown routes. |
+| Route coverage | Tests exercise workspace navigation, the active prediction dashboard, validation, result/error states, and unknown-route handling. |
 | Dependency maintenance | Patched transitive frontend dependencies to `cross-spawn` 7.1.2 and `minimatch` 11.0.10; the clean-install audit reported zero vulnerabilities. |
-| Project tracking | Updated the README and phase tracker with evidence and unresolved limitations; no phase was marked complete solely for these changes. |
+| Project tracking | Current demo status is recorded in `ML_IMPLEMENTATION_STATUS.md`; the historical clinical/enterprise roadmap is labeled as superseded. |
 
-These updates do not enable patient persistence, clinical data entry, authenticated workflows, model inference, or training. See [quality checks](#quality-checks) for the verification environment and its limitations.
+The Phase 6 application adds a transient prediction workflow; it does not enable patient persistence, clinical data entry, or authenticated workflows. See [quality checks](#quality-checks) for verification and known limitations.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Application modules
 
-The doctor-facing application is a mandatory project deliverable. The current React application provides static layouts and explicit unavailable states; it is not connected to clinical records.
+The React application includes a synthetic-demo prediction form connected to the saved LSTM API. Other patient-facing workflow screens remain previews and do not connect to clinical records.
 
 | Module | Current state |
 |---|---|
@@ -111,20 +118,20 @@ The doctor-facing application is a mandatory project deliverable. The current Re
 | Patient registration and management | Preview only; no persistence |
 | Patient visit history | Empty state; no timelines loaded |
 | Clinical data management | Disabled pending approved fields and workflow |
-| Research prediction | Unavailable; no class or probability |
-| Prediction history and results | Empty state; no records or results |
+| Research prediction | Synthetic demonstration only; in-memory form calls the saved LSTM API |
+| Prediction history and results | Results appear for the active request only; no prediction history is stored |
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Target architecture
 
-The approved application design is:
+The active demonstration request path is:
 
 ```mermaid
 flowchart LR
-    UI[React + TypeScript] --> API[FastAPI]
-    API --> ORM[SQLAlchemy ORM]
-    ORM --> DB[(Supabase PostgreSQL + RLS)]
+    UI[React + TypeScript] --> API[FastAPI validation]
+    API --> RT[Saved LSTM + fitted preprocessing]
+    RT --> UI
 ```
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
@@ -133,16 +140,15 @@ The separate offline research pipeline is:
 
 ```mermaid
 flowchart LR
-    D[Approved cohort] --> V[Validation and leakage review]
-    V --> P[Preprocessing]
-    P --> S[Patient-level split]
-    S --> B[Baseline models]
-    B --> H[SimpleRNN → LSTM, if justified]
-    H --> E[Evaluation and versioned artifact]
-    E --> I[Authorized FastAPI inference]
+    D[Synthetic demonstration workbook] --> V[Validation]
+    V --> S[Patient-level nested CV]
+    S --> M[4 traditional and 3 recurrent models]
+    M --> E[Comparison and internal evaluation]
+    E --> L[Provisional LSTM + fitted preprocessing]
+    L --> I[FastAPI demonstration inference]
 ```
 
-These diagrams describe the **target design**, not deployed services. The current API exposes only non-sensitive liveness and readiness endpoints. Supabase, authentication, patient persistence, clinical APIs, model training, and inference are not active.
+The first diagram describes the working synthetic demonstration path. The offline training pipeline has already produced the saved provisional LSTM described in the Phase 4 and Phase 5 reports. Supabase, authentication, patient persistence, clinical CRUD APIs, and prediction history are not implemented; the demonstration prediction API is active.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
@@ -156,7 +162,7 @@ These diagrams describe the **target design**, not deployed services. The curren
 | Data and ML | Pandas, NumPy, scikit-learn, TensorFlow/Keras, Matplotlib, Seaborn |
 | Engineering | pytest, Git/GitHub, VS Code, Jupyter Notebook |
 
-Only a subset is currently implemented. Do not introduce a different primary database or application framework without discussing it first.
+React, TypeScript, Vite, Tailwind, React Router, TanStack Query, Lucide, FastAPI, Pydantic, Pandas, NumPy, scikit-learn, TensorFlow/Keras, pytest, and Ruff are implemented. React Hook Form, Zod, Recharts, SQLAlchemy, Alembic, Supabase, and Seaborn remain planned/historical and are not needed for the current demo.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
@@ -218,12 +224,14 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for environment and secret-handling details
 
 ### 1. Start the API
 
-From the repository root, create a Python environment and install the locked API and developer dependencies:
+From the repository root, install the three pinned dependency sets in order. They share a few transitive packages with different exact pins, so install them as separate commands:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-api.lock -r requirements-dev.lock
+python -m pip install -r requirements-api.lock
+python -m pip install -r requirements-ml.lock
+python -m pip install -r requirements-dev.lock
 python -m uvicorn backend.app.main:app --reload
 ```
 
@@ -239,24 +247,25 @@ npm ci
 npm run dev
 ```
 
-Vite proxies `/api/v1` to `http://127.0.0.1:8000`. The health card reports process availability separately from unavailable database, authentication, and model integrations. No patient records are loaded.
+Vite proxies `/api/v1` to `http://127.0.0.1:8000` by default. Set `NEUROPREDICT_MS_MODEL_DIR` only when the bundle is in a different backend-only directory. For a different-origin frontend, set `VITE_API_BASE_URL` at frontend build time and `NEUROPREDICT_MS_CORS_ORIGINS` in the API environment. The health card separately reports prediction-demo readiness and full-application readiness; database and authentication are not prerequisites for the synthetic prediction route. No patient records or results are persisted.
 
 ### API health routes
 
 - `GET /api/v1/health/live` — process liveness.
 - `GET /api/v1/health/ready` — readiness and explicit integration states.
+- `POST /api/v1/predictions/ms-classification` — synthetic-data demonstration inference for two to five chronological visits.
 
-There are no patient, visit, clinical-data, authentication, or prediction endpoints.
+There are no patient, visit, clinical-data, authentication, or prediction-history endpoints. The prediction endpoint above is the one active model-inference route.
 
 ### What can be exercised today
 
 | Capability | Available behavior |
 |---|---|
-| Frontend | Browse six static modules and their empty or unavailable states |
-| API | Check process liveness and service readiness |
+| Frontend | Enter baseline information and 2–5 visits, submit a transient demo request, and view returned probabilities |
+| API | Check health and run synthetic LSTM demonstration inference |
 | Automated checks | Run the local Python and frontend suites |
 | Data utilities | Audit or validate only when required permitted source files are available locally |
-| Model training | Not enabled; blocked by cohort and target readiness |
+| Model training | Demonstration training complete on the synthetic dataset; no independent final test |
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
@@ -265,7 +274,7 @@ There are no patient, visit, clinical-data, authentication, or prediction endpoi
 | Symptom | Check |
 |---|---|
 | Frontend reports API unavailable | Start the FastAPI process on port 8000; Vite proxies `/api/v1` there. |
-| Readiness shows database, authentication, or model unavailable | Expected in this scaffold; these integrations are not configured. |
+| Readiness shows database or authentication unavailable | Expected; those integrations are not configured. The model check reflects whether the local synthetic demo artifact loads. |
 | Frontend dependency command fails | Confirm Node.js 24.22.2 is active, then run `npm ci` from the frontend directory. |
 | Local source audit cannot find a workbook | Confirm the permitted original source file is present in the expected Git-ignored local data path. Do not download restricted files automatically. |
 
@@ -277,9 +286,9 @@ Run from the repository root:
 
 ```powershell
 python -m unittest discover -s data/tests -v
-python -m pytest
-python -m ruff check backend data/scripts data/tests
-python -m ruff format --check backend data/scripts data/tests
+python -m pytest data/tests backend/tests ml/tests
+python -m ruff check backend data/scripts data/tests ml
+python -m ruff format --check backend data/scripts data/tests ml
 ```
 
 Run from `frontend/`:
@@ -296,14 +305,14 @@ npm audit
 
 | Check | Result | Environment note |
 |---|---|---|
-| Python pytest | 32/32 passed | Most recent repository rerun: CPython 3.13.5; project target is Python 3.12. |
-| Data `unittest` | 28/28 passed | Most recent repository rerun: CPython 3.13.5. |
-| Ruff lint and format | Commands are documented above; not rerun in the most recent shell | Ruff was unavailable there. Earlier verification was recorded in the master plan. |
-| Frontend typecheck, ESLint, contrast, Vitest | Passed; Vitest 35/35 | Node 22.22.3 was used; package requires `>=24.22.2 <25`. |
-| Frontend production build | Passed | Same Node runtime limitation applies. |
-| npm audit | Passed; 0 vulnerabilities | Clean install resolved patched `cross-spawn` 7.1.2 and `minimatch` 11.0.10. |
+| Python pytest | 59 passed, 6 skipped | Clean temporary Python 3.12.10 environment with all three pinned lock files. Skips need local-only interim workbooks. |
+| Data `unittest` | 28 tests; 6 skipped | Clean temporary Python 3.12.10 environment. |
+| Ruff lint and format | Passed; 32 files already formatted | Checked `backend`, `data/scripts`, `data/tests`, and `ml` in the clean environment. |
+| Frontend typecheck, ESLint, contrast, Vitest | Passed; Vitest 43/43 | Node 24.22.2, matching the declared range. |
+| Frontend production build | Passed | Node 24.22.2. |
+| npm audit | Not verified in this audit | The local registry request stalled; do not treat a previous audit as current. |
 
-These are local checks, not a new hosted CI result. Passing software tests does not establish clinical validity, dataset suitability, model performance, or production readiness.
+These are local checks, not a hosted GitHub Actions result. Passing software tests does not establish clinical validity, dataset suitability, model performance, or production readiness.
 
 GitHub Actions runs the locked Python and frontend checks on pushes and pull requests to `main`. Passing software checks does not demonstrate clinical validity, model performance, dataset suitability, or production readiness.
 
@@ -320,7 +329,7 @@ The data and application code has been reviewed for edge cases without changing 
 - Split manifests cannot overwrite input tables, are restricted to `data/secure/` when written inside the repository, require explicit overwrite intent, and are published atomically.
 - The frontend rejects inconsistent API readiness responses and API URLs that are empty, external, malformed, credential-bearing, or traverse outside the configured API prefix.
 
-These are software safeguards, not proof that any clinical cohort is suitable. The acquired public cohorts still do not qualify for the intended future CIS-to-MS task; no clinical split manifest or model sequence has been created, and training remains **NO-GO**.
+These are software safeguards, not proof that a clinical cohort is suitable. The acquired public cohorts still do not qualify for the superseded future CIS-to-MS task. No clinical split or clinical sequence has been created, and training on those real-world cohorts remains **NO-GO**. The separate synthetic `MS_Class` demonstration pipeline and its patient-level folds are implemented and reported above.
 
 Unit tests use explicitly synthetic in-memory fixtures; they do not represent patient data or research results.
 
@@ -328,7 +337,7 @@ Unit tests use explicitly synthetic in-memory fixtures; they do not represent pa
 
 ## Accessibility and open reviews
 
-The static application has keyboard-operable navigation, a visible in-drawer close action, a focusable skip-link destination, route-change heading focus, visible focus styling, contrast checks, and reduced-motion behavior.
+The application has keyboard-operable navigation, a visible in-drawer close action, a focusable skip-link destination, route-change heading focus, visible focus styling, contrast checks, and reduced-motion behavior. Automated browser viewport testing and saved screenshots remain outstanding.
 
 | Review area | Evidence or status |
 |---|---|
@@ -346,13 +355,13 @@ Clinical cohort access, ethics and governance, endpoint adjudication, index/hori
 
 ## Frequently asked questions
 
-**Can I run a prediction now?** No. There is no trained or validated model, and the current interface displays an unavailable state.
+**Can I run a prediction now?** The backend exposes a synthetic-data demonstration endpoint. Its output is not a diagnosis, clinical validation, or real-world performance estimate.
 
 **Can I use the interim cohorts for longitudinal training?** No. Their available files do not contain the required dated patient-linked visits and verified fixed-horizon outcomes.
 
 **Does a healthy API status mean the system is ready for clinical use?** No. The current health routes report only process and integration status; they do not expose patient workflows or establish clinical readiness.
 
-**Where is the authoritative project status?** In [PROJECT_MASTER_PLAN.md](PROJECT_MASTER_PLAN.md).
+**Where is the current implementation status?** In [ML_IMPLEMENTATION_STATUS.md](ML_IMPLEMENTATION_STATUS.md). [PROJECT_MASTER_PLAN.md](PROJECT_MASTER_PLAN.md) preserves the superseded clinical/enterprise roadmap.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
@@ -360,7 +369,8 @@ Clinical cohort access, ethics and governance, endpoint adjudication, index/hori
 
 | Start here | Use it for |
 |---|---|
-| [PROJECT_MASTER_PLAN.md](PROJECT_MASTER_PLAN.md) | Authoritative phases, dependencies, blockers, and progress |
+| [ML_IMPLEMENTATION_STATUS.md](ML_IMPLEMENTATION_STATUS.md) | Current synthetic demo phase status |
+| [PROJECT_MASTER_PLAN.md](PROJECT_MASTER_PLAN.md) | Historical clinical/enterprise roadmap, explicitly superseded |
 | [Handoff pack](MS_Prediction_Project_Handoff/README.md) | Requirements, architecture, workflows, safety, and acceptance criteria |
 | [Dataset readiness review](data/reports/final_dataset_readiness_review.md) | Source suitability and the current NO-GO decision |
 | [Data documentation](data/README.md) | Dataset structure, validation tools, provenance, and guarded pipeline |
@@ -377,9 +387,12 @@ For the current source inventory and safe interim-extract commands, use the [dat
 ```text
 .
 ├── .github/workflows/ci.yml   Locked Python and frontend checks
-├── backend/                   FastAPI health-only scaffold
-│   ├── app/main.py            Liveness and readiness routes
-│   └── tests/                  Health and readiness contract tests
+├── backend/                   FastAPI health and synthetic-demo prediction API
+│   ├── app/main.py            Health and model-runtime startup
+│   ├── app/predictions.py     Validated MS vs Non-MS inference route
+│   └── tests/                  Health and prediction tests
+├── artifacts/lstm_demo/       Saved LSTM, fitted preprocessing, checksummed metadata
+├── ml/                        Patient-level training, evaluation, and runtime code
 ├── data/
 │   ├── audit/                 Public-source audit artifacts
 │   ├── contract/              Proposed longitudinal schemas and access specifications
@@ -389,11 +402,12 @@ For the current source inventory and safe interim-extract commands, use the [dat
 │   └── tests/                 Source audit and interim preparation tests
 ├── frontend/                  React + TypeScript + Vite application
 │   ├── scripts/                Contrast validation
-│   └── src/                    Routes, static modules, UI, and frontend tests
+│   └── src/                    Routes, active prediction dashboard, UI, and tests
 ├── MS_Prediction_Project_Handoff/  Product, data, safety, architecture, and roadmap specs
 ├── output/                    Approved technology-stack assessment
 ├── PROJECT_DEPENDENCY_REASSESSMENT.md
-├── PROJECT_MASTER_PLAN.md     Authoritative phase tracker
+├── PROJECT_MASTER_PLAN.md     Historical superseded roadmap
+├── ML_IMPLEMENTATION_STATUS.md Current synthetic-demo status
 ├── DEVELOPMENT.md             Environment and development guidance
 ├── pyproject.toml              Python tooling configuration
 └── requirements-*.lock        Locked Python dependencies

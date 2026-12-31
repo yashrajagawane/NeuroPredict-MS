@@ -32,15 +32,19 @@ async def test_readiness_does_not_claim_unavailable_integrations() -> None:
         "checks": {
             "database": "not_configured",
             "authentication": "not_configured",
-            "model": "not_available",
+            "model": "connected" if app.state.model_runtime is not None else "not_available",
         },
     }
 
 
-def test_patient_and_prediction_endpoints_are_not_exposed() -> None:
+def test_only_health_and_demonstration_prediction_endpoints_are_exposed() -> None:
     paths = set(app.openapi()["paths"])
 
-    assert paths == {"/api/v1/health/live", "/api/v1/health/ready"}
+    assert paths == {
+        "/api/v1/health/live",
+        "/api/v1/health/ready",
+        "/api/v1/predictions/ms-classification",
+    }
 
 
 def test_openapi_documents_literal_health_contracts() -> None:
