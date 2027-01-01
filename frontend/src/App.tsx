@@ -1,6 +1,7 @@
 import {
   Activity,
   ArrowRight,
+  Boxes,
   Database,
   FileClock,
   FlaskConical,
@@ -17,7 +18,11 @@ import { Link, NavLink, Outlet, Route, Routes, useLocation } from "react-router-
 
 import { Card } from "@/components/ui/card";
 import { RouteErrorBoundary } from "@/components/routing/RouteErrorBoundary";
+import { AuthProvider, useAuth } from "@/features/auth/AuthProvider";
+import { LoginPage, VerifyEmailPage } from "@/features/auth/LoginPage";
+import { ProtectedRoute } from "@/features/auth/ProtectedRoute";
 import { ModuleCard } from "@/features/dashboard/ModuleCard";
+import { ModelRegistryPage } from "@/features/models/ModelRegistryPage";
 import { ServiceStatusCard } from "@/features/system/ServiceStatusCard";
 import {
   ClinicalDataEntryPage,
@@ -25,6 +30,7 @@ import {
   PatientRegistrationPage,
   PatientVisitHistoryPage,
   PredictionHistoryPage,
+  ResearchPredictionPage,
 } from "@/features/workspace/StaticWorkflowPages";
 import { PredictionDashboard } from "@/features/prediction/PredictionDashboard";
 
@@ -35,9 +41,11 @@ const navigation = [
   { label: "Clinical data", to: "/clinical-data", icon: Database },
   { label: "Research prediction", to: "/research-prediction", icon: FlaskConical },
   { label: "Prediction history", to: "/prediction-history", icon: FileClock },
+  { label: "Model registry", to: "/models", icon: Boxes },
 ];
 
 function AppShell() {
+  const { auth, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const sidebarRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -156,17 +164,12 @@ function AppShell() {
         <div className="mt-auto rounded-xl border border-border bg-slate-50 p-4">
           <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
             <LockKeyhole aria-hidden="true" className="text-primary" size={16} />
-            Research access
+            Signed-in research access
           </div>
           <p className="text-xs leading-5 text-muted-foreground">
-            Sign-in and patient access are not configured in this prototype.
+            Your patient and prediction records are scoped to this verified account.
           </p>
-          <Link
-            className="mt-3 inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-primary hover:underline"
-            to="/login"
-          >
-            View sign-in status <ArrowRight aria-hidden="true" size={14} />
-          </Link>
+          <span className="mt-3 inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-primary">Email verified <ArrowRight aria-hidden="true" size={14} /></span>
         </div>
       </aside>
 
@@ -197,12 +200,10 @@ function AppShell() {
               <Stethoscope aria-hidden="true" size={15} />
               Synthetic MS classification demonstration
             </div>
-            <Link
-              className="ml-auto rounded-md text-sm font-semibold text-primary hover:underline"
-              to="/login"
-            >
-              Sign-in status
-            </Link>
+            <div className="ml-auto flex items-center gap-3">
+              {auth.status === "authenticated" && <span className="hidden text-xs text-muted-foreground sm:inline">{auth.email}</span>}
+              <button className="rounded-md text-sm font-semibold text-primary hover:underline" onClick={() => void signOut()} type="button">Sign out</button>
+            </div>
           </div>
         </header>
 
@@ -233,7 +234,7 @@ function OverviewPage() {
     <div className="space-y-8">
       <section aria-labelledby="page-title" className="max-w-3xl">
         <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary">
-          <span className="size-2 rounded-full bg-amber-500" /> Project setup in progress
+          <span className="size-2 rounded-full bg-teal-600" /> Synthetic demonstration workspace
         </p>
         <h1 id="page-title" tabIndex={-1} className="text-3xl font-bold tracking-tight sm:text-4xl">
           NeuroPredict-MS research workspace
@@ -253,8 +254,8 @@ function OverviewPage() {
         <div>
           <h2 className="font-semibold text-amber-950">Research demonstration only</h2>
           <p className="mt-1 text-sm leading-6 text-amber-950/80">
-            The MS classification demonstration uses a synthetic-data model. Patient management,
-            authentication, and clinical data storage are not available.
+            The LSTM uses synthetic data. Store synthetic records only; this application is not
+            clinically validated and must not be used for diagnosis or treatment.
           </p>
         </div>
       </Card>
@@ -266,8 +267,7 @@ function OverviewPage() {
               Research workspace modules
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Navigation is present; modules remain disabled until their backend and approval gates
-              are met.
+              Manage your synthetic demonstration data and inspect model outputs tied to your account.
             </p>
           </div>
         </div>
@@ -276,7 +276,7 @@ function OverviewPage() {
             <ModuleCard
               key={to}
               title={label}
-              description="This module will remain unavailable until its approved services are implemented."
+              description={label === "Patients" ? "Create and manage your own synthetic patient records." : label === "Visit history" ? "Add, edit, and review chronological synthetic visits." : label === "Clinical data" ? "Enter the synthetic fields supported by the saved model." : label === "Research prediction" ? "Run and save the LSTM output for an owned patient." : "Review saved outputs, immutable inputs, and model checksums."}
               to={to}
               icon={Icon}
             />
@@ -318,19 +318,11 @@ function UnavailablePage({ title, reason }: { title: string; reason: string }) {
 export function AppRoutes() {
   return (
     <Routes>
+      <Route path="/login" element={<RouteErrorBoundary><LoginPage /></RouteErrorBoundary>} />
+      <Route path="/auth/verify" element={<RouteErrorBoundary><VerifyEmailPage /></RouteErrorBoundary>} />
+      <Route element={<ProtectedRoute />}>
       <Route element={<AppShell />}>
         <Route index element={<RouteErrorBoundary><OverviewPage /></RouteErrorBoundary>} />
-        <Route
-          path="login"
-          element={
-            <RouteErrorBoundary>
-              <UnavailablePage
-                title="Sign-in is not configured"
-                reason="Account provisioning and the authentication policy are still under design. No login form or session is active."
-              />
-            </RouteErrorBoundary>
-          }
-        />
         <Route
           path="patients/register"
           element={
@@ -353,12 +345,16 @@ export function AppRoutes() {
         />
         <Route
           path="research-prediction/*"
-          element={<RouteErrorBoundary><PredictionDashboard /></RouteErrorBoundary>}
+          element={<RouteErrorBoundary><ResearchPredictionPage /></RouteErrorBoundary>}
         />
+        <Route path="research-prediction/transient" element={<RouteErrorBoundary><PredictionDashboard /></RouteErrorBoundary>} />
+        <Route path="patients/:patientId/visits" element={<RouteErrorBoundary><PatientVisitHistoryPage /></RouteErrorBoundary>} />
+        <Route path="patients/:patientId/prediction" element={<RouteErrorBoundary><ResearchPredictionPage /></RouteErrorBoundary>} />
         <Route
           path="prediction-history/*"
           element={<RouteErrorBoundary><PredictionHistoryPage /></RouteErrorBoundary>}
         />
+        <Route path="models" element={<RouteErrorBoundary><ModelRegistryPage /></RouteErrorBoundary>} />
         <Route
           path="*"
           element={
@@ -368,10 +364,11 @@ export function AppRoutes() {
           }
         />
       </Route>
+      </Route>
     </Routes>
   );
 }
 
 export default function App() {
-  return <AppRoutes />;
+  return <AuthProvider><AppRoutes /></AuthProvider>;
 }
