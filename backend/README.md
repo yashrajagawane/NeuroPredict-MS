@@ -1,48 +1,49 @@
-# Backend and demonstration model runtime
+# FastAPI backend
 
-The FastAPI service exposes health routes and a synthetic-data MS vs Non-MS
-demonstration prediction route. This is not a diagnostic or clinical-validation
-system.
+The FastAPI application provides the saved synthetic LSTM inference path, Neon Better Auth JWT verification, owner-scoped patient and visit operations, saved prediction history, and a model registry. Persistent routes require a verified account and configured Neon services. The legacy stateless `POST /api/v1/predictions/ms-classification` stays unauthenticated for compatibility and does not persist input.
 
-- `GET /api/v1/health/live` reports that this process can answer requests.
-- `GET /api/v1/health/ready` reports database, authentication, and model loading. Overall readiness remains `not_ready` while database/authentication are not configured; this does not block the synthetic prediction route when the model is connected.
-- `POST /api/v1/predictions/ms-classification` accepts a baseline age/sex and 2–5 chronological visit records. Missing numeric/categorical measurements are imputed by the saved preprocessing; visit number and date are required.
-- The response contains the predicted class, `Non_MS` and `MS` probabilities, model version, and a synthetic-demo disclaimer. It does not expose model artifact paths.
-- The React frontend calls this route for a transient demonstration request. No patient persistence, authentication, database, or prediction history is enabled.
+## Local setup
 
-Install the pinned API runtime and developer/test dependencies in Python 3.12, sequentially because shared transitive packages have different exact pins across lock files:
+Use Python 3.12 and install `requirements-api.lock`, `requirements-ml.lock`, and `requirements-dev.lock` in that order from the repository root. The backend reads variables from its process environment; it does not automatically load `.env.local`. Keep `DATABASE_URL` pooled and `DATABASE_URL_DIRECT` direct/unpooled. `NEON_AUTH_JWKS_URL` is the branch JWKS endpoint. `NEON_AUTH_ISSUER` is the origin (scheme and host only) of the branch Auth URL; FastAPI validates both `iss` and `aud` against it. `NEUROPREDICT_MS_ADMIN_USER_IDS` is a comma-separated server-side allowlist.
 
-```powershell
-python -m pip install -r requirements-api.lock
-python -m pip install -r requirements-dev.lock
-python -m pip check
-```
-
-Run locally from the repository root:
+Run the API from the repository root:
 
 ```powershell
 python -m uvicorn backend.app.main:app --reload
 ```
 
-The app loads the checksummed bundle at `artifacts/lstm_demo/`. Set
-`NEUROPREDICT_MS_MODEL_DIR` to a different local artifact directory when needed.
-If the bundle is missing or fails integrity checks, readiness reports the model
-unavailable and prediction returns a generic HTTP 503 response.
+The frontend uses `/api/v1` by default through Vite's local proxy. Configure exact frontend origins in `NEUROPREDICT_MS_CORS_ORIGINS` only for a separate-origin deployment. The trained model bundle stays outside PostgreSQL and loads from `artifacts/lstm_demo/` unless `NEUROPREDICT_MS_MODEL_DIR` is set.
 
-The route is for synthetic technical demonstration only. Do not submit real
-patient data or use a response for diagnosis or treatment. For a frontend served
-from a different origin, set `NEUROPREDICT_MS_CORS_ORIGINS` to a comma-separated
-list of exact allowed origins. The local Vite proxy is same-origin and needs no
-CORS setting. Requests do not log submitted clinical fields.
+## Schema and authorization
 
-Run the API tests with the API and development requirements installed:
+The Alembic migration in `migrations/versions/` creates `patients`, `visits`, `predictions`, and `model_registry`, with ownership constraints, cascade behavior, snapshot/checksum fields, indexes, and RLS policies. It references `neon_auth.user` created by Neon Managed Better Auth. It has not been applied to Neon. Migration execution requires a separate approval and a verified branch. The application runtime database role must be configured separately with only required table privileges and `NOBYPASSRLS`; this repository does not create or alter remote roles.
+
+RLS reads the transaction-local `app.user_id` and `app.is_admin` settings set by FastAPI after JWT verification. SQLAlchemy uses the pooled `DATABASE_URL`; Alembic reads only `DATABASE_URL_DIRECT` and uses `NullPool`. Do not put either URL in frontend variables or logs.
+
+## API groups
+
+- `GET /api/v1/me`: verified identity and server-side admin status.
+- `/api/v1/patients`: authenticated owner-scoped CRUD/search. Delete requires `{ "confirm": true }` and cascades visits/history.
+- `/api/v1/patients/{patient_id}/visits`: authenticated owner-scoped chronological visit CRUD.
+- `POST /api/v1/patients/{patient_id}/predictions` and `GET /api/v1/predictions`: saved LSTM output and immutable input snapshot.
+- `/api/v1/models`: authenticated metadata; registration and activation require the server-side admin allowlist.
+- `POST /api/v1/predictions/ms-classification`: backward-compatible stateless inference, no auth or persistence.
+
+Only synthetic records are permitted. Predictions are academic demonstration outputs, not clinical risk estimates or medical advice.
+
+## Checks
 
 ```powershell
 python -m pytest backend/tests
+python -m ruff check backend migrations
+python -m ruff format --check backend migrations
 ```
 
-For the complete data, backend, and ML test suite, use all three lock files in
-the order shown in the root README, then run
-`python -m pytest data/tests backend/tests ml/tests`.
+The PostgreSQL RLS integration test skips locally without `NEUROPREDICT_TEST_DATABASE_URL`; CI runs it against an ephemeral PostgreSQL service. It refuses non-local hosts and database names without `test`.
 
-Do not connect this scaffold to real patient data. Database, authorization, data governance, clinical workflows, and validated model gates remain prerequisites for their respective endpoints.
+
+## Live demonstration readiness
+
+Set `NEUROPREDICT_MS_ADMIN_USER_IDS` to the verified Neon user UUID in the ignored backend environment and restart FastAPI. Administrators can register, activate, and deactivate the loaded model on `/models`; model artifacts remain on the server. Never grant database owner privileges to the runtime role.
+
+`/api/v1/health/ready` is a conservative public infrastructure probe and returns `not_ready` because it cannot inspect an authenticated user's RLS-protected registry. The signed-in dashboard uses `/api/v1/health/workspace` to check patient/visit data access, registry access, and whether the active model version and hashes match the loaded artifacts. These are prerequisites, not a substitute for an actual inference.

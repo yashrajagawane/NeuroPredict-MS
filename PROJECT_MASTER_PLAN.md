@@ -6,10 +6,10 @@
 
 **Last status reconciliation:** 2026-12-31
 
-**Plan version:** 1.0
-**Approved stack:** React + TypeScript + Vite + Tailwind CSS + shadcn/ui + React Router + TanStack Query + React Hook Form + Zod + Recharts + Lucide React; Python 3.12 + FastAPI + SQLAlchemy + Alembic + Pydantic; Supabase PostgreSQL + Supabase Auth + PostgreSQL RLS; Pandas + NumPy + scikit-learn + TensorFlow/Keras + Matplotlib + Seaborn; pytest, Git/GitHub, VS Code, Jupyter Notebook.
+**Plan version:** 1.1 status reconciliation
+**Current stack:** React + TypeScript + Vite + Tailwind CSS + React Router + TanStack Query + Lucide React; Python 3.12 + FastAPI + SQLAlchemy + Alembic + Pydantic; Neon PostgreSQL + Neon Managed Better Auth + PostgreSQL RLS; Pandas + NumPy + scikit-learn + TensorFlow/Keras + Matplotlib; pytest, Git/GitHub.
 
-> **Current scope:** active ML work is MS vs Non-MS classification with `MS_Class` on the existing synthetic longitudinal dataset, using all recorded patient visits. Phases 1–6 of the model and demonstration app are implemented. The 64-phase table and dated entries below are preserved historical planning records for the earlier clinical-data roadmap; their percentages, blockers, and “no model/inference” statements do not describe the current demo. Database, authentication, real clinical cohorts, deployment, and clinical validation remain outside the approved demo scope.
+> **Current scope:** active ML work is MS vs Non-MS classification with `MS_Class` on the existing synthetic longitudinal dataset, using all recorded patient visits. The ML and frontend demonstration phases remain implemented. A subsequent approved Neon integration adds local authentication/database code; the historical 64-phase CIS-to-MS table below is retained for reference only and does not describe current functionality. The local Neon migration has not been applied, Managed Auth has not been enabled, and deployment/clinical validation remain incomplete.
 
 ## A. Historical executive dashboard (superseded)
 
@@ -35,10 +35,10 @@ The **26.0%** score below is retained only as the calculation for the archived 6
 - Public Mexican source: 273 rows, 272 unique source IDs, one duplicate source identifier retained; group codes 1/2 remain unmapped.
 - Public Lithuanian source: 138 records and unique source IDs; final MS grouping is 0/1 but has no individual conversion or follow-up dates.
 - Cohorts remain separate. The current interim extracts contain source fields, not approved model features. Approved future-conversion model inputs: 0. Valid fixed-horizon labels: 0. Genuine dated repeated visit records available from these downloads: 0.
-- The saved LSTM and fitted preprocessing are available under `artifacts/lstm_demo/`; FastAPI serves `POST /api/v1/predictions/ms-classification`; the React prediction page calls that route. Inputs and results are not persisted.
+- The saved LSTM and fitted preprocessing remain available under `artifacts/lstm_demo/`; the public stateless endpoint remains backward compatible. Local Neon integration adds protected persistent synthetic patient/visit/prediction workflows, but remote setup and migrations remain pending.
 - The model was trained on 1,600 synthetic development patients; the previously evaluated 400-patient partition was excluded. Seven model comparisons and patient-level nested-CV reports are retained. No independent final test or clinical accuracy is claimed.
-- In a clean Python 3.12 environment, the full data/backend/ML suite passes 59 tests with 6 expected skips; frontend tests pass 44/44, and typecheck, lint, contrast, and production build pass. Current GitHub Actions installs all three lock sets sequentially and includes `ml/` in test/lint/format checks.
-- Database, authentication, patient management, clinical CRUD, prediction history, and production deployment are not implemented and are not required for this academic synthetic demonstration.
+- Latest local verification: Python data/backend/ML suite 71 passed and 7 skipped; frontend 36 passed, typecheck, lint, contrast, and production build passed; npm audit reports zero vulnerabilities. The RLS integration test is configured for PostgreSQL in CI and skipped locally without a test service.
+- Managed Auth has not been enabled and the local Alembic migration has not been run. No database role or security policy has been altered remotely; production deployment remains incomplete.
 - The working tree contains uncommitted implementation changes. The local 400-patient ID manifest is gitignored. The 214,335-byte model bundle is intended for direct Git packaging. No GitHub push has been authorized.
 - A task-level reassessment of every incomplete phase is recorded in [PROJECT_DEPENDENCY_REASSESSMENT.md](PROJECT_DEPENDENCY_REASSESSMENT.md). It distinguishes approved no-data design/foundation work from live clinical-data and model gates.
 - Raw source workbooks and processed patient-level extracts are Git-ignored. Do not add them to Git or upload them to unapproved services.

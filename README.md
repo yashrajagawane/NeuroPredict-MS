@@ -34,9 +34,9 @@
 | Dataset | `data/patient_visits.xlsx`; 8,365 visits from 2,000 synthetic patients; validation passed |
 | Acquired interim cohorts | Mexican: 273 source rows / 272 unique source IDs; Lithuanian: 138 unique patients; kept separate |
 | Model | Provisional LSTM; seven-model nested-CV comparison retained; no independent final test |
-| Application | React prediction dashboard connected to the saved LSTM demonstration API |
-| Clinical workflows | Authentication, patient persistence, and clinical submission are unavailable; prediction is synthetic demonstration only |
-| Project progress | Phases 1–6 of the synthetic demonstration are implemented; see [ML implementation status](ML_IMPLEMENTATION_STATUS.md) and [Phase 6 verification](data/reports/phase6_frontend_integration.md) |
+| Application | React + FastAPI; Neon Managed Better Auth and PostgreSQL integration is locally implemented and awaits authorized branch configuration/migration |
+| Clinical workflows | Authenticated owner-scoped synthetic patient and visit CRUD, saved LSTM predictions, immutable history, and model registry routes are implemented locally |
+| Project progress | ML phases 1–6 remain complete; Neon integration code is in local development and is not remotely enabled or migrated |
 
 The synthetic workbook is a technical demonstration dataset. See the [dataset validation report](data/reports/synthetic_dataset_validation.md) for schema, class balance, fingerprint, and limitations.
 See the [Phase 5 model and backend report](data/reports/final_model_and_backend_integration.md) for the provisional LSTM bundle and demonstration API.
@@ -94,32 +94,33 @@ The Mexican and Lithuanian extracts retain different target meanings and are not
 
 ## Latest implementation updates
 
-The active application has a frontend prediction form and backend integration. It does not use the acquired interim cohorts as training data:
+The active application supports a stateless demonstration prediction and authenticated persistent synthetic-record workflows. It does not use acquired interim cohorts as training data:
 
 | Area | Update |
 |---|---|
 | Longitudinal utilities | Sequence checks ignore post-index visits before checking required pre-index feature completeness. No clinical sequences were generated. |
 | Navigation accessibility | Added a focusable skip-link destination, a visible mobile drawer close control, and focus restoration after drawer dismissal. |
 | Route coverage | Tests exercise workspace navigation, the active prediction dashboard, validation, result/error states, and unknown-route handling. |
-| Dependency maintenance | Patched transitive frontend dependencies to `cross-spawn` 7.1.2 and `minimatch` 11.0.10; the clean-install audit reported zero vulnerabilities. |
+| Dependency maintenance | Patched frontend dependency issues; pinned Vite and TypeScript ESLint updates plus a minimatch override now produce a clean npm audit. |
 | Project tracking | Current demo status is recorded in `ML_IMPLEMENTATION_STATUS.md`; the historical clinical/enterprise roadmap is labeled as superseded. |
 
-The Phase 6 application adds a transient prediction workflow; it does not enable patient persistence, clinical data entry, or authenticated workflows. See [quality checks](#quality-checks) for verification and known limitations.
+The original Phase 6 application added a transient prediction workflow. Subsequent local Neon integration now includes authenticated persistent synthetic records; remote Neon configuration and migration remain pending. See [quality checks](#quality-checks) for verification and known limitations.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
 ## Application modules
 
-The React application includes a synthetic-demo prediction form connected to the saved LSTM API. Other patient-facing workflow screens remain previews and do not connect to clinical records.
+The React application includes synthetic patient and visit workflows, authenticated saved predictions, prediction history, model metadata, and the preserved stateless LSTM demo. Persistent workflows require approved Neon configuration and migration.
 
 | Module | Current state |
 |---|---|
-| Doctor authentication and authorization | Not configured |
-| Patient registration and management | Preview only; no persistence |
-| Patient visit history | Empty state; no timelines loaded |
-| Clinical data management | Disabled pending approved fields and workflow |
-| Research prediction | Synthetic demonstration only; in-memory form calls the saved LSTM API |
-| Prediction history and results | Results appear for the active request only; no prediction history is stored |
+| User authentication | Neon Managed Better Auth integration implemented; remote enablement, verification-mail settings, and trusted domains are pending |
+| Patient registration and management | Owner-scoped CRUD implemented; database migration and role grants are pending |
+| Patient visit history | Chronological owner-scoped CRUD implemented; database migration and role grants are pending |
+| Clinical data management | Synthetic-only visit editor uses the saved model's existing schema |
+| Research prediction | Authenticated patient prediction persists result/snapshot; stateless public compatibility route remains |
+| Prediction history and results | Authenticated owner-scoped list includes immutable input snapshot and checksums |
+| Model registry | Authenticated metadata; admin-allowlisted register/activate controls |
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
@@ -129,8 +130,9 @@ The active demonstration request path is:
 
 ```mermaid
 flowchart LR
-    UI[React + TypeScript] --> API[FastAPI validation]
+    UI[React + TypeScript + Neon Auth SDK] -->|Bearer JWT| API[FastAPI + JWT verification]
     API --> RT[Saved LSTM + fitted preprocessing]
+    API --> DB[(Neon PostgreSQL, owner scope + RLS)]
     RT --> UI
 ```
 
@@ -148,7 +150,7 @@ flowchart LR
     L --> I[FastAPI demonstration inference]
 ```
 
-The first diagram describes the working synthetic demonstration path. The offline training pipeline has already produced the saved provisional LSTM described in the Phase 4 and Phase 5 reports. Supabase, authentication, patient persistence, clinical CRUD APIs, and prediction history are not implemented; the demonstration prediction API is active.
+The synthetic demonstration uses the saved provisional LSTM described in Phase 4 and Phase 5. The existing stateless prediction endpoint remains public for compatibility. Persistent patient workflows require verified Neon Auth and a migrated application schema; no remote Neon changes have been made by this implementation.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
@@ -158,11 +160,11 @@ The first diagram describes the working synthetic demonstration path. The offlin
 |---|---|
 | Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router, TanStack Query, React Hook Form, Zod, Recharts, Lucide React |
 | Backend | Python 3.12, FastAPI, SQLAlchemy ORM, Alembic, Pydantic |
-| Database and identity | Supabase PostgreSQL, Supabase Auth, PostgreSQL Row Level Security (RLS) |
+| Database and identity | Neon PostgreSQL, Neon Managed Better Auth, SQLAlchemy, Alembic, PostgreSQL Row Level Security (RLS) |
 | Data and ML | Pandas, NumPy, scikit-learn, TensorFlow/Keras, Matplotlib, Seaborn |
 | Engineering | pytest, Git/GitHub, VS Code, Jupyter Notebook |
 
-React, TypeScript, Vite, Tailwind, React Router, TanStack Query, Lucide, FastAPI, Pydantic, Pandas, NumPy, scikit-learn, TensorFlow/Keras, pytest, and Ruff are implemented. React Hook Form, Zod, Recharts, SQLAlchemy, Alembic, Supabase, and Seaborn remain planned/historical and are not needed for the current demo.
+React, TypeScript, Vite, Tailwind, React Router, TanStack Query, Lucide, Neon Auth SDK, FastAPI, SQLAlchemy, Alembic, Pydantic, PostgreSQL RLS policies, Pandas, NumPy, scikit-learn, TensorFlow/Keras, pytest, Ruff, and pinned frontend tooling are implemented. React Hook Form, Zod, Recharts, and Seaborn are not required by the current application. Supabase was an obsolete historical proposal and is not used.
 
 <p align="right"><a href="#readme-top">Back to top ↑</a></p>
 
@@ -247,7 +249,7 @@ npm ci
 npm run dev
 ```
 
-Vite proxies `/api/v1` to `http://127.0.0.1:8000` by default. Set `NEUROPREDICT_MS_MODEL_DIR` only when the bundle is in a different backend-only directory. For a different-origin frontend, set `VITE_API_BASE_URL` at frontend build time and `NEUROPREDICT_MS_CORS_ORIGINS` in the API environment. The health card separately reports prediction-demo readiness and full-application readiness; database and authentication are not prerequisites for the synthetic prediction route. No patient records or results are persisted.
+Vite proxies `/api/v1` to `http://127.0.0.1:8000` by default. Set backend-only `NEUROPREDICT_MS_MODEL_DIR` only when the bundle is elsewhere. For a different-origin frontend, set `VITE_API_BASE_URL` at frontend build time and `NEUROPREDICT_MS_CORS_ORIGINS` in the API environment. The health card separately reports prediction-demo readiness and full-application readiness. The legacy stateless inference route needs no database; authenticated persistent workflows need Neon Auth and the application schema. Remote Neon setup remains approval-gated and has not been performed.
 
 ### API health routes
 
@@ -255,14 +257,14 @@ Vite proxies `/api/v1` to `http://127.0.0.1:8000` by default. Set `NEUROPREDICT_
 - `GET /api/v1/health/ready` — readiness and explicit integration states.
 - `POST /api/v1/predictions/ms-classification` — synthetic-data demonstration inference for two to five chronological visits.
 
-There are no patient, visit, clinical-data, authentication, or prediction-history endpoints. The prediction endpoint above is the one active model-inference route.
+Authenticated routes include `/api/v1/me`, `/api/v1/patients`, patient visit routes under `/api/v1/patients/{id}/visits`, patient prediction routes under `/api/v1/patients/{id}/predictions`, `/api/v1/predictions`, and `/api/v1/models`. The older stateless `POST /api/v1/predictions/ms-classification` remains available without authentication.
 
 ### What can be exercised today
 
 | Capability | Available behavior |
 |---|---|
-| Frontend | Enter baseline information and 2–5 visits, submit a transient demo request, and view returned probabilities |
-| API | Check health and run synthetic LSTM demonstration inference |
+| Frontend | Authenticated patient/visit/history workflow is implemented; it requires the approved Neon branch/Auth setup before login. |
+| API | Check health and run the public stateless synthetic LSTM endpoint without a database |
 | Automated checks | Run the local Python and frontend suites |
 | Data utilities | Audit or validate only when required permitted source files are available locally |
 | Model training | Demonstration training complete on the synthetic dataset; no independent final test |
@@ -274,7 +276,7 @@ There are no patient, visit, clinical-data, authentication, or prediction-histor
 | Symptom | Check |
 |---|---|
 | Frontend reports API unavailable | Start the FastAPI process on port 8000; Vite proxies `/api/v1` there. |
-| Readiness shows database or authentication unavailable | Expected; those integrations are not configured. The model check reflects whether the local synthetic demo artifact loads. |
+| Readiness shows database or authentication unavailable | Expected until authorized Neon Managed Auth setup and database migrations are completed. The stateless model route can still work when the model is loaded. |
 | Frontend dependency command fails | Confirm Node.js 24.22.2 is active, then run `npm ci` from the frontend directory. |
 | Local source audit cannot find a workbook | Confirm the permitted original source file is present in the expected Git-ignored local data path. Do not download restricted files automatically. |
 
@@ -287,8 +289,8 @@ Run from the repository root:
 ```powershell
 python -m unittest discover -s data/tests -v
 python -m pytest data/tests backend/tests ml/tests
-python -m ruff check backend data/scripts data/tests ml
-python -m ruff format --check backend data/scripts data/tests ml
+python -m ruff check backend data/scripts data/tests ml migrations
+python -m ruff format --check backend data/scripts data/tests ml migrations
 ```
 
 Run from `frontend/`:
@@ -421,7 +423,7 @@ Raw and patient-level processed data paths are Git-ignored and are not part of t
 
 ## Privacy and license
 
-Never commit patient-level data, credentials, database URLs, API keys, or access tokens. Supabase service-role credentials must remain backend-only and must never appear in frontend variables or browser code. The browser must not connect directly to confidential clinical storage; future patient access must be mediated by authorized backend routes and approved database policies. Readiness indicators describe service configuration, not clinical readiness.
+Never commit patient-level data, credentials, database URLs, API keys, or access tokens. Neon database credentials remain backend-only; only the branch Auth URL is public to the browser. The browser does not connect directly to the database. All persistent routes require verified JWTs, backend ownership checks, and transaction-local RLS context. Readiness indicators describe service configuration, not clinical readiness.
 
 Repository code is distributed under the [MIT License](LICENSE). That license does not grant rights to third-party datasets, publications, or clinical records; source-specific and institutional terms apply.
 

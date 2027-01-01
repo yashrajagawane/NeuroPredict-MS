@@ -13,3 +13,7 @@ This status tracks the project owner's approved ML implementation sequence. It s
 | 7. Automated tests and documentation | Complete | Full Python data/backend/ML suite, frontend tests, lint, type checks, contrast checks, and production build pass locally. CI installs the three lock files in sequence. The current GitHub workflow has not been run remotely. |
 
 The application demonstrates synthetic MS vs Non-MS inference only. The original synthetic generator was not found in the working tree or reachable Git history, so the label-generation mechanism is documented as unknown. Model comparisons are internal development results; there is no independent final test or clinical validation. The model bundle must be packaged with a clean checkout.
+
+## Subsequent Neon application integration
+
+The subsequent approved application-integration work does not change ML phases 1–6 or the trained LSTM. Local code now includes Better Auth session UI, FastAPI JWT verification, SQLAlchemy/Alembic, owner-scoped patient/visit CRUD, immutable prediction snapshots, model registry routes/UI, and RLS policies. These remain locally implemented only: no Neon project/branch was created or changed, Managed Auth was not enabled, and the migration was not executed. The RLS integration test is configured for a local PostgreSQL service in CI and skips when that service is unavailable locally. See [Neon integration](docs/neon-integration.md).

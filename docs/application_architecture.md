@@ -33,7 +33,7 @@ inference runtime does not need the workbook.
 
 ## Local setup
 
-1. Install Python 3.12 and install `requirements-api.lock`, `requirements-ml.lock`, and `requirements-dev.lock` sequentially from the repository root. Shared transitive exact pins differ across these locks, so resolving them together fails; the sequential environment was verified with `pip check`.
+1. Install Python 3.12 and install `requirements-api.lock`, `requirements-ml.lock`, and `requirements-dev.lock` together from the repository root. Shared pins are coordinated by `requirements-combined-constraints.lock`; see `DEVELOPMENT.md` for setup and refresh commands.
 2. Install the pinned Node version from `.nvmrc`; run `npm ci` in `frontend/`.
 3. Start the API from the repository root with `python -m uvicorn backend.app.main:app --reload`.
 4. Start the frontend in another terminal with `npm run dev` from `frontend/`, then open the Vite URL (normally `http://localhost:5173`).
@@ -44,7 +44,56 @@ For a separate frontend origin, set backend `NEUROPREDICT_MS_CORS_ORIGINS` to ex
 ## Scope and limitations
 
 - Synthetic academic demonstration only; never use for diagnosis or treatment decisions.
-- No account system, authorization, patient database, or prediction history.
-- Inputs are transmitted to the configured API; this interface does not persist them. Use synthetic examples only and do not send real patient data.
+- Neon Better Auth and owner-scoped persistent routes are implemented locally, but remote Auth enablement and migration have not happened.
+- The stateless prediction form transmits inputs to the API without persistence. The authenticated patient flow persists synthetic data and immutable prediction snapshots after Neon is configured.
 - Browser-side checks improve usability; FastAPI validation remains authoritative.
 - API and frontend availability do not imply clinical readiness or independent model validation.
+
+## Neon-backed application integration (local implementation)
+
+```mermaid
+flowchart LR
+  Browser[React + Neon Managed Better Auth SDK]
+  API[FastAPI]
+  JWT[Branch JWKS]
+  SQLA[SQLAlchemy pooled engine]
+  PG[(Neon PostgreSQL)]
+  Files[Existing LSTM and preprocessing files]
+  Browser -->|Bearer JWT| API
+  API -->|verify signature, issuer, exp, subject| JWT
+  API -->|owner-scoped SQL, transaction-local RLS context| SQLA
+  SQLA --> PG
+  API --> Files
+```
+
+The official React quickstart's auth-only API is used from the pinned
+`@neon/neon-js/auth` client. The frontend restores the Better Auth session,
+checks email verification, and protects workspace routes. FastAPI validates
+JWTs against branch-specific JWKS with the configured issuer, audience and EdDSA
+allowlist, then enforces ownership in every patient, visit, and history query.
+A server-side user-ID allowlist gates model registration and activation. The
+legacy stateless inference endpoint remains public and is not persisted.
+
+The local Alembic schema creates `patients`, `visits`, `predictions`, and
+`model_registry`. Visits and predictions have owner keys and composite foreign
+keys to their patient; patient deletion cascades both. Each saved prediction
+stores an immutable JSON input snapshot, probabilities, model version, and
+model/preprocessing SHA-256 checksums. Model files remain in the existing
+artifact bundle. Authentication credentials are not copied into application
+tables; the identity FK target is `neon_auth.user.id`.
+
+SQLAlchemy's pooled engine consumes backend-only `DATABASE_URL`. Alembic uses
+`DATABASE_URL_DIRECT` and `NullPool`. RLS is enabled and forced on all four
+application tables. FastAPI sets transaction-local `app.user_id` and
+`app.is_admin` after token validation; policies use those settings as an
+additional boundary. The eventual runtime role must not own these tables or
+have `BYPASSRLS`; least-privilege grants are not provisioned by these local
+files.
+
+No Neon configuration or data has been changed. The current workspace has no
+locally discoverable Neon CLI credentials/configuration or database URL, so
+project branch/region, Managed Auth enablement, email verification settings,
+trusted domains, IP Allow rules, and Private Networking compatibility remain
+unverified. The migration is intentionally not executed and requires the
+managed `neon_auth.user` schema and an authorized development branch. See
+`docs/neon-integration.md` for the preflight and API details.

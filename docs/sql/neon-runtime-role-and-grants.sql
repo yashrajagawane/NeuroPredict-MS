@@ -1,0 +1,1 @@
+-- Superseded. Execute 02-runtime-role.sql before migration and 03-runtime-grants.sql after migration. Required role: neuropredict_ms_app.
