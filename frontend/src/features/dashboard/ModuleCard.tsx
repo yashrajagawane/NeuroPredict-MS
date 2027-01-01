@@ -11,7 +11,7 @@ interface ModuleCardProps {
   status?: string;
 }
 
-export function ModuleCard({ title, description, to, icon: Icon, status = "Not connected" }: ModuleCardProps) {
+export function ModuleCard({ title, description, to, icon: Icon, status = "Open" }: ModuleCardProps) {
   return (
     <Link className="group rounded-2xl" to={to}>
       <Card className="h-full p-5 transition-shadow group-hover:shadow-md sm:p-6">
