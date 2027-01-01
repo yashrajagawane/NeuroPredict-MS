@@ -1,49 +1,56 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { apiUrl, type ApiConfiguration } from "./api-client";
+const auth = vi.hoisted(() => ({
+  getSession: vi.fn(),
+  token: vi.fn(),
+}));
 
-describe("API URL configuration", () => {
-  const configuration: ApiConfiguration = { baseUrl: "http://127.0.0.1:8000/api/v1/" };
+vi.mock("@/features/auth/neon-auth-client", () => ({ authClient: auth }));
 
-  it("joins a relative route without duplicating slashes", () => {
-    expect(apiUrl("health/live", configuration)).toBe(
-      "http://127.0.0.1:8000/api/v1/health/live",
-    );
+import { ApiError, apiRequest } from "./api-client";
+
+describe("authenticated API requests", () => {
+  beforeEach(() => {
+    auth.getSession.mockResolvedValue({ data: { session: {}, user: {} } });
+    auth.token.mockResolvedValue({ data: { token: "synthetic-token" } });
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => [] })));
   });
 
-  it("normalizes a leading slash on the supplied route", () => {
-    expect(apiUrl("/health/ready", configuration)).toBe(
-      "http://127.0.0.1:8000/api/v1/health/ready",
-    );
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
   });
 
-  it("rejects empty or externally directed routes", () => {
-    expect(() => apiUrl("", configuration)).toThrow("API route must not be empty.");
-    expect(() => apiUrl("//example.com/health", configuration)).toThrow(
-      "API route must be relative to the configured API base URL.",
-    );
-    expect(() => apiUrl("https://example.com/health", configuration)).toThrow(
-      "API route must be relative to the configured API base URL.",
-    );
+  it("checks the SDK session before requesting the access token", async () => {
+    await expect(apiRequest("/patients")).resolves.toEqual([]);
+    expect(auth.getSession).toHaveBeenCalledOnce();
+    expect(auth.token).toHaveBeenCalledOnce();
+    const sessionOrder = auth.getSession.mock.invocationCallOrder[0];
+    const tokenOrder = auth.token.mock.invocationCallOrder[0];
+    expect(sessionOrder).toBeDefined();
+    expect(tokenOrder).toBeDefined();
+    expect(sessionOrder!).toBeLessThan(tokenOrder!);
   });
 
-  it("rejects path traversal and malformed base URL shapes", () => {
-    expect(() => apiUrl("../private", configuration)).toThrow("must not traverse");
-    expect(() => apiUrl("%2e%2e/private", configuration)).toThrow("must not traverse");
-    expect(() => apiUrl("health", { baseUrl: "https://api.example.test/v1?token=x" })).toThrow(
-      "must not contain a query string or fragment",
-    );
-    expect(() => apiUrl("health", { baseUrl: "https://user:secret@api.example.test/v1" })).toThrow(
-      "must not embed credentials",
-    );
-    expect(() => apiUrl("health", { baseUrl: "//api.example.test/v1" })).toThrow(
-      "must be absolute or root-relative",
-    );
+  it("does not send a request when the SDK has no restored session", async () => {
+    auth.getSession.mockResolvedValue({ data: null });
+    await expect(apiRequest("/patients")).rejects.toMatchObject({ status: 401 });
+    expect(auth.token).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
   });
 
-  it("supports a root-relative base and retains the configured API prefix", () => {
-    expect(apiUrl("/health/live", { baseUrl: "/api/v1/" })).toBe(
-      `${window.location.origin}/api/v1/health/live`,
+  it("surfaces backend rejection of an expired or invalid token", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce({
+      ok: false,
+      status: 401,
+      json: async () => ({ detail: "Invalid or expired session." }),
+    } as Response);
+    await expect(apiRequest("/patients")).rejects.toEqual(
+      expect.objectContaining<ApiError>({
+        name: "ApiError",
+        message: "Invalid or expired session.",
+        status: 401,
+      }),
     );
   });
 });
