@@ -37,13 +37,26 @@ async def test_readiness_does_not_claim_unavailable_integrations() -> None:
     }
 
 
-def test_only_health_and_demonstration_prediction_endpoints_are_exposed() -> None:
+def test_expected_authenticated_and_compatibility_endpoints_are_exposed() -> None:
     paths = set(app.openapi()["paths"])
 
     assert paths == {
         "/api/v1/health/live",
         "/api/v1/health/ready",
+        "/api/v1/health/workspace",
         "/api/v1/predictions/ms-classification",
+        "/api/v1/predictions",
+        "/api/v1/me",
+        "/api/v1/patients",
+        "/api/v1/patients/{patient_id}",
+        "/api/v1/patients/{patient_id}/visits",
+        "/api/v1/patients/{patient_id}/visits/{visit_id}",
+        "/api/v1/patients/{patient_id}/predictions",
+        "/api/v1/patients/{patient_id}/predictions/{prediction_id}",
+        "/api/v1/models",
+        "/api/v1/models/register-current",
+        "/api/v1/models/{model_version}/activate",
+        "/api/v1/models/{model_version}/deactivate",
     }
 
 
@@ -62,3 +75,21 @@ def test_openapi_documents_literal_health_contracts() -> None:
     expected_check_statuses = ["connected", "not_configured", "not_available"]
     for name in ("database", "authentication", "model"):
         assert schemas["ReadinessChecks"]["properties"][name]["enum"] == expected_check_statuses
+
+
+def test_workspace_readiness_requires_matching_active_bundle() -> None:
+    from backend.app.main import workspace_readiness
+
+    class Session:
+        def execute(self, statement):
+            return self
+
+        def first(self):
+            return None
+
+        def scalar(self, statement):
+            return None
+
+    result = workspace_readiness(Session(), None)
+    assert result["active_model"] == "not_available"
+    assert result["prediction_service"] == "not_available"
