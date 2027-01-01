@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -53,9 +55,26 @@ def fixture_visits() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def test_nested_folds_exclude_old_holdout_and_are_patient_stratified() -> None:
+def test_nested_folds_exclude_fixture_holdout_and_are_patient_stratified(tmp_path: Path) -> None:
     visits = pd.read_excel(WORKBOOK, sheet_name="Synthetic Visits", dtype={"Patient_ID": "string"})
-    holdout = load_evaluated_holdout_manifest(HOLDOUT, visits, dataset_path=WORKBOOK)
+    # This artificial test partition is unrelated to the previously evaluated
+    # 400-patient partition and must never be used for training or evaluation.
+    labels = visits.drop_duplicates("Patient_ID")
+    fixture_ids = labels.groupby("MS_Class", sort=True).head(200)["Patient_ID"].tolist()
+    manifest = tmp_path / "fixture_holdout.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "synthetic_only": True,
+                "source_dataset_sha256": hashlib.sha256(WORKBOOK.read_bytes()).hexdigest(),
+                "patient_ids": fixture_ids,
+                "patient_count": 400,
+                "patient_class_counts": {"MS": 200, "Non_MS": 200},
+            }
+        ),
+        encoding="utf-8",
+    )
+    holdout = load_evaluated_holdout_manifest(manifest, visits, dataset_path=WORKBOOK)
     plan = build_nested_patient_cv(visits, excluded_patient_ids=holdout, seed=42)
 
     report = nested_cv_summary(plan)
@@ -88,6 +107,17 @@ def test_nested_folds_exclude_old_holdout_and_are_patient_stratified() -> None:
     assert validation_sequences.sequences.shape[:2] == (320, 5)
     assert np.isfinite(training_table.to_numpy()).all()
     assert np.isfinite(validation_table.to_numpy()).all()
+
+
+@pytest.mark.skipif(
+    not HOLDOUT.exists(), reason="private evaluated holdout manifest is not distributed"
+)
+def test_original_evaluated_holdout_manifest_when_available() -> None:
+    visits = pd.read_excel(WORKBOOK, sheet_name="Synthetic Visits", dtype={"Patient_ID": "string"})
+    holdout = load_evaluated_holdout_manifest(HOLDOUT, visits, dataset_path=WORKBOOK)
+    assert len(holdout) == 400
+    plan = build_nested_patient_cv(visits, excluded_patient_ids=holdout, seed=42)
+    assert set(holdout).isdisjoint(plan.development_patient_ids)
 
 
 def test_nested_folds_are_reproducible_and_ids_never_become_features() -> None:
