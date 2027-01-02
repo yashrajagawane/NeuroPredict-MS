@@ -2,6 +2,7 @@ import {
   Activity,
   ArrowRight,
   Boxes,
+  ChartNoAxesCombined,
   Database,
   FileClock,
   FlaskConical,
@@ -43,6 +44,7 @@ const navigation = [
   { label: "Research prediction", to: "/research-prediction", icon: FlaskConical },
   { label: "Prediction history", to: "/prediction-history", icon: FileClock },
   { label: "Model registry", to: "/models", icon: Boxes },
+  { label: "Model performance", to: "/model-performance", icon: ChartNoAxesCombined },
 ];
 
 function AppShell() {
@@ -277,7 +279,7 @@ function OverviewPage() {
             <ModuleCard
               key={to}
               title={label}
-              description={label === "Patients" ? "Create and manage your own synthetic patient records." : label === "Visit history" ? "Add, edit, and review chronological synthetic visits." : label === "Clinical data" ? "Enter the synthetic fields supported by the saved model." : label === "Research prediction" ? "Run and save the LSTM output for an owned patient." : "Review saved outputs, immutable inputs, and model checksums."}
+              description={label === "Patients" ? "Create and manage your own synthetic patient records." : label === "Visit history" ? "Add, edit, and review chronological synthetic visits." : label === "Clinical data" ? "Enter the synthetic fields supported by the saved model." : label === "Research prediction" ? "Run and save the LSTM output for an owned patient." : label === "Model performance" ? "Review synthetic evaluation metrics, model comparison, and ROC curves." : "Review saved outputs, immutable inputs, and model checksums."}
               to={to}
               icon={Icon}
             />
