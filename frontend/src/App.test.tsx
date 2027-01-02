@@ -87,6 +87,20 @@ describe("authenticated research application", () => {
     expect(screen.getByLabelText("Email")).toBeVisible();
   });
 
+  it("shows the recorded performance report to verified users", () => {
+    renderAt("/model-performance");
+    expect(screen.getByRole("heading", { name: "Model performance" })).toBeVisible();
+    expect(screen.getAllByText("79.1%").length).toBeGreaterThan(0);
+    expect(screen.getByRole("heading", { name: "LSTM confusion matrix" })).toBeVisible();
+    expect(screen.getByRole("img", { name: /pooled out-of-fold ROC curves/i })).toBeVisible();
+    expect(screen.getByText(/not clinical validation or an independent final test/i)).toBeVisible();
+  });
+
+  it("protects the model performance page", () => {
+    renderAt("/model-performance", { status: "signed_out" });
+    expect(screen.getByRole("heading", { name: "Sign in" })).toBeVisible();
+  });
+
   it("requires a verified account before displaying protected workspace routes", () => {
     renderAt("/patients", {
       status: "authenticated",
