@@ -23,6 +23,7 @@ import { LoginPage, VerifyEmailPage } from "@/features/auth/LoginPage";
 import { ProtectedRoute } from "@/features/auth/ProtectedRoute";
 import { ModuleCard } from "@/features/dashboard/ModuleCard";
 import { ModelRegistryPage } from "@/features/models/ModelRegistryPage";
+import { ModelPerformancePage } from "@/features/performance/ModelPerformancePage";
 import { ServiceStatusCard } from "@/features/system/ServiceStatusCard";
 import {
   ClinicalDataEntryPage,
@@ -355,6 +356,7 @@ export function AppRoutes() {
           element={<RouteErrorBoundary><PredictionHistoryPage /></RouteErrorBoundary>}
         />
         <Route path="models" element={<RouteErrorBoundary><ModelRegistryPage /></RouteErrorBoundary>} />
+        <Route path="model-performance" element={<RouteErrorBoundary><ModelPerformancePage /></RouteErrorBoundary>} />
         <Route
           path="*"
           element={
